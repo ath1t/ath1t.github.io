@@ -201,16 +201,39 @@ body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
 body.work-mode .stage-intro{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s,visibility 0s linear .78s}
 body.work-mode .explore-btn{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.22,1.36,.36,1),opacity .7s cubic-bezier(.22,1,.36,1) .14s,visibility 0s linear .84s}
 body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
-.work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(340px,74vw);aspect-ratio:4/5;
-  border-radius:26px;color:#fff;text-align:left;overflow:hidden;
-  background:radial-gradient(130% 95% at 18% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
-  linear-gradient(155deg,var(--g1,#38bdf8),var(--g2,#2563eb) 52%,var(--g3,#7c3aed));
-  box-shadow:0 44px 110px -18px var(--glow,rgba(0,0,0,.6)),inset 0 1px 1px rgba(255,255,255,.65),inset 0 -18px 34px rgba(0,0,0,.25);
+.work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(370px,80vw);aspect-ratio:6/5;
+  color:#fff;text-align:left;background:none;border:0;padding:0;cursor:pointer;
+  filter:drop-shadow(0 44px 60px var(--glow,rgba(0,0,0,.55)));
   transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;will-change:transform,opacity}
-.work-card:hover{transform:translate(-50%,-52%) scale(1.025)}
-.work-card .glyph{position:absolute;left:50%;top:42%;width:46%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
-.work-card .wc-name{position:absolute;left:24px;right:24px;bottom:24px;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-shadow:0 3px 14px rgba(0,0,0,.4)}
-.work-card .wc-open{position:absolute;left:20px;top:18px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.42);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.work-card:hover,.work-card:focus-visible{transform:translate(-50%,-52%) scale(1.02)}
+.work-card .folder-tab{position:absolute;z-index:1;left:0;top:3%;width:38%;height:12%;
+  background:linear-gradient(180deg,var(--g1,#38bdf8),var(--g2,#2563eb));border-radius:14px 20px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.work-card .folder-back{position:absolute;z-index:1;left:0;right:0;top:12%;bottom:0;
+  background:linear-gradient(160deg,var(--g2,#2563eb),var(--g3,#7c3aed));
+  border-radius:8px 22px 22px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.work-card .folder-paper{position:absolute;z-index:2;left:7%;right:7%;top:6%;height:60%;display:block;
+  background:#f5f4f0;color:#171713;border-radius:14px;padding:16px 18px;overflow:hidden;
+  transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35);
+  transition:transform .55s cubic-bezier(.22,1.28,.36,1)}
+.work-card .fp-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6b64}
+.work-card .fp-name{display:block;font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.15;margin-top:5px}
+.work-card .fp-desc{display:block;font-size:13px;line-height:1.5;color:#45453f;margin-top:7px}
+.work-card .fp-caution{display:block;font-size:11.5px;line-height:1.45;color:#8a5a12;margin-top:7px}
+.work-card .fp-cat{display:block;font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#8a8a82;margin-top:9px}
+.work-card .folder-front{position:absolute;z-index:3;left:0;right:0;top:36%;bottom:0;display:block;
+  background:radial-gradient(130% 95% at 18% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
+  linear-gradient(165deg,var(--g1,#38bdf8),var(--g2,#2563eb) 58%,var(--g3,#7c3aed));
+  border-radius:22px;padding:20px 24px;transform-origin:50% 100%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -18px 34px rgba(0,0,0,.25),0 -8px 30px rgba(0,0,0,.18);
+  transition:transform .55s cubic-bezier(.22,1.28,.36,1)}
+.work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:translateY(-11%) rotate(1.5deg)}
+.work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:perspective(700px) rotateX(-9deg)}
+.work-card .glyph{display:block;width:52px;height:52px;color:#fff;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.work-card .glyph svg{width:100%;height:100%;display:block}
+.work-card .wc-name{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.12;margin-top:12px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.work-card .wc-status{display:block;font-size:13px;color:rgba(255,255,255,.88);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.work-card .wc-open{position:absolute;right:18px;top:16px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.42);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .work-card.swap{animation:cardSwap .68s cubic-bezier(.22,1.28,.36,1)}
 .work-card.swap-prev{animation-name:cardSwapPrev}
 @keyframes cardSwap{0%{opacity:0;transform:translate(-38%,-46%) scale(.86) rotate(2.5deg)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
@@ -240,9 +263,17 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
   .stage-thought{left:calc(50% + 44px);top:13%;font-size:13px}
-  .work-card{width:min(300px,78vw);top:44%}
+  .work-card{width:min(320px,78vw);top:43%}
+  .work-card .folder-paper{padding:13px 15px}
+  .work-card .fp-name{font-size:17px}
+  .work-card .fp-desc{font-size:12px}
+  .work-card .wc-name{font-size:22px}
+  .work-card .glyph{width:42px;height:42px}
 }
-@media(prefers-reduced-motion:reduce){.scribble path{stroke-dashoffset:0;animation:none}.stage-loader{display:none}}
+@media(prefers-reduced-motion:reduce){.scribble path{stroke-dashoffset:0;animation:none}.stage-loader{display:none}
+  .work-card:hover,.work-card:focus-visible{transform:translate(-50%,-50%)}
+  .work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:rotate(-2deg)}
+  .work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:none}}
 
 </style>
 </head>
@@ -1132,10 +1163,40 @@ function setWork(i, dir){
   workIndex = ((i % workProjects.length) + workProjects.length) % workProjects.length;
   var p = workProjects[workIndex];
   var card = document.getElementById('workCard');
-  var icon = applyIcon(card, p);
-  var nm = document.createElement('span'); nm.className='wc-name'; nm.textContent = shortLabel(p);
-  var op = document.createElement('span'); op.className='wc-open'; op.textContent = 'Open project ↗';
-  card.appendChild(op); card.appendChild(nm);
+  var icon = iconFor(p);
+  card.style.setProperty('--g1', icon.theme.g[0]);
+  card.style.setProperty('--g2', icon.theme.g[1]);
+  card.style.setProperty('--g3', icon.theme.g[2]);
+  card.style.setProperty('--glow', icon.theme.glow);
+  card.textContent = '';
+  function el(cls, text){ var s = document.createElement('span'); s.className = cls; if (text) s.textContent = text; return s; }
+  var num = ('00'+(workIndex+1)).slice(-3);
+  var cat = [p.status,p.platform].filter(Boolean).join(' · ') || 'Open source';
+  var desc = (p.desc || '').trim();
+  var first = (desc.match(/^[^.!?]+[.!?]?/) || [''])[0].trim();
+  if (first.length > 150) first = first.slice(0,147).trim() + '…';
+  var paper = el('folder-paper');
+  paper.setAttribute('aria-hidden','true');
+  paper.appendChild(el('fp-kicker', num + ' · ' + (p.status || 'Open source')));
+  paper.appendChild(el('fp-name', shortLabel(p)));
+  if (first) paper.appendChild(el('fp-desc', first));
+  if (p.caution){
+    var cau = p.caution.replace(/^Caution:\s*/,'');
+    if (cau.length > 96) cau = cau.slice(0,93).trim() + '…';
+    paper.appendChild(el('fp-caution', '⚠ ' + cau));
+  }
+  paper.appendChild(el('fp-cat', cat));
+  var front = el('folder-front');
+  front.setAttribute('aria-hidden','true');
+  var glyph = el('glyph'); glyph.innerHTML = icon.svg;
+  front.appendChild(el('wc-open', 'Open ↗'));
+  front.appendChild(glyph);
+  front.appendChild(el('wc-name', shortLabel(p)));
+  front.appendChild(el('wc-status', cat));
+  var tab = el('folder-tab'); tab.setAttribute('aria-hidden','true');
+  var back = el('folder-back'); back.setAttribute('aria-hidden','true');
+  card.appendChild(tab); card.appendChild(back);
+  card.appendChild(paper); card.appendChild(front);
   card.setAttribute('aria-label','Open ' + p.name);
   document.getElementById('workNum').textContent = ('00'+(workIndex+1)).slice(-3);
   document.getElementById('workName').textContent = p.name.replace(/ ★+$/,'');
