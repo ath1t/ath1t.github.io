@@ -220,6 +220,11 @@ body.work-mode #navWork .food-label{background:#f5f4f0;color:#111110;text-shadow
   font-size:14.5px;line-height:1.6;color:#cfcfc9;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s}
 .stage-intro b{color:#fff}
 /* work fly-through */
+.stage-footer{position:absolute;right:clamp(18px,4vw,44px);bottom:max(26px,env(safe-area-inset-bottom));text-align:right;font-size:12.5px;line-height:1.65;color:#a8a8a2;text-shadow:0 2px 12px rgba(0,0,0,.85);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.stage-footer a{color:#f5f4f0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);transition:border-color .25s,color .25s}
+.stage-footer a:hover{border-color:#fff}
+body.work-mode .stage-footer{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden;transition:opacity .5s,transform .5s,visibility 0s linear .55s}
+@media(max-width:640px){.stage-footer{font-size:11.5px;bottom:max(18px,env(safe-area-inset-bottom))}}
 .work-ui{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
 body.work-mode .work-ui{opacity:1;visibility:visible}
 body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
@@ -336,6 +341,7 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
     <p class="stage-thought">Mingalabar</p>
     <h1 class="giant-name">Thio<span class="sr-only"> — Myanmar developer building offline-first software</span></h1>
     <p class="stage-intro"><b>Hey, I'm Thio.</b> I build offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not.</p>
+    <footer class="stage-footer">© <span id="footYear">2026</span> Thio · Yangon, Myanmar<br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
       <button class="work-card" id="workCard" type="button" aria-label="Open project"></button>
@@ -1258,7 +1264,8 @@ function exitWork(focusEl){
     if (!reduced){ p.vx += (Math.random()-.5)*90; p.vy += (Math.random()-.5)*90; }
   });
   document.body.classList.remove('work-mode');
-  (focusEl || document.getElementById('navWork')).focus({preventScroll:true});
+  (focusEl || document.getElementById('footYear').textContent = new Date().getFullYear();
+document.getElementById('navWork')).focus({preventScroll:true});
 }
 var lastAdvance = 0;
 function advance(dir, force){
