@@ -76,7 +76,7 @@ body.dark .name small{color:#a8a8a8}
 html.js .headline .w{animation:blurIn .9s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
 @keyframes blurIn{from{opacity:0;filter:blur(10px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
 .skill-btn{display:inline-grid;place-items:center;vertical-align:-6px;width:40px;height:40px;margin:0 2px;border-radius:13px;background:#111110;color:#f5f4f0;box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .2s var(--ease)}
-.skill-btn:hover{transform:rotate(-6deg) scale(1.08)}
+.skill-btn:hover{transform:rotate(-8deg) scale(1.08)}
 .skill-btn svg{width:20px;height:20px}
 .burmese{margin-top:0;font-size:14px;color:var(--muted-ink)}
 body.dark .burmese{color:#a8a8a8}
@@ -104,8 +104,8 @@ body.dark .thought{color:#111110}
 html.js .app{animation:iconPop .72s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(300ms + var(--i)*60ms)}
 @keyframes iconPop{0%{opacity:0;transform:scale(.35) translateY(14px)}55%{opacity:1;transform:scale(1.14) translateY(-3px)}78%{transform:scale(.96) translateY(1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 /* hover wiggle (iOS jiggle) */
-.app:hover .tile,.app:focus-visible .tile{animation:iconWiggle .5s ease-in-out}
-@keyframes iconWiggle{0%,100%{transform:translateY(-5px) rotate(0deg) scale(1.12)}25%{transform:translateY(-5px) rotate(-7deg) scale(1.12)}75%{transform:translateY(-5px) rotate(7deg) scale(1.12)}}
+.app:hover .tile,.app:focus-visible .tile{animation:iconWiggle .65s ease-in-out}
+@keyframes iconWiggle{0%,100%{transform:translateY(-5px) rotate(0deg) scale(1.12)}25%{transform:translateY(-5px) rotate(-9deg) scale(1.12)}75%{transform:translateY(-5px) rotate(9deg) scale(1.12)}}
 /* premium app-icon system: squircle, multi-stop gradient, gloss, inner
    border, hue-matched glow; per-project colours via --g1/--g2/--g3/--glow */
 .tile,.case-tile{--g1:#38bdf8;--g2:#2563eb;--g3:#7c3aed;--glow:rgba(37,99,235,.5);
@@ -155,8 +155,8 @@ html.js .app{animation:iconPop .72s cubic-bezier(.22,1,.36,1) both;animation-del
   .tile .glyph{width:35px;height:35px}
   .app:hover .tile,.app:focus-visible .tile{transform:translateY(-11px) scale(1.3)}
   .grid:has(.app:hover) .app:not(:hover) .tile{transform:translateY(-2px) scale(.95)}
-  .app:hover .tile,.app:focus-visible .tile{animation:iconWiggleDock .5s ease-in-out}
-  @keyframes iconWiggleDock{0%,100%{transform:translateY(-11px) rotate(0deg) scale(1.3)}25%{transform:translateY(-11px) rotate(-6deg) scale(1.3)}75%{transform:translateY(-11px) rotate(6deg) scale(1.3)}}
+  .app:hover .tile,.app:focus-visible .tile{animation:iconWiggleDock .65s ease-in-out}
+  @keyframes iconWiggleDock{0%,100%{transform:translateY(-11px) rotate(0deg) scale(1.3)}25%{transform:translateY(-11px) rotate(-8deg) scale(1.3)}75%{transform:translateY(-11px) rotate(8deg) scale(1.3)}}
   .identity{padding-top:6vh}
 }
 
@@ -264,7 +264,7 @@ body.dark #mapBtn:hover{color:#34d399}
 
   <section class="identity">
     <p class="thought">Mingalabar</p>
-    <div class="avatar"><img src="https://github.com/ath1t.png?size=144" alt="Thio" width="72" height="72"><i aria-hidden="true"></i></div>
+    <div class="avatar"><img src="https://avatars.githubusercontent.com/u/62309592?v=4&s=144" onerror="this.onerror=null;this.src='https://github.com/ath1t.png?size=144'" alt="Thio" width="72" height="72"><i aria-hidden="true"></i></div>
     <h1 class="name">Thio<small>@ath1t · <button id="mapBtn" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button></small></h1>
     <p class="headline" id="headline"></p>
     
