@@ -204,7 +204,7 @@ body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#1111
 body.work-mode #navWork .food-plate{background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
 body.work-mode #navWork .nav-icon{color:#111110}
 body.work-mode #navWork .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
-.stage-thought{position:absolute;left:calc(50% + 92px);top:15%;background:#fff;color:#111110;padding:8px 15px 10px;border-radius:999px;
+.stage-thought{position:absolute;left:calc(50% + 212px);top:12.5%;background:#fff;color:#111110;padding:8px 15px 10px;border-radius:999px;
   font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:thoughtFloat 3.6s ease-in-out infinite;transition:opacity .6s var(--ease)}
 .stage-thought::before,.stage-thought::after{content:"";position:absolute;background:#fff;border-radius:50%}
 .stage-thought::before{width:13px;height:13px;left:-4px;bottom:-8px}
@@ -295,7 +295,7 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
   body.work-mode .stage-nav{transform:scale(.88);transform-origin:top right}
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
-  .stage-thought{left:calc(50% + 44px);top:26%;font-size:13px}
+  .stage-thought{left:calc(50% + 66px);top:20.5%;font-size:13px}
   .work-card{width:min(320px,78vw);top:43%}
   .work-card .folder-paper{padding:13px 15px}
   .work-card .fp-name{font-size:17px}
@@ -1036,7 +1036,7 @@ var stageCanvas = document.getElementById('stageCanvas');
 var sctx = stageCanvas.getContext('2d');
 var stageMode = 'hero'; /* hero | work */
 var workIndex = 0, workProjects = PROJECTS.slice(0,12);
-var particles = [], stars = [], meteors = [], nextMeteor = performance.now() + 1400, stageRaf = 0, stageT0 = performance.now();
+var particles = [], stars = [], meteors = [], steam = [], mugGeom = null, nextMeteor = performance.now() + 1400, stageRaf = 0, stageT0 = performance.now();
 var mouseX = -9999, mouseY = -9999, explodeAt = 0, lastFrame = 0, avatarImg = null, avatarFailed = false;
 var loaderDone = false, staticDirty = true, lastDraw = 0, lastPointer = 0;
 function dismissLoader(){
@@ -1065,17 +1065,22 @@ function seedParticles(targets, keepPos){
   staticDirty = true;
   var old = keepPos ? particles : null;
   targets.sort(function(a,b){ return a.c < b.c ? -1 : a.c > b.c ? 1 : 0; });
+  var cx = mugGeom ? mugGeom.cx : innerWidth/2, cy = mugGeom ? mugGeom.cy : innerHeight*0.38;
   particles = targets.map(function(t,i){
     var o = old && old[i % old.length];
+    /* spawn on a loose ring around the mug: assembly reads as gathering, not chaos */
+    var ang = Math.random()*Math.PI*2, rad = (0.42 + Math.random()*0.5) * Math.max(innerWidth, innerHeight);
     return {hx:t.x,hy:t.y,
-      x:o ? o.x : (reduced ? t.x : Math.random()*innerWidth), y:o ? o.y : (reduced ? t.y : Math.random()*innerHeight),
-      c:t.c,s:t.s||3,delay:keepPos ? 0 : Math.random()*900,ph:Math.random()*Math.PI*2,
+      x:o ? o.x : (reduced ? t.x : cx + Math.cos(ang)*rad), y:o ? o.y : (reduced ? t.y : cy + Math.sin(ang)*rad*0.72),
+      c:t.c,s:t.s||3,delay:keepPos ? 0 : (t.delay || Math.random()*700),ph:Math.random()*Math.PI*2,
       vx:0,vy:0,z:Math.random(),fx:0,fy:0};
   });
+  steam = [];
 }
 function fallbackTargets(){
   /* abstract head/shoulders silhouette + ring, if avatar sampling fails */
-  var out=[], cx=innerWidth/2, cy=innerHeight*0.38, R=Math.min(innerWidth,innerHeight)*0.21;
+  var out=[], cx=innerWidth/2, cy=innerHeight*(innerWidth<640?0.39:0.35), R=Math.min(innerWidth,innerHeight)*0.21;
+  mugGeom = {cx:cx, cy:cy, w:R*2.4, top:cy-R};
   var step = innerWidth < 640 ? 9 : 7;
   for (var y=-R;y<R;y+=step) for (var x=-R;x<R;x+=step){
     if (x*x+y*y < R*R && Math.random()<0.82)
@@ -1091,22 +1096,58 @@ function buildFromAvatar(keepPos){
   var img = avatarImg;
   if (!img) return false;
   try{
-      var S = 150, off = document.createElement('canvas');
+      var S = 288, off = document.createElement('canvas');
       off.width = S; off.height = S;
       var octx = off.getContext('2d');
       octx.drawImage(img,0,0,S,S);
       var data = octx.getImageData(0,0,S,S).data;
-      var size = Math.min(innerWidth*0.72, innerHeight*0.58, 560);
-      var ox = innerWidth/2 - size/2, oy = innerHeight*0.40 - size/2;
-      var step = innerWidth < 640 ? 3 : 2, out = [];
-      for (var y=0;y<S;y+=step) for (var x=0;x<S;x+=step){
-        var i = (y*S+x)*4, r=data[i], g=data[i+1], b=data[i+2], a=data[i+3];
-        var lum = (r+g+b)/3;
-        if (a < 40 || lum < 9) continue;
-        
-        /* boost saturation toward palette for colorful squares */
-        var c = Math.random() < 0.34 ? PALETTE[(Math.random()*PALETTE.length)|0] : 'rgb(' + Math.min(255,r*1.45+34) + ',' + Math.min(255,g*1.45+34) + ',' + Math.min(255,b*1.45+34) + ')';
-        out.push({x:ox + x/S*size, y:oy + y/S*size, c:c, s:innerWidth<640?3.8:3.6});
+      var lum = new Float32Array(S*S);
+      for (var j=0;j<S*S;j++){
+        var a0 = data[j*4+3];
+        lum[j] = a0 < 40 ? 0 : (data[j*4]+data[j*4+1]+data[j*4+2])/3;
+      }
+      /* crop to the mug silhouette (avatar is dark line art, off-centre) */
+      var minX=S, maxX=0, minY=S, maxY=0;
+      for (var y0=0;y0<S;y0++) for (var x0=0;x0<S;x0++){
+        if (lum[y0*S+x0] >= 14){
+          if (x0<minX) minX=x0; if (x0>maxX) maxX=x0;
+          if (y0<minY) minY=y0; if (y0>maxY) maxY=y0;
+        }
+      }
+      if (maxX<=minX || maxY<=minY) throw new Error('empty');
+      var pad = 10;
+      minX=Math.max(0,minX-pad); maxX=Math.min(S-1,maxX+pad);
+      minY=Math.max(0,minY-pad); maxY=Math.min(S-1,maxY+pad);
+      var cropW = maxX-minX+1, cropH = maxY-minY+1;
+      var mobile = innerWidth < 640;
+      var dispW = Math.min(innerWidth*(mobile?0.74:0.60), innerHeight*(mobile?0.36:0.46), 500);
+      var dispH = dispW * cropH/cropW;
+      var cx = innerWidth/2, cy = innerHeight*(mobile?0.39:0.35);
+      var ox = cx - dispW/2, oy = cy - dispH/2;
+      mugGeom = {cx:cx, cy:cy, w:dispW, top:oy + dispH*0.06};
+      var step = mobile ? 3 : 2, out = [];
+      /* luminance ramp: deep teal -> cyan -> mint -> warm white (quantized for batching) */
+      var RAMP = ['#155e75','#0e7490','#0891b2','#06b6d4','#22d3ee','#2dd4bf','#34d399','#a3e635','#fde68a','#fff7ed'];
+      var maxR = Math.hypot(dispW, dispH)/2;
+      for (var y=minY;y<=maxY;y+=step) for (var x=minX;x<=maxX;x+=step){
+        var L = lum[y*S+x];
+        if (L < 14) continue;
+        var edge = Math.max(
+          Math.abs(L - lum[y*S+Math.max(minX,x-step)]),
+          Math.abs(L - lum[y*S+Math.min(maxX,x+step)]),
+          Math.abs(L - lum[Math.max(minY,y-step)*S+x]),
+          Math.abs(L - lum[Math.min(maxY,y+step)*S+x]));
+        var v = Math.pow(Math.min(1, L/255), 0.62); /* contrast curve lifts faint handle */
+        var px = ox + (x-minX)/cropW*dispW, py = oy + (y-minY)/cropH*dispH;
+        var isEdge = edge > 150; /* strongest strokes only: white highlight */
+        var c = isEdge ? '#ffffff'
+          : (Math.random() < 0.05 && v > 0.45)
+            ? PALETTE[(Math.random()*PALETTE.length)|0]
+            : RAMP[Math.min(RAMP.length-1, Math.floor(v*RAMP.length))];
+        var dist = Math.hypot(px-cx, py-cy)/maxR;
+        out.push({x:px, y:py, c:c,
+          s:(mobile?3.4:3.5) + (isEdge?0.9:0) + v*0.7,
+          delay: dist*620 + Math.random()*260});
       }
       if (out.length < 300) throw new Error('sparse');
       seedParticles(out, keepPos);
@@ -1167,6 +1208,32 @@ function drawMeteors(now, dtS, W, H){
     sctx.restore();
   }
 }
+
+/* steam wisps rising from the mug rim (hero only, subtle) */
+function drawSteam(now, dtS, W, H, floatY){
+  if (reduced || stageMode !== 'hero' || !mugGeom || now - stageT0 < 1700) return;
+  var target = W < 640 ? 15 : 26;
+  if (steam.length < target && Math.random() < 0.35){
+    steam.push({x:mugGeom.cx + (Math.random()-0.5)*mugGeom.w*0.34,
+      y:mugGeom.top + floatY, age:0, life:2.6 + Math.random()*1.6,
+      ph:Math.random()*Math.PI*2, r:5 + Math.random()*7});
+  }
+  for (var i=steam.length-1;i>=0;i--){
+    var s = steam[i];
+    s.age += dtS;
+    if (s.age >= s.life){ steam.splice(i,1); continue; }
+    var k = s.age/s.life;
+    s.y -= dtS*(26 + k*30);
+    s.x += Math.sin(now/620 + s.ph + k*4.2)*dtS*16;
+    var alpha = Math.sin(Math.min(1,k)*Math.PI) * 0.16;
+    sctx.globalAlpha = alpha;
+    sctx.fillStyle = '#e8f4f2';
+    sctx.beginPath();
+    sctx.arc(s.x, s.y, s.r + k*15, 0, Math.PI*2);
+    sctx.fill();
+  }
+  sctx.globalAlpha = 1;
+}
 function drawStage(now){
   stageRaf = 0;
   if (reduced && !staticDirty && particles.length) return;
@@ -1201,13 +1268,18 @@ function drawStage(now){
   var boomK = flying ? Math.max(0, Math.min(1,(now-explodeAt)/1100)) : 0;
   var boom = 1 - Math.pow(1-boomK,3); /* ease-out explode */
   var lastColor = '', lastAlpha = 1;
+  var floatY = reduced ? 0 : Math.sin(now/2400)*5;
   for (var pi=0; pi<particles.length; pi++){
     var p = particles[pi];
     if (!flying){
       var k = reduced ? 1 : Math.max(0, Math.min(1,(t-p.delay)/1900));
       var e = 1-Math.pow(1-k,4); /* ease-out quart assembly */
-      var tx = reduced ? p.hx : p.hx + Math.sin(now/900+p.ph)*2.2;
-      var ty = reduced ? p.hy : p.hy + Math.cos(now/1100+p.ph)*2.2;
+      var tx = p.hx, ty = p.hy;
+      if (!reduced && mugGeom){
+        var breath = 1 + Math.sin(now/2600)*0.009;
+        tx = mugGeom.cx + (p.hx-mugGeom.cx)*breath + Math.sin(now/1100+p.ph)*1.15;
+        ty = mugGeom.cy + (p.hy-mugGeom.cy)*breath + floatY + Math.cos(now/1300+p.ph)*1.15;
+      }
       /* critically-damped spring, dt-normalized */
       var stiff = 26 + 120*e, damp = Math.exp(-9.5*dtS);
       p.vx = (p.vx + (tx-p.x)*stiff*dtS) * damp;
@@ -1234,6 +1306,7 @@ function drawStage(now){
     }
   }
   if (lastAlpha !== 1) sctx.globalAlpha = 1;
+  if (!flying) drawSteam(now, dtS, W, H, floatY);
   if (particles.length) dismissLoader();
   if (reduced){ staticDirty = false; }
   else stageRaf = requestAnimationFrame(drawStage);
