@@ -3,27 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thio — Builder from Myanmar</title>
-<meta name="description" content="Thio builds offline-first PWAs, Linux desktop tools, browser games, automation and Myanmar-first products that still work when the network does not.">
-<meta property="og:title" content="Thio — Builder from Myanmar">
-<meta property="og:description" content="Offline-first PWAs · Linux desktop · browser games · automation · AI tools">
+<title>Thio (ath1t) — Myanmar developer building offline-first software</title>
+<meta name="description" content="Thio (ath1t) is a Myanmar developer building offline-first PWAs, Linux desktop tools, browser games, automation and Myanmar-first products that still work when the network does not.">
+<meta name="theme-color" content="#070c0a">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Thio (ath1t)">
+<meta property="og:title" content="Thio (ath1t) — Myanmar developer">
+<meta property="og:description" content="Offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products — built for real-world constraints, open-source by default.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ath1t.is-a.dev/">
+<!-- Canonical/og:url point at ath1t.github.io until is-a.dev PR #67015 merges
+     and HTTPS on ath1t.is-a.dev verifies; flip both (and re-add CNAME) then. -->
+<meta property="og:url" content="https://ath1t.github.io/">
 <meta property="og:image" content="https://ath1t.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thio (ath1t) — Myanmar developer, offline-first software">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://ath1t.is-a.dev/">
+<meta name="twitter:title" content="Thio (ath1t) — Myanmar developer">
+<meta name="twitter:description" content="Offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products.">
+<meta name="twitter:image" content="https://ath1t.github.io/og.png">
+<link rel="canonical" href="https://ath1t.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Thio","alternateName":"ath1t","url":"https://ath1t.github.io/","sameAs":["https://github.com/ath1t"],"jobTitle":"Software developer","homeLocation":{"@type":"Country","name":"Myanmar"},"knowsAbout":["Offline-first PWAs","Linux desktop","Browser games","Automation","Myanmar-first products"]}
+</script>
 <style>
 :root{
   --bg:#070c0a; --bg2:#0b120f; --card:#101813; --card2:#152019;
   --text:#eef5f1; --muted:#a9c2b6; --accent:#34d399; --accent2:#2dd4bf;
   --border:#22332a; --radius:20px;
-  --space:clamp(72px,10vw,120px);
+  --space:clamp(64px,9vw,104px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg);color-scheme:dark}
 body{
   background:
     radial-gradient(1000px 560px at 88% -12%, rgba(52,211,153,.18), transparent 62%),
@@ -32,7 +44,7 @@ body{
   color:var(--text);font-size:16px;
   font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 ::selection{background:rgba(52,211,153,.35);color:#fff}
 a{color:var(--accent);text-decoration:none}
@@ -43,19 +55,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .skip:focus{top:14px;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
 header{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px) saturate(1.3);
-  background:rgba(7,12,10,.78);border-bottom:1px solid var(--border)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px}
+  background:rgba(7,12,10,.82);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;height:68px}
 .logo{font-weight:850;letter-spacing:.05em;font-size:1.08rem;color:var(--text);
-  display:inline-flex;align-items:center;min-height:44px}
+  display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .logo span{color:var(--accent)}
-.nav-links{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:.95rem}
-.nav-links a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px}
+.nav-links{display:flex;gap:2px;flex-wrap:nowrap;align-items:center;font-size:.95rem;white-space:nowrap}
+.nav-links a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px}
 .nav-links a:hover{color:var(--text);text-decoration:none;background:rgba(255,255,255,.05)}
 .nav-links a.nav-cta{color:#06231a;background:linear-gradient(92deg,var(--accent),var(--accent2));
-  font-weight:800;margin-left:8px;padding:0 20px}
+  font-weight:800;margin-left:6px;padding:0 18px}
 .nav-links a.nav-cta:hover{color:#06231a;filter:brightness(1.07)}
-/* cinematic hero: oversized type + atmosphere, one CTA */
-.hero{position:relative;padding:clamp(72px,11vw,132px) 0 clamp(56px,8vw,88px);isolation:isolate}
+/* hero: copy + live status panel, CTA above the fold */
+.hero{position:relative;padding:clamp(44px,6vw,72px) 0 clamp(48px,7vw,80px);isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-40px -10vw auto;height:560px;z-index:-1;pointer-events:none;
   background:
     linear-gradient(rgba(52,211,153,.055) 1px,transparent 1px),
@@ -69,17 +81,22 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-
   filter:blur(10px);animation:hero-breathe 9s ease-in-out infinite alternate}
 @keyframes hero-drift{from{background-position:0 0,0 0}to{background-position:56px 28px,28px 56px}}
 @keyframes hero-breathe{from{opacity:.65;transform:scale(1)}to{opacity:1;transform:scale(1.09)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+  gap:clamp(28px,4vw,56px);align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--border);
   border-radius:999px;color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.09em;
   text-transform:uppercase;background:rgba(52,211,153,.08)}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
   box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-h1{font-size:clamp(2.75rem,8.2vw,5.4rem);line-height:1.02;letter-spacing:-.03em;
-  font-weight:850;margin:30px 0 24px;max-width:12.5ch;text-wrap:balance}
+h1{font-size:clamp(2.45rem,5.6vw,4.15rem);line-height:1.05;letter-spacing:-.03em;
+  font-weight:850;margin:24px 0 20px;max-width:15ch;text-wrap:balance}
 h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(1.08rem,2.4vw,1.32rem);color:var(--muted);max-width:660px;line-height:1.6}
-.hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;align-items:center}
+.lede{font-size:clamp(1.05rem,2.2vw,1.24rem);color:var(--muted);max-width:620px;line-height:1.6}
+.burmese{margin-top:14px;color:var(--muted);font-size:1rem;line-height:1.75;max-width:620px}
+.audience{margin-top:12px;color:var(--muted);font-size:.98rem;max-width:620px}
+.audience strong{color:var(--text)}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 30px;
   border-radius:999px;font-weight:800;font-size:1rem;
   transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
@@ -89,10 +106,20 @@ h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));
 .btn-primary:active{transform:translateY(0) scale(.98)}
 .btn-ghost{color:var(--muted);padding:14px 18px}
 .btn-ghost:hover{color:var(--text);text-decoration:underline}
-.proof{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:46px;padding-top:26px;
-  border-top:1px solid var(--border);color:var(--muted);font-size:.94rem;max-width:760px}
+.status-panel{background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--border);border-radius:var(--radius);padding:24px 24px 14px;
+  box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.status-panel h2{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px}
+.status-panel .panel-sub{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.status-list{list-style:none}
+.status-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:11px 0;border-top:1px solid var(--border);font-weight:650}
+.status-list .where{color:var(--muted);font-weight:500;font-size:.88rem;display:block}
+.proof{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:40px;padding-top:24px;
+  border-top:1px solid var(--border);color:var(--muted);font-size:.94rem}
 .proof strong{color:var(--text);font-size:1.06rem}
-.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .tag{padding:9px 16px;border:1px solid var(--border);border-radius:999px;font-size:.9rem;
   color:var(--muted);background:rgba(255,255,255,.025)}
 section{padding:var(--space) 0 8px}
@@ -111,19 +138,19 @@ h2{font-size:clamp(1.9rem,4.6vw,2.7rem);letter-spacing:-.02em;line-height:1.12;
   background:linear-gradient(90deg,var(--accent),transparent 72%);opacity:.75}
 .card::after{counter-increment:card;content:counter(card,decimal-leading-zero);
   position:absolute;right:22px;bottom:14px;font-size:.8rem;font-weight:800;
-  letter-spacing:.1em;color:rgba(169,194,182,.5)}
-.card:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.5);
+  letter-spacing:.1em;color:#9db8ab}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:rgba(52,211,153,.5);
   box-shadow:0 22px 46px rgba(0,0,0,.42)}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .card h3{font-size:1.28rem;letter-spacing:-.01em;line-height:1.25}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;
-  letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .badge-live{background:rgba(52,211,153,.15);color:#4ade80}
 .badge-exp{background:rgba(245,158,11,.16);color:#fbbf24}
 .badge-rel{background:rgba(45,212,191,.15);color:#5eead4}
 .card p{color:var(--muted);font-size:1rem;flex:1}
-.card .note{font-size:.9rem;color:#e3bc5e;border-left:3px solid rgba(227,188,94,.55);padding-left:12px}
+.card .note{font-size:.9rem;color:#e3bc5e;border-left:3px solid rgba(227,188,94,.55);padding-left:12px;flex:none}
 .card-links{display:flex;gap:6px 10px;font-weight:700;font-size:.96rem;flex-wrap:wrap;margin-top:4px}
 .card-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:10px}
 .card-links a:hover{background:rgba(52,211,153,.09)}
@@ -150,7 +177,6 @@ h2{font-size:clamp(1.9rem,4.6vw,2.7rem);letter-spacing:-.02em;line-height:1.12;
 footer{border-top:1px solid var(--border);padding:30px 0 42px;color:var(--muted);font-size:.93rem}
 .footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .footer-row a{display:inline-flex;align-items:center;min-height:44px}
-/* reveal only when JS runs: no-JS keeps content visible */
 html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
 html.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -158,13 +184,19 @@ html.js .reveal.in{opacity:1;transform:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html.js .reveal{opacity:1;transform:none}
 }
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .status-panel{max-width:560px}
+}
 @media (max-width:640px){
-  .hero{padding-top:60px}
+  .hero{padding-top:40px}
   h1{max-width:none}
   .hero-cta .btn-primary{flex:1 1 100%}
   .hero-cta .btn-ghost{flex:1 1 100%}
-  .nav-links a{padding:0 9px}
-  .nav-links a.nav-cta{margin-left:2px;padding:0 16px}
+  .nav-links{font-size:.9rem}
+  .nav-links a{padding:0 8px}
+  .nav-links a.nav-cta{margin-left:2px;padding:0 14px}
+  .nav-hide-sm{display:none!important}
   .card{padding:26px 22px 20px}
   .proof{gap:8px 18px}
 }
@@ -177,9 +209,8 @@ html.js .reveal.in{opacity:1;transform:none}
     <nav aria-label="Main">
       <a class="logo" href="#top">THIO<span>.</span></a>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
-        <a href="#principles">Principles</a>
+        <a href="#stack" class="nav-hide-sm">Stack</a>
+        <a href="#principles" class="nav-hide-sm">Principles</a>
         <a href="https://github.com/ath1t">GitHub</a>
         <a class="nav-cta" href="#projects">See my projects</a>
       </div>
@@ -189,12 +220,28 @@ html.js .reveal.in{opacity:1;transform:none}
 
 <main id="top" class="wrap">
   <div class="hero">
-    <span class="eyebrow">Based in Myanmar</span>
-    <h1>Hey, I'm Thio.<br>I build software that <span class="grad">still works when the network doesn't.</span></h1>
-    <p class="lede">Offline-first PWAs, Linux desktop tools, browser games, automation and AI-assisted products — built for constrained, real-world environments, with Myanmar users first.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#projects">See my projects</a>
-      <a class="btn btn-ghost" href="https://github.com/ath1t">github.com/ath1t</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Myanmar developer · ath1t</span>
+        <h1>Hey, I'm Thio.<br>I build software that <span class="grad">still works when the network doesn't.</span></h1>
+        <p class="lede">Offline-first PWAs, Linux desktop tools, browser games, automation and AI-assisted products — built for constrained, real-world environments, with Myanmar users first.</p>
+        <p class="burmese" lang="my">အင်တာနက် အခြေအနေ မကောင်းတဲ့နေရာတွေမှာပါ အလုပ်လုပ်နိုင်တဲ့ software တွေကို မြန်မာအသုံးပြုသူတွေအတွက် တည်ဆောက်နေပါတယ်။</p>
+        <p class="audience">For <strong>Myanmar users, Linux desktop fans and open-source contributors</strong> — try a project, open an issue, or just say hi.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-ghost" href="https://github.com/ath1t">github.com/ath1t</a>
+        </div>
+      </div>
+      <aside class="status-panel" aria-label="Featured project status">
+        <h2>Featured · status</h2>
+        <p class="panel-sub">Honest labels, synced from my GitHub README.</p>
+        <ul class="status-list" id="hero-status-list">
+          <li><span>Glassy<span class="where">Linux Wayland</span></span><span class="badge badge-exp">Experimental</span></li>
+          <li><span>MHW — Hunters of Shadebloom<span class="where">Browser</span></span><span class="badge badge-live">Live</span></li>
+          <li><span>WorldSign<span class="where">Web</span></span><span class="badge badge-live">Live</span></li>
+          <li><span>MySub<span class="where">Web + Automation</span></span><span class="badge badge-live">Live</span></li>
+        </ul>
+      </aside>
     </div>
     <div class="proof" aria-label="At a glance">
       <span><strong>4</strong> featured projects</span>
@@ -203,70 +250,55 @@ html.js .reveal.in{opacity:1;transform:none}
       <span><strong>Synced</strong> from my GitHub README</span>
     </div>
     <div class="tags" id="interest-tags" aria-label="Focus areas">
-      <span class="tag">Offline-first PWAs</span>
-      <span class="tag">Linux desktop — GNOME · Cinnamon · Hyprland</span>
-      <span class="tag">Browser games</span>
-      <span class="tag">Automation</span>
-      <span class="tag">AI tools</span>
-      <span class="tag">Myanmar-first products</span>
+      <span class="tag">Offline-first web applications and progressive web apps</span>
+      <span class="tag">Linux desktop software</span>
+      <span class="tag">Browser games and retro digital interfaces</span>
+      <span class="tag">Automation and developer tooling</span>
+      <span class="tag">Networking</span>
+      <span class="tag">Myanmar-first products for Burmese language users and real local constraints</span>
     </div>
   </div>
 
   <section id="projects">
     <p class="kicker">01 · Proof</p>
     <h2>Featured projects</h2>
-    <p class="section-sub">Real, working things — each one built, shipped and verified, with honest status labels.</p>
+    <p class="section-sub">Real projects with honest status labels — live, released, or experimental — so you know exactly what state each one is in.</p>
     <div class="grid" id="featured-grid">
 
       <article class="card reveal">
-        <div class="card-top"><h3>MySub</h3><span class="badge badge-live">Live</span></div>
-        <p>Myanmar-first public proxy subscription aggregator. Scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text / Base64 / Clash / sing-box endpoints.</p>
+        <div class="card-top"><h3>Glassy — Caelestia shell, one line</h3><span class="badge badge-exp">Experimental · Linux Wayland</span></div>
+        <p>A friendly one-line setup for the Caelestia shell on Quickshell (Wayland):</p>
+        <p class="note">Caution: get.sh currently clones the shell only — it does not install Hyprland, Quickshell, Qt6, fonts, or other dependencies, so it is not a complete install on a clean machine yet.</p>
         <div class="card-links">
-          <a href="https://mysub.ath1t.workers.dev/">Live dashboard →</a>
-          <a href="https://github.com/ath1t/mysub">Repository</a>
+          <a href="https://github.com/ath1t/Glassy">Repository</a>
+          <a href="https://github.com/ath1t/Glassy-archive-2026">Archive</a>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-top"><h3>MHW — Hunters of Shadebloom</h3><span class="badge badge-live">Live</span></div>
-        <p>A third-person Three.js hunting game in the browser. Hunt and capture creatures, gather resources, cook meals, forge gear and save progress — with landscape controls and a virtual stick for phones. No install, just play.</p>
+        <div class="card-top"><h3>MHW — Hunters of Shadebloom</h3><span class="badge badge-live">Live · Browser</span></div>
+        <p>Grab a weapon and explore — a third-person Three.js hunting game set across Shadebloom Hamlet and the Verdant Rift. Hunt and capture creatures, gather resources, cook meals, forge gear, and save progress in the browser. It includes landscape controls and a virtual stick for phones.</p>
         <div class="card-links">
-          <a href="https://mhw.ath1t.workers.dev/">Play in browser →</a>
           <a href="https://github.com/ath1t/MHW">Repository</a>
+          <a href="https://mhw.ath1t.workers.dev/">Play live →</a>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-top"><h3>WorldSign</h3><span class="badge badge-live">Live</span></div>
-        <p>A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export and strict data-consent rules.</p>
+        <div class="card-top"><h3>WorldSign</h3><span class="badge badge-live">Live · Web</span></div>
+        <p>A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export, and strict data-consent rules.</p>
         <div class="card-links">
-          <a href="https://worldsign-theta.vercel.app/">Live site →</a>
           <a href="https://github.com/ath1t/WorldSign">Repository</a>
+          <a href="https://worldsign-theta.vercel.app/">Live site →</a>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-top"><h3>Glassy</h3><span class="badge badge-exp">Experimental</span></div>
-        <p>A friendly one-line setup for the Caelestia shell on Quickshell (Wayland), bringing a glassy, macOS-taste desktop to Linux.</p>
-        <p class="note">Caution: the installer currently clones the shell only — it does not install Hyprland, Quickshell, Qt6 or fonts yet, so it is not a complete install on a clean machine.</p>
+        <div class="card-top"><h3>MySub</h3><span class="badge badge-live">Live · Web + Automation</span></div>
+        <p>Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins.</p>
         <div class="card-links">
-          <a href="https://github.com/ath1t/Glassy">Repository →</a>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="card-top"><h3>Canva Linux App</h3><span class="badge badge-rel">v1.1.0 released</span></div>
-        <p>An unofficial Tauri desktop shell for canva.com on Linux — sign-in through Canva, offline queue and tray controls, with real editing done by Canva online.</p>
-        <div class="card-links">
-          <a href="https://github.com/ath1t/canva-linux-app">Repository →</a>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="card-top"><h3>Centered Cinnamon Dock</h3><span class="badge badge-rel">Fork · v1.7</span></div>
-        <p>My fork of the Cinnamon dock extension, tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, and settings / auto-hide fixes. Shared for friends who want a clean, centered dock.</p>
-        <div class="card-links">
-          <a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Get the extension →</a>
+          <a href="https://github.com/ath1t/mysub">Repository</a>
+          <a href="https://mysub.ath1t.workers.dev/">Live dashboard →</a>
         </div>
       </article>
 
@@ -279,9 +311,9 @@ html.js .reveal.in{opacity:1;transform:none}
     <h2>More projects</h2>
     <p class="section-sub">Smaller tools, experiments and forks.</p>
     <ul class="more-list" id="more-list">
-      <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Centered Cinnamon Dock (fork)</a> — v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8.</li>
-      <li><a href="https://github.com/ath1t/canva-linux-app">Canva Linux App</a> — Tauri desktop shell for canva.com, v1.1.0 released.</li>
-      <li><a href="https://github.com/ath1t/led-signboard">LED Sign Board</a> — Offline-first responsive PWA with Myanmar/English support.</li>
+      <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Centered Cinnamon Dock (fork)</a> — v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, settings and auto-hide fixes. Caution: flickering icons may occur on some themes/setups; disable zoom if it happens.</li>
+      <li><a href="https://github.com/ath1t/canva-linux-app">Canva Linux App</a> — Tauri desktop shell for canva.com, v1.1.0 released; offline queue and tray controls, uses Canva online for real editing.</li>
+      <li><a href="https://github.com/ath1t/led-signboard">LED Sign Board</a> — Offline-first responsive PWA with Myanmar/English support and local storage.</li>
       <li><a href="https://github.com/ath1t/my-mbti-test">MBTI Tester</a> — Personality test web app.</li>
       <li><a href="https://github.com/ath1t/flirt_fast">Flirt Fast</a> — Typing-tutor mini game.</li>
       <li><a href="https://github.com/ath1t/Loves_me_not">Loves Me Not</a> — Mini-game experiment.</li>
@@ -295,9 +327,10 @@ html.js .reveal.in{opacity:1;transform:none}
     <h2>Core stack</h2>
     <p class="section-sub">Simple architecture, minimal dependencies, free and open-source where possible.</p>
     <div class="stack" id="stack-list">
-      <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Three.js</span>
-      <span>Rust</span><span>GitHub Actions</span><span>Cloudflare</span><span>Vercel</span>
-      <span>Linux</span><span>Docker</span><span>AI / LLM APIs</span>
+      <span>AI/LLM APIs</span><span>Python</span><span>JavaScript</span><span>TypeScript</span>
+      <span>HTML</span><span>CSS</span><span>Three.js</span><span>Rust</span>
+      <span>GitHub Actions</span><span>Cloudflare</span><span>Vercel</span>
+      <span>Linux / GNOME / Cinnamon / Hyprland</span><span>Docker</span>
     </div>
   </section>
 
@@ -307,20 +340,20 @@ html.js .reveal.in{opacity:1;transform:none}
     <p class="section-sub">The rules behind everything above.</p>
     <div class="principles" id="principles-list">
       <div class="principle reveal">
-        <h3>Complete, not snippets</h3>
-        <p>Whole working solutions with structure, config and deploy steps — not disconnected code fragments.</p>
+        <h3>Build complete solutions</h3>
+        <p>Build complete solutions rather than disconnected snippets.</p>
       </div>
       <div class="principle reveal">
-        <h3>Verified before claimed</h3>
-        <p>Built, merged, deployed, published and device-confirmed are different states. I say which one it is.</p>
+        <h3>Prefer simple architecture</h3>
+        <p>Prefer simple architecture and avoid unnecessary dependencies.</p>
       </div>
       <div class="principle reveal">
-        <h3>Built for real constraints</h3>
-        <p>Slow networks, blocked sites, low-end phones, Burmese text rendering — designed for, not worked around.</p>
+        <h3>Verify behavior before claiming</h3>
+        <p>Verify behavior before claiming it works; distinguish built, merged, deployed, published, and device-confirmed states.</p>
       </div>
       <div class="principle reveal">
-        <h3>Open by default</h3>
-        <p>Open-source tooling and honest labels. If something is experimental or incomplete, the README says so.</p>
+        <h3>Prioritize security, maintainability</h3>
+        <p>Prioritize security, maintainability, and performance.</p>
       </div>
     </div>
   </section>
@@ -330,7 +363,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <p class="kicker">05 · Say hi</p>
       <h2>Let's build something that works.</h2>
       <p>Found a bug, have an idea, or want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports and stars are always welcome.</p>
-      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-primary" href="https://github.com/ath1t">Say hi on GitHub</a>
     </div>
   </section>
 </main>
@@ -358,10 +391,10 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 /* === README sync: portfolio data mirrors github.com/ath1t profile README === */
 function stripMd(t){
   return t
-    .replace(/!\[[^\]]*\]\([^)]*\)/g,'')            // images/badges
-    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')          // links -> text
-    .replace(/<[^>]+>/g,'')                           // html tags
-    .replace(/`([^`]*)`/g,'$1')                       // inline code
+    .replace(/!\[[^\]]*\]\([^)]*\)/g,'')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+    .replace(/<[^>]+>/g,'')
+    .replace(/`([^`]*)`/g,'$1')
     .replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1')
     .replace(/\s+/g,' ').trim();
 }
@@ -373,9 +406,21 @@ function sectionBody(md, headingRe){
   }
   return out.join('\n');
 }
+/* Bullet list with wrapped continuation lines joined into their bullet. */
+function bulletList(body){
+  var items = [], cur = null;
+  body.split('\n').forEach(function(line){
+    var m = line.match(/^-\s+(.+)$/);
+    if (m){ if (cur != null) items.push(cur); cur = m[1].trim(); return; }
+    if (cur != null && line.trim() && !/^!\[|^#|^</.test(line.trim()))
+      cur += ' ' + line.trim();
+    else if (!line.trim() && cur != null){ items.push(cur); cur = null; }
+  });
+  if (cur != null) items.push(cur);
+  return items;
+}
 function parseReadme(md){
   var data = {featured:[], more:[], stack:[], interests:[], principles:[]};
-  // Featured: ### ● Name blocks inside Featured section
   var feat = sectionBody(md, /Featured projects/i);
   var blocks = feat.split(/^###\s+/m).slice(1);
   blocks.forEach(function(block){
@@ -384,65 +429,74 @@ function parseReadme(md){
     if (!name) return;
     var status = '', m = block.match(/status-([a-zA-Z]+)/i) || block.match(/Status:\s*([A-Za-z]+)/i);
     if (m) status = m[1];
-    // links line(s): [Label](url) pairs, skip badge/image links
+    var platform = '', pm = block.match(/Platform:\s*([^\]]+)\]/i) ||
+      block.match(/platform-([^)\s]+)/i);
+    if (pm) platform = decodeURIComponent(pm[1].replace(/-/g,' ')).trim();
     var links = [], lm, linkRe = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
     while ((lm = linkRe.exec(block)) !== null){
       if (/img\.shields\.io/.test(lm[2])) continue;
       if (/^(Repository|Live|Play|Archive|Dashboard|Site)/i.test(lm[1]) || /github\.com\/ath1t\//.test(lm[2]))
         links.push({label: stripMd(lm[1]), url: lm[2]});
     }
-    // dedupe links by url, prefer last label (footer links line wins)
     var seen = {}, dedup = [];
     links.slice().reverse().forEach(function(l){ if(!seen[l.url]){seen[l.url]=1;dedup.unshift(l);} });
-    // first descriptive paragraph + caution note
     var desc = '', note = '', inCode = false, para = [];
     function flush(){
       if (!para.length) return;
       var text = stripMd(para.join(' ')); para = [];
       if (!text) return;
       if (/^Caution:/i.test(text)){ if(!note) note = text; return; }
-      if (/^(Repository|Archive)\b[^.]*·/.test(text)) return; // footer links line
-      if (!desc && text.length > 40) desc = text;
-      else if (desc && (/:$/.test(desc) || desc.length < 90) && text.length > 30)
+      if (/^(Repository|Archive)\b[^.]*·/.test(text)) return;
+      if (/^Play in browser/i.test(text)) return;
+      if (/archived at/i.test(text) && desc) return; // archive sentence, not the pitch
+      if (!desc && text.length > 25) desc = text;
+      else if (desc && /:$/.test(desc) && text.length > 30)
         desc = desc.replace(/:$/,'') + ' — ' + text;
     }
     lines.slice(1).forEach(function(line){
       if (/^```/.test(line)){ inCode = !inCode; flush(); return; }
       if (inCode) return;
       if (!line.trim()){ flush(); return; }
-      if (/^!\[Status/.test(line) || /^!\[Platform/.test(line)) return;
+      if (/^!\[Status/.test(line) || /^!\[Platform/.test(line) || /^!\[Animated/.test(line)) return;
       if (/^\[Repository\]/.test(line.trim())){ flush(); return; }
       para.push(line.replace(/^>\s?/,''));
     });
     flush();
-    data.featured.push({name:name, status:status, desc:desc, note:note, links:dedup});
+    data.featured.push({name:name, status:status, platform:platform, desc:desc, note:note, links:dedup});
   });
-  // More projects: - [Name](url) — description
-  sectionBody(md, /More projects/i).split('\n').forEach(function(line){
-    var mm = line.match(/^-\s+\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)\s*[—–-]\s*(.+)$/);
+  bulletList(sectionBody(md, /More projects/i)).forEach(function(item){
+    var mm = item.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)\s*[—–-]\s*(.+)$/);
     if (mm) data.more.push({name:stripMd(mm[1]), url:mm[2], desc:stripMd(mm[3])});
   });
-  // Core stack: first non-empty, non-image line, split by ·
-  var stackLines = sectionBody(md, /Core stack/i).split('\n')
-    .map(function(l){return l.trim();})
-    .filter(function(l){return l && !/^!\[|^\[|</.test(l);});
-  if (stackLines.length)
-    data.stack = stackLines[0].split('·').map(function(x){return stripMd(x);}).filter(Boolean);
-  // Interests + principles: bullet lists
-  [['interests',/Current interests/i],['principles',/Working principles/i]].forEach(function(pair){
-    sectionBody(md, pair[1]).split('\n').forEach(function(line){
-      var mm = line.match(/^-\s+(.+)$/);
-      if (mm) data[pair[0]].push(stripMd(mm[1]));
-    });
+  /* Core stack: join wrapped lines until a blank/image line, then split by · */
+  var stackText = [];
+  sectionBody(md, /Core stack/i).split('\n').forEach(function(l){
+    var t = l.trim();
+    if (!t || /^!\[|^\[|</.test(t)) return;
+    stackText.push(t);
   });
+  if (stackText.length)
+    data.stack = stackText.join(' ').split('·')
+      .map(function(x){return stripMd(x);}).filter(Boolean);
+  data.interests = bulletList(sectionBody(md, /Current interests/i)).map(stripMd).filter(Boolean);
+  data.principles = bulletList(sectionBody(md, /Working principles/i)).map(stripMd).filter(Boolean);
   return data;
 }
-function badgeFor(status){
+/* Principle heading derived from its own bullet, so title always matches text. */
+function principleTitle(text){
+  var head = text.split(/[;—]/)[0]
+    .replace(/\s+rather than.*$/i,'').trim();
+  var words = head.split(/\s+/);
+  if (words.length > 4) head = words.slice(0,4).join(' ');
+  return head.replace(/\s+(and|or)$/i,'').replace(/[.,:]$/,'');
+}
+function badgeFor(status, platform){
   var s = (status||'').toLowerCase();
-  if (s === 'live') return ['badge-live','Live'];
-  if (s === 'experimental') return ['badge-exp','Experimental'];
-  if (s) return ['badge-rel', status.charAt(0).toUpperCase()+status.slice(1)];
-  return ['badge-rel','Project'];
+  var label = s ? status.charAt(0).toUpperCase()+status.slice(1) : 'Project';
+  if (platform) label += ' · ' + platform;
+  if (s === 'live') return ['badge-live', label];
+  if (s === 'experimental') return ['badge-exp', label];
+  return ['badge-rel', label];
 }
 function el(tag, cls, text){
   var n = document.createElement(tag);
@@ -451,11 +505,15 @@ function el(tag, cls, text){
   return n;
 }
 function safeLink(label, url){
-  if (!/^https?:\/\//i.test(url)) return null;
+  if (!/^https:\/\//i.test(url)) return null;
   var a = el('a', null, label); a.href = url; return a;
 }
 function renderSync(data){
-  if (!data || data.featured.length < 3) return false; // keep static fallback
+  /* Quality gate: enough featured cards, each with a real description. */
+  var solid = data && data.featured.filter(function(p){
+    return p.name && p.desc && p.desc.length >= 25 && p.links.length >= 1;
+  });
+  if (!solid || solid.length < 3) return false;
   var grid = document.getElementById('featured-grid');
   if (grid){
     grid.textContent = '';
@@ -463,7 +521,7 @@ function renderSync(data){
       var card = el('article','card reveal in');
       var top = el('div','card-top');
       top.appendChild(el('h3', null, p.name));
-      var b = badgeFor(p.status);
+      var b = badgeFor(p.status, p.platform);
       top.appendChild(el('span','badge '+b[0], b[1]));
       card.appendChild(top);
       if (p.desc) card.appendChild(el('p', null, p.desc));
@@ -475,6 +533,19 @@ function renderSync(data){
       });
       if (links.childNodes.length) card.appendChild(links);
       grid.appendChild(card);
+    });
+  }
+  var panel = document.getElementById('hero-status-list');
+  if (panel){
+    panel.textContent = '';
+    data.featured.forEach(function(p){
+      var li = el('li');
+      var left = el('span', null, p.name);
+      if (p.platform) left.appendChild(el('span','where', p.platform));
+      li.appendChild(left);
+      var b = badgeFor(p.status, '');
+      li.appendChild(el('span','badge '+b[0], b[1]));
+      panel.appendChild(li);
     });
   }
   var more = document.getElementById('more-list');
@@ -498,16 +569,15 @@ function renderSync(data){
     tags.textContent = '';
     data.interests.forEach(function(s){
       var short = s.split('—')[0].split(',')[0].trim();
-      tags.appendChild(el('span','tag', short.length > 46 ? s.slice(0,46).trim()+'…' : short));
+      tags.appendChild(el('span','tag', short));
     });
   }
   var pr = document.getElementById('principles-list');
   if (pr && data.principles.length >= 3){
-    var titles = ['Complete, not snippets','Verified before claimed','Built for real constraints','Open by default'];
     pr.textContent = '';
-    data.principles.forEach(function(s, i){
+    data.principles.forEach(function(s){
       var d = el('div','principle reveal in');
-      d.appendChild(el('h3', null, titles[i] || ('Principle '+(i+1))));
+      d.appendChild(el('h3', null, principleTitle(s)));
       d.appendChild(el('p', null, s));
       pr.appendChild(d);
     });
@@ -515,9 +585,21 @@ function renderSync(data){
   return true;
 }
 if (typeof document !== 'undefined' && typeof fetch !== 'undefined'){
-  fetch('https://raw.githubusercontent.com/ath1t/ath1t/main/README.md?t=' + Date.now(), {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function(md){ renderSync(parseReadme(md)); })
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
+  fetch('https://raw.githubusercontent.com/ath1t/ath1t/main/README.md',
+        {cache:'default', signal: ctrl ? ctrl.signal : undefined})
+    .then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error(r.status);
+      var len = +(r.headers.get('content-length') || 0);
+      if (len > 262144) throw new Error('too large');
+      return r.text();
+    })
+    .then(function(md){
+      if (md.length > 262144) return; // size cap: keep static fallback
+      renderSync(parseReadme(md));
+    })
     .catch(function(){ /* static fallback stays */ });
 }
 </script>
