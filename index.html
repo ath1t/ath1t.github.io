@@ -309,13 +309,13 @@ body.work-mode .stage-intro,body.work-mode .explore-btn,body.work-mode .stage-th
 .work-card:hover{transform:translate(-50%,-52%) scale(1.025)}
 .work-card .glyph{position:absolute;left:50%;top:42%;width:46%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 .work-card .wc-name{position:absolute;left:24px;right:24px;bottom:24px;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-shadow:0 3px 14px rgba(0,0,0,.4)}
-.work-card .wc-open{position:absolute;left:24px;top:20px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.work-card .wc-open{position:absolute;left:20px;top:18px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.42);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .work-card.swap{animation:cardSwap .55s var(--ease)}
 @keyframes cardSwap{0%{opacity:0;transform:translate(-50%,-42%) scale(.82) rotate(-2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
 .work-meta{position:absolute;left:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#f5f4f0}
 .work-meta .num{font-family:Georgia,serif;font-style:italic;font-size:30px}
 .work-meta .nm{font-size:17px;font-weight:650;margin-top:2px}
-.work-meta .cat{font-size:13px;color:#a8a8a2;margin-top:2px}
+.work-meta .cat{font-size:13.5px;color:#d6d6d2;margin-top:2px}
 .work-count{position:absolute;right:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#cfcfc9;font-size:14px;text-align:right}
 .work-arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .work-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
@@ -1204,11 +1204,11 @@ function sampleAvatar(){
       for (var y=0;y<S;y+=step) for (var x=0;x<S;x+=step){
         var i = (y*S+x)*4, r=data[i], g=data[i+1], b=data[i+2], a=data[i+3];
         var lum = (r+g+b)/3;
-        if (a < 40 || lum < 18) continue;
-        if (Math.random() < 0.14) continue;
+        if (a < 40 || lum < 9) continue;
+        
         /* boost saturation toward palette for colorful squares */
-        var c = 'rgb(' + Math.min(255,r*1.25+18) + ',' + Math.min(255,g*1.25+18) + ',' + Math.min(255,b*1.25+18) + ')';
-        out.push({x:ox + x/S*size, y:oy + y/S*size, c:c, s:innerWidth<640?3.4:3});
+        var c = Math.random() < 0.34 ? PALETTE[(Math.random()*PALETTE.length)|0] : 'rgb(' + Math.min(255,r*1.45+34) + ',' + Math.min(255,g*1.45+34) + ',' + Math.min(255,b*1.45+34) + ')';
+        out.push({x:ox + x/S*size, y:oy + y/S*size, c:c, s:innerWidth<640?3.8:3.6});
       }
       if (out.length < 300) throw new Error('sparse');
       seedParticles(out);
