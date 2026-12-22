@@ -192,6 +192,7 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
  .aurora{transform:none}
 }
+.manifesto{padding-top:16vh;padding-bottom:16vh}.work-row{padding-top:44px;padding-bottom:44px}.principle{padding:26px 30px}.principle h3{margin-bottom:0;font-family:var(--mono);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -214,26 +215,24 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
   <div class="hero">
     <div class="aurora" aria-hidden="true"></div>
     <p class="corner tl"><span class="dot" aria-hidden="true"></span>Open-source · Say hi</p>
-    <p class="corner tr">Yangon, Myanmar<br>ath1t · Portfolio</p>
-    <p class="hero-kicker">Welcome — Myanmar developer</p>
+    <p class="corner tr">Yangon, Myanmar</p>
+    <p class="hero-kicker">Welcome</p>
     <h1>
       <span class="line-mask d1"><span class="giant">Thio</span></span>
       <span class="line-mask d2"><span class="role">builds software that <em>still works when the network doesn't.</em></span></span>
     </h1>
     <div class="hero-meta">
       <div>
-        <p class="lede">Offline-first PWAs, Linux desktop tools, browser games, automation and AI-assisted products — built for constrained, real-world environments, with Myanmar users first.</p>
-        <p class="burmese" lang="my">အင်တာနက် အခြေအနေ မကောင်းတဲ့နေရာတွေမှာပါ အလုပ်လုပ်နိုင်တဲ့ software တွေကို မြန်မာအသုံးပြုသူတွေအတွက် တည်ဆောက်နေပါတယ်။</p>
-        <p class="audience">For <strong>Myanmar users, Linux desktop fans and open-source contributors</strong> — try a project, open an issue, or just say hi.</p>
+        <p class="lede">Offline-first PWAs · Linux tools · browser games · AI products.</p>
+        <p class="burmese" lang="my">အင်တာနက် မကောင်းတဲ့နေရာတွေမှာပါ အလုပ်လုပ်တဲ့ software — မြန်မာအသုံးပြုသူတွေအတွက်။</p>
         <div class="hero-cta">
           <a class="btn btn-primary magnetic" href="#projects">See selected work</a>
           <a class="btn btn-ghost" href="https://github.com/ath1t">github.com/ath1t</a>
         </div>
       </div>
       <aside class="credits" aria-label="Featured project status">
-        <h2>Featured · Status credits</h2>
-        <p class="panel-sub">Honest labels, synced from my GitHub README. 4 featured · 8 more · open-source by default.</p>
-        <ul class="status-list" id="hero-status-list">
+        <h2>Status</h2>
+            <ul class="status-list" id="hero-status-list">
           <li><span>Glassy<span class="where">Linux Wayland</span></span><span class="badge badge-exp">Experimental</span></li>
           <li><span>MHW — Hunters of Shadebloom<span class="where">Browser</span></span><span class="badge badge-live">Live</span></li>
           <li><span>WorldSign<span class="where">Web</span></span><span class="badge badge-live">Live</span></li>
@@ -246,14 +245,12 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
 
   <!-- SCENE 02 · MANIFESTO -->
   <section class="manifesto" aria-label="Manifesto">
-    <p id="manifesto-text">Useful software for constrained, real-world environments — offline-first, Myanmar-first, and honest about exactly what state it is in.</p>
+    <p id="manifesto-text">Offline-first. Myanmar-first. Honest about what's live.</p>
     <div class="tags" id="interest-tags" aria-label="Focus areas">
-      <span class="tag">Offline-first web applications and progressive web apps</span>
-      <span class="tag">Linux desktop software</span>
-      <span class="tag">Browser games and retro digital interfaces</span>
-      <span class="tag">Automation and developer tooling</span>
-      <span class="tag">Networking</span>
-      <span class="tag">Myanmar-first products for Burmese language users and real local constraints</span>
+      <span class="tag">Offline-first PWAs</span>
+      <span class="tag">Linux desktop</span>
+      <span class="tag">Browser games</span>
+      <span class="tag">Automation &amp; AI</span>
     </div>
   </section>
 
@@ -267,45 +264,44 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
   <section class="paper" id="projects">
     <p class="kicker">01 · Selected work</p>
     <h2>Featured<br>projects</h2>
-    <p class="section-sub">Real projects with honest status labels — live, released, or experimental — so you know exactly what state each one is in.</p>
     <div class="work-index" id="featured-grid">
       <article class="work-row reveal">
         <div class="work-head"><h3>Glassy — Caelestia shell, one line</h3><span class="badge badge-exp">Experimental · Linux Wayland</span></div>
-        <p>A friendly one-line setup for the Caelestia shell on Quickshell (Wayland):</p>
-        <p class="note">Caution: get.sh currently clones the shell only — it does not install Hyprland, Quickshell, Qt6, fonts, or other dependencies, so it is not a complete install on a clean machine yet.</p>
+        <p>One-line Caelestia shell setup for Quickshell (Wayland).</p>
+        <p class="note">Caution: clone-only — not a complete install yet.</p>
         <div class="work-links"><a href="https://github.com/ath1t/Glassy">Repository</a><a href="https://github.com/ath1t/Glassy-archive-2026">Archive</a></div>
       </article>
       <article class="work-row reveal">
         <div class="work-head"><h3>MHW — Hunters of Shadebloom</h3><span class="badge badge-live">Live · Browser</span></div>
-        <p>Grab a weapon and explore — a third-person Three.js hunting game set across Shadebloom Hamlet and the Verdant Rift. Hunt and capture creatures, gather resources, cook meals, forge gear, and save progress in the browser. It includes landscape controls and a virtual stick for phones.</p>
+        <p>Third-person Three.js hunting game. Explore, hunt, forge — saves in-browser.</p>
         <div class="work-links"><a href="https://github.com/ath1t/MHW">Repository</a><a href="https://mhw.ath1t.workers.dev/">Play live →</a></div>
       </article>
       <article class="work-row reveal">
         <div class="work-head"><h3>WorldSign</h3><span class="badge badge-live">Live · Web</span></div>
-        <p>A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export, and strict data-consent rules.</p>
+        <p>Sign-language dictionary, Myanmar Sign Language first. Burmese / English.</p>
         <div class="work-links"><a href="https://github.com/ath1t/WorldSign">Repository</a><a href="https://worldsign-theta.vercel.app/">Live site →</a></div>
       </article>
       <article class="work-row reveal">
         <div class="work-head"><h3>MySub</h3><span class="badge badge-live">Live · Web + Automation</span></div>
-        <p>Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins.</p>
+        <p>Myanmar-first subscription aggregator. Updated every 6 hours, Top 100 by GitHub-measured latency.</p>
+        <p class="note">Third-party nodes — test in your client; avoid sensitive logins.</p>
         <div class="work-links"><a href="https://github.com/ath1t/mysub">Repository</a><a href="https://mysub.ath1t.workers.dev/">Live dashboard →</a></div>
       </article>
     </div>
-    <p class="sync-note">Synced from <a href="https://github.com/ath1t">github.com/ath1t</a> profile README — edit the README and this page updates on next load.</p>
+    <p class="sync-note">Synced from <a href="https://github.com/ath1t">github.com/ath1t</a> README.</p>
 
     <div class="more-head" id="more">
       <p class="kicker">02 · Depth</p>
       <h2>More<br>projects</h2>
-      <p class="section-sub">Smaller tools, experiments and forks.</p>
-      <ul class="more-list" id="more-list">
-        <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Centered Cinnamon Dock (fork)</a><span class="more-desc">v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, settings and auto-hide fixes. Caution: flickering icons may occur on some themes/setups; disable zoom if it happens.</span></li>
-        <li><a href="https://github.com/ath1t/canva-linux-app">Canva Linux App</a><span class="more-desc">Tauri desktop shell for canva.com, v1.1.0 released; offline queue and tray controls, uses Canva online for real editing.</span></li>
-        <li><a href="https://github.com/ath1t/led-signboard">LED Sign Board</a><span class="more-desc">Offline-first responsive PWA with Myanmar/English support and local storage.</span></li>
-        <li><a href="https://github.com/ath1t/my-mbti-test">MBTI Tester</a><span class="more-desc">Personality test web app.</span></li>
-        <li><a href="https://github.com/ath1t/flirt_fast">Flirt Fast</a><span class="more-desc">Typing-tutor mini game.</span></li>
-        <li><a href="https://github.com/ath1t/Loves_me_not">Loves Me Not</a><span class="more-desc">Mini-game experiment.</span></li>
-        <li><a href="https://github.com/ath1t/layout-spark">Layout Spark</a><span class="more-desc">Random layout generator.</span></li>
-        <li><a href="https://github.com/ath1t/tg-bot">tg-bot</a><span class="more-desc">Telegram bot written in Python.</span></li>
+        <ul class="more-list" id="more-list">
+        <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Centered Cinnamon Dock (fork)</a><span class="more-desc">v1.7 · Mint 27. Caution: icons may flicker.</span></li>
+        <li><a href="https://github.com/ath1t/canva-linux-app">Canva Linux App</a><span class="more-desc">Tauri shell for canva.com · v1.1.0</span></li>
+        <li><a href="https://github.com/ath1t/led-signboard">LED Sign Board</a><span class="more-desc">Offline PWA · Myanmar / English</span></li>
+        <li><a href="https://github.com/ath1t/my-mbti-test">MBTI Tester</a><span class="more-desc">Personality test.</span></li>
+        <li><a href="https://github.com/ath1t/flirt_fast">Flirt Fast</a><span class="more-desc">Typing game.</span></li>
+        <li><a href="https://github.com/ath1t/Loves_me_not">Loves Me Not</a><span class="more-desc">Mini-game.</span></li>
+        <li><a href="https://github.com/ath1t/layout-spark">Layout Spark</a><span class="more-desc">Layout generator.</span></li>
+        <li><a href="https://github.com/ath1t/tg-bot">tg-bot</a><span class="more-desc">Python Telegram bot.</span></li>
       </ul>
     </div>
   </section>
@@ -314,12 +310,11 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
   <section class="dark-scene" id="principles">
     <p class="kicker">03 · Toolkit &amp; principles</p>
     <h2>How<br>I work</h2>
-    <p class="section-sub">Simple architecture, minimal dependencies, free and open-source where possible. The rules behind everything above.</p>
     <div class="principles" id="principles-list">
-      <div class="principle reveal"><h3>Build complete solutions</h3><p>Build complete solutions rather than disconnected snippets.</p></div>
-      <div class="principle reveal"><h3>Prefer simple architecture</h3><p>Prefer simple architecture and avoid unnecessary dependencies.</p></div>
-      <div class="principle reveal"><h3>Verify behavior before claiming</h3><p>Verify behavior before claiming it works; distinguish built, merged, deployed, published, and device-confirmed states.</p></div>
-      <div class="principle reveal"><h3>Prioritize security, maintainability</h3><p>Prioritize security, maintainability, and performance.</p></div>
+      <div class="principle reveal"><h3>Build complete solutions</h3></div>
+      <div class="principle reveal"><h3>Prefer simple architecture</h3></div>
+      <div class="principle reveal"><h3>Verify behavior before claiming</h3></div>
+      <div class="principle reveal"><h3>Prioritize security, maintainability</h3></div>
     </div>
   </section>
 
@@ -328,10 +323,10 @@ html.js .work-row.reveal.in:hover{transform:translateX(8px)}
     <div class="aurora" aria-hidden="true"></div>
     <p class="kicker">04 · Final scene</p>
     <h2 class="giant-close">Say hi</h2>
-    <p>Found a bug, have an idea, or want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports and stars are always welcome.</p>
+    <p>Bug, idea, or just want to chat? Open an issue — stars welcome.</p>
     <a class="btn btn-primary magnetic" href="https://github.com/ath1t">Say hi on GitHub</a>
     <div class="credits-line">
-      <span>© <span id="year">2026</span> Thio · Plain HTML/CSS · GitHub Pages</span>
+      <span>© <span id="year">2026</span> Thio</span>
       <span><a href="https://github.com/ath1t">github.com/ath1t</a></span>
       <span>Yangon · Myanmar</span>
     </div>
@@ -516,6 +511,23 @@ function principleTitle(text){
   if (words.length > 4) head = words.slice(0,4).join(' ');
   return head.replace(/\s+(and|or)$/i,'').replace(/[.,:]$/,'');
 }
+/* Minimal cinematic: render short text only; parser still reads full README. */
+function shortText(t, max){
+  t = (t||'').replace(/\s+/g,' ').trim().replace(/:$/,'.');
+  var m = t.match(/^.+?[.!?](?=\s|$)/);
+  if (m && m[0].length >= 25) t = m[0];
+  if (t.length <= max) return t;
+  var cut = t.slice(0, max);
+  cut = cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:—-]$/,'');
+  return cut + '…';
+}
+function shortNote(note, desc){
+  var all = (note||'') + ' ' + (desc||'');
+  if (/clones the shell only/i.test(all)) return 'Caution: clone-only — not a complete install yet.';
+  if (/flickering icons/i.test(all)) return 'Caution: icons may flicker on some themes.';
+  if (/third-party nodes/i.test(all)) return 'Third-party nodes — test in your client; avoid sensitive logins.';
+  return note ? shortText(note, 90) : '';
+}
 function badgeFor(status, platform){
   var s = (status||'').toLowerCase();
   var label = s ? status.charAt(0).toUpperCase()+status.slice(1) : 'Project';
@@ -550,8 +562,9 @@ function renderSync(data){
       var b = badgeFor(p.status, p.platform);
       top.appendChild(el('span','badge '+b[0], b[1]));
       card.appendChild(top);
-      if (p.desc) card.appendChild(el('p', null, p.desc));
-      if (p.note) card.appendChild(el('p','note', p.note));
+      if (p.desc) card.appendChild(el('p', null, shortText(p.desc, 140)));
+      var sn = shortNote(p.note, p.desc);
+      if (sn) card.appendChild(el('p','note', sn));
       var links = el('div','work-links');
       p.links.forEach(function(l){
         var a = safeLink(l.label + (/live|play/i.test(l.label) ? ' →' : ''), l.url);
@@ -581,7 +594,9 @@ function renderSync(data){
       var li = el('li');
       var a = safeLink(p.name, p.url);
       if (a) li.appendChild(a); else li.appendChild(el('strong',null,p.name));
-      li.appendChild(el('span','more-desc', p.desc));
+      var md = shortText(p.desc, 70);
+      if (/flickering icons/i.test(p.desc) && !/flicker/i.test(md)) md += ' Caution: icons may flicker.';
+      li.appendChild(el('span','more-desc', md));
       more.appendChild(li);
     });
   }
@@ -594,8 +609,9 @@ function renderSync(data){
   var tags = document.getElementById('interest-tags');
   if (tags && data.interests.length >= 3){
     tags.textContent = '';
-    data.interests.forEach(function(s){
-      var short = s.split('—')[0].split(',')[0].trim();
+    data.interests.slice(0,4).forEach(function(s){
+      var short = s.split('—')[0].split(',')[0].split(' and ')[0].trim();
+      if (short.length > 28) short = short.slice(0,28).replace(/\s+\S*$/,'');
       tags.appendChild(el('span','tag', short));
     });
   }
@@ -605,7 +621,6 @@ function renderSync(data){
     data.principles.forEach(function(s){
       var d = el('div','principle reveal in');
       d.appendChild(el('h3', null, principleTitle(s)));
-      d.appendChild(el('p', null, s));
       pr.appendChild(d);
     });
   }
