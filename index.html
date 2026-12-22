@@ -84,16 +84,49 @@ body.dark .burmese{color:#a8a8a8}
 
 /* app grid / dock */
 .grid-wrap{position:relative;z-index:4;margin-top:auto;width:100%;padding:26px 20px max(30px,env(safe-area-inset-bottom))}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;max-width:430px;margin:0 auto}
-.app{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 10px;max-width:430px;margin:0 auto}
+.app{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
 html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + var(--i)*55ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.tile{position:relative;width:64px;height:64px;border-radius:15px;display:grid;place-items:center;font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em;box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 16px rgba(0,0,0,.18);transition:transform .25s var(--ease)}
-.app:hover .tile,.app:focus-visible .tile{transform:translateY(-4px) scale(1.06)}
-.app:active .tile{transform:scale(.95)}
-.tile .dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;border:2.5px solid #000}
-.dot.live{background:#34d399}.dot.exp{background:#f59e0b}.dot.rel{background:#38bdf8}
-.app label{font-size:13px;font-weight:500;color:var(--label);line-height:1.25;max-width:86px;cursor:pointer}
+/* premium app-icon system: squircle, multi-stop gradient, gloss, inner
+   border, hue-matched glow; per-project colours via --g1/--g2/--g3/--glow */
+.tile,.case-tile{--g1:#38bdf8;--g2:#2563eb;--g3:#7c3aed;--glow:rgba(37,99,235,.5);
+  position:relative;display:grid;place-items:center;color:#fff;
+  background:
+    radial-gradient(130% 95% at 18% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
+    radial-gradient(120% 120% at 85% 115%,rgba(0,0,0,.28),rgba(0,0,0,0) 55%),
+    linear-gradient(150deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%);
+  box-shadow:0 16px 30px -9px var(--glow),0 5px 12px rgba(0,0,0,.42),
+    inset 0 1px 1px rgba(255,255,255,.65),inset 0 -12px 20px rgba(0,0,0,.2),
+    inset 0 0 0 1px rgba(255,255,255,.24)}
+.tile{width:64px;height:64px;border-radius:23%;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.tile::before,.case-tile::before{content:"";position:absolute;inset:1px 1px 50% 1px;
+  border-radius:22% 22% 46% 46%/34% 34% 60% 60%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 78%,rgba(255,255,255,0))}
+.tile::after,.case-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(90% 60% at 50% 118%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -1px 1px rgba(255,255,255,.28)}
+.tile .glyph{width:37px;height:37px;position:relative;z-index:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  transition:transform .28s var(--ease)}
+.app:hover .tile{transform:translateY(-5px) scale(1.07);
+  box-shadow:0 24px 40px -10px var(--glow),0 8px 16px rgba(0,0,0,.45),
+    inset 0 1px 1px rgba(255,255,255,.7),inset 0 -12px 20px rgba(0,0,0,.2),
+    inset 0 0 0 1px rgba(255,255,255,.28)}
+.app:hover .tile .glyph{transform:scale(1.06)}
+.app:focus-visible{outline:none}
+.app:focus-visible .tile{transform:translateY(-5px) scale(1.07);
+  box-shadow:0 0 0 3px #000,0 0 0 5.5px #fff,0 24px 40px -10px var(--glow),
+    inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.28)}
+.app:active .tile{transform:translateY(-1px) scale(.94)}
+.app:active .tile .glyph{transform:scale(.96)}
+.tile .dot{position:absolute;z-index:2;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;
+  border:2.5px solid #000;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.5)}
+.dot.live{background:radial-gradient(circle at 35% 30%,#a7f3d0,#34d399 55%,#059669);box-shadow:0 0 9px rgba(52,211,153,.75),inset 0 1px 1px rgba(255,255,255,.55)}
+.dot.exp{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#d97706);box-shadow:0 0 9px rgba(245,158,11,.7),inset 0 1px 1px rgba(255,255,255,.55)}
+.dot.rel{background:radial-gradient(circle at 35% 30%,#bae6fd,#38bdf8 55%,#0284c7);box-shadow:0 0 9px rgba(56,189,248,.7),inset 0 1px 1px rgba(255,255,255,.55)}
+.app label{font-size:12.5px;font-weight:560;letter-spacing:.01em;color:#bababa;line-height:1.25;max-width:88px;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .sync-note{margin-top:22px;text-align:center;font-size:12px;color:#8a8a8a}
 .sync-note a{color:#b8b8b8}
 
@@ -103,8 +136,9 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
   .app{position:relative}
   .app:hover label,.app:focus-visible label{opacity:1;transform:translate(-50%,0)}
   .tile{width:60px;height:60px}
-  .app:hover .tile{transform:translateY(-10px) scale(1.28)}
-  .grid:has(.app:hover) .app:not(:hover) .tile{transform:scale(.94)}
+  .tile .glyph{width:35px;height:35px}
+  .app:hover .tile,.app:focus-visible .tile{transform:translateY(-11px) scale(1.3)}
+  .grid:has(.app:hover) .app:not(:hover) .tile{transform:translateY(-2px) scale(.95)}
   .identity{padding-top:6vh}
 }
 
@@ -134,7 +168,8 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
 @keyframes expand{from{transform:translateX(-50%) translateY(-26vh) scale(.72)}to{transform:translateX(-50%) translateY(0) scale(1)}}
 .case-inner{position:relative;max-width:760px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 22px 80px}
 .case-head{margin-top:6vh;text-align:center}
-.case-tile{width:84px;height:84px;margin:0 auto;border-radius:20px;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.case-tile{width:86px;height:86px;margin:0 auto;border-radius:23%}
+.case-tile .glyph{width:50px;height:50px;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .case-intro{margin:26px auto 0;max-width:560px;font-size:clamp(21px,4.4vw,27px);line-height:1.35;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
 .card{margin-top:34px;background:#fff;color:#141613;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
@@ -241,12 +276,103 @@ document.documentElement.classList.add('js');
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- static fallback data (mirrors README) ---------- */
-var COLORS = [
-  ['#2563eb','#7c3aed'],['#7c3aed','#db2777'],['#0e9f6e','#0ea5e9'],
-  ['#059669','#84cc16'],['#334155','#0ea5e9'],['#0ea5e9','#6366f1'],
-  ['#f59e0b','#ef4444'],['#8b5cf6','#ec4899'],['#06b6d4','#2563eb'],
-  ['#f43f5e','#f97316'],['#14b8a6','#22c55e'],['#475569','#111827']
+/* ---------- premium app-icon system ----------
+   Original inline SVG glyphs (48x48, one stroke language) + rich
+   multi-stop gradients, mapped by project name so README-synced and
+   static-fallback tiles match; unknown future projects get a hashed
+   premium palette with a generic layers glyph. */
+function glyphSvg(inner){
+  return '<svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="#fff" ' +
+    'stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+var GLYPHS = {
+  /* stacked glass panes with a shine slash */
+  glassy: glyphSvg('<rect x="15" y="7" width="25" height="25" rx="7" fill="rgba(255,255,255,.16)" opacity=".65"/><rect x="8" y="15" width="25" height="25" rx="7" fill="rgba(255,255,255,.24)"/><path d="M14.5 34.5 26 20" opacity=".95"/><path d="M20 37.5 29 27" opacity=".55"/>'),
+  /* sword under a monster-eye arc */
+  mhw: glyphSvg('<path d="M7 17Q24 5 41 17" opacity=".5"/><path d="M35 6l3.5 7L24 27.5 19 22.5Z" fill="#fff" stroke="none"/><path d="M15.5 25.5 25.5 35.5"/><path d="M20.5 30.5 13.5 37.5" stroke-width="4"/><circle cx="11" cy="40" r="2.6" fill="#fff" stroke="none"/>'),
+  /* globe over open hands / sign waves */
+  worldsign: glyphSvg('<circle cx="24" cy="21" r="13" fill="rgba(255,255,255,.14)"/><path d="M24 8c6.5 5.5 6.5 20.5 0 26-6.5-5.5-6.5-20.5 0-26Z"/><path d="M11 21h26"/><path d="M10 41q7-5.5 14 0 7-5.5 14 0"/>'),
+  /* connected subscription nodes */
+  mysub: glyphSvg('<path d="M24 17 14.5 29.5M24 17l9.5 12.5M16.5 33h15"/><circle cx="24" cy="12.5" r="4.5" fill="#fff" stroke="none"/><circle cx="12.5" cy="34" r="4.5" fill="rgba(255,255,255,.85)" stroke="none"/><circle cx="35.5" cy="34" r="4.5" fill="rgba(255,255,255,.85)" stroke="none"/><circle cx="24" cy="25.5" r="2.6" fill="#fff" stroke="none"/>'),
+  /* window over a dock bar */
+  dock: glyphSvg('<rect x="10" y="8" width="28" height="19" rx="5.5" fill="rgba(255,255,255,.16)" opacity=".8"/><path d="M10 14.5h28" opacity=".6"/><rect x="6.5" y="32" width="35" height="9.5" rx="4.75" fill="rgba(255,255,255,.26)"/><circle cx="16" cy="36.75" r="2.2" fill="#fff" stroke="none"/><circle cx="24" cy="36.75" r="2.2" fill="#fff" stroke="none" opacity=".75"/><circle cx="32" cy="36.75" r="2.2" fill="#fff" stroke="none" opacity=".5"/>'),
+  /* generic design palette + pen (no brand marks) */
+  canva: glyphSvg('<circle cx="21" cy="23" r="14" fill="rgba(255,255,255,.16)"/><circle cx="16" cy="17" r="2.5" fill="#fff" stroke="none"/><circle cx="25.5" cy="15.5" r="2.5" fill="#fff" stroke="none" opacity=".75"/><circle cx="29" cy="23.5" r="2.5" fill="#fff" stroke="none" opacity=".55"/><circle cx="16.5" cy="29" r="2.5" fill="#fff" stroke="none" opacity=".85"/><path d="M31 31.5 39.5 40" stroke-width="4"/><path d="M28.5 34l2.5-2.5 3 3-2.5 2.5Z" fill="#fff" stroke="none"/>'),
+  /* LED dot-matrix board */
+  led: glyphSvg('<rect x="7.5" y="11.5" width="33" height="25" rx="6.5" fill="rgba(255,255,255,.14)"/><g fill="#fff" stroke="none">' +
+    '<circle cx="15" cy="19" r="1.9"/><circle cx="21" cy="19" r="1.9" opacity=".45"/><circle cx="27" cy="19" r="1.9"/><circle cx="33" cy="19" r="1.9" opacity=".45"/>' +
+    '<circle cx="15" cy="24" r="1.9" opacity=".45"/><circle cx="21" cy="24" r="1.9"/><circle cx="27" cy="24" r="1.9" opacity=".45"/><circle cx="33" cy="24" r="1.9"/>' +
+    '<circle cx="15" cy="29" r="1.9"/><circle cx="21" cy="29" r="1.9" opacity=".45"/><circle cx="27" cy="29" r="1.9"/><circle cx="33" cy="29" r="1.9" opacity=".45"/></g>'),
+  /* split personality: dots vs lines */
+  mbti: glyphSvg('<circle cx="24" cy="24" r="15" fill="rgba(255,255,255,.14)"/><path d="M24 9v30"/><circle cx="17" cy="18" r="2.2" fill="#fff" stroke="none"/><circle cx="17" cy="30" r="2.2" fill="#fff" stroke="none" opacity=".7"/><path d="M29 17.5h5M29 24h5M29 30.5h5"/>'),
+  /* chat bubble with a heart */
+  flirt: glyphSvg('<rect x="8.5" y="10.5" width="31" height="23" rx="8.5" fill="rgba(255,255,255,.18)"/><path d="M17.5 33.5 15 41.5l9.5-8"/><path d="M24 29.5c-6-4.8-8-8.6-5.2-11.6 2.2-2.3 5.2-.9 5.2 1.6 0-2.5 3-3.9 5.2-1.6C32 20.9 30 24.7 24 29.5Z" fill="#fff" stroke="none"/>'),
+  /* flower with one falling petal */
+  loves: glyphSvg('<g fill="rgba(255,255,255,.88)" stroke="none"><ellipse cx="24" cy="13.5" rx="5" ry="8"/><ellipse cx="24" cy="13.5" rx="5" ry="8" transform="rotate(72 24 24)"/><ellipse cx="24" cy="13.5" rx="5" ry="8" transform="rotate(144 24 24)"/><ellipse cx="24" cy="13.5" rx="5" ry="8" transform="rotate(216 24 24)"/><ellipse cx="24" cy="13.5" rx="5" ry="8" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4.4" fill="#fff" stroke="none"/><ellipse cx="38" cy="39" rx="3" ry="5" transform="rotate(38 38 39)" fill="rgba(255,255,255,.6)" stroke="none"/>'),
+  /* layout grid with a spark */
+  layout: glyphSvg('<rect x="9.5" y="9.5" width="12.5" height="12.5" rx="3.5" fill="rgba(255,255,255,.3)"/><rect x="26" y="9.5" width="12.5" height="12.5" rx="3.5" fill="rgba(255,255,255,.16)"/><rect x="9.5" y="26" width="12.5" height="12.5" rx="3.5" fill="rgba(255,255,255,.16)"/><path d="M32.5 24.5 34.6 30.4 40.5 32.5 34.6 34.6 32.5 40.5 30.4 34.6 24.5 32.5 30.4 30.4Z" fill="#fff" stroke="none"/>'),
+  /* paper-plane bot */
+  tg: glyphSvg('<path d="M41 7.5 8 20.5l11.5 5L23 39l5.5-10.5Z" fill="rgba(255,255,255,.24)"/><path d="M19.5 25.5 41 7.5"/><path d="M23 39l-1.5-9" opacity=".65"/>'),
+  /* generic layers for future projects */
+  generic: glyphSvg('<path d="M24 7.5 40.5 16.5 24 25.5 7.5 16.5Z" fill="rgba(255,255,255,.3)"/><path d="M9 25.5 24 33.5l15-8"/><path d="M9 33.5 24 41.5l15-8" opacity=".6"/>')
+};
+var ICON_THEMES = {
+  glassy:    {g:['#7dd3fc','#38bdf8','#6366f1'], glow:'rgba(56,189,248,.55)'},
+  mhw:       {g:['#2dd4bf','#059669','#14532d'], glow:'rgba(5,150,105,.55)'},
+  worldsign: {g:['#5eead4','#0d9488','#2563eb'], glow:'rgba(13,148,136,.55)'},
+  mysub:     {g:['#4ade80','#00a86b','#0e7490'], glow:'rgba(0,168,107,.55)'},
+  dock:      {g:['#94a3b8','#475569','#1e293b'], glow:'rgba(100,116,139,.55)'},
+  canva:     {g:['#c084fc','#9333ea','#db2777'], glow:'rgba(147,51,234,.55)'},
+  led:       {g:['#fcd34d','#f59e0b','#dc2626'], glow:'rgba(245,158,11,.55)'},
+  mbti:      {g:['#a78bfa','#7c3aed','#db2777'], glow:'rgba(124,58,237,.55)'},
+  flirt:     {g:['#fda4af','#f43f5e','#ea580c'], glow:'rgba(244,63,94,.55)'},
+  loves:     {g:['#f9a8d4','#ec4899','#9333ea'], glow:'rgba(236,72,153,.55)'},
+  layout:    {g:['#67e8f9','#0891b2','#4f46e5'], glow:'rgba(8,145,178,.55)'},
+  tg:        {g:['#7dd3fc','#0284c7','#1d4ed8'], glow:'rgba(2,132,199,.55)'}
+};
+var DEFAULT_THEMES = [
+  {g:['#93c5fd','#3b82f6','#7c3aed'], glow:'rgba(59,130,246,.55)'},
+  {g:['#6ee7b7','#059669','#0f766e'], glow:'rgba(5,150,105,.55)'},
+  {g:['#fcd34d','#f97316','#dc2626'], glow:'rgba(249,115,22,.55)'},
+  {g:['#f9a8d4','#db2777','#7c3aed'], glow:'rgba(219,39,119,.55)'},
+  {g:['#67e8f9','#0891b2','#2563eb'], glow:'rgba(8,145,178,.55)'},
+  {g:['#c4b5fd','#7c3aed','#4f46e5'], glow:'rgba(124,58,237,.55)'}
 ];
+function iconKey(name){
+  var n = (name || '').toLowerCase();
+  if (n.indexOf('glassy') > -1) return 'glassy';
+  if (n.indexOf('mhw') > -1 || n.indexOf('hunters') > -1 || n.indexOf('shadebloom') > -1) return 'mhw';
+  if (n.indexOf('worldsign') > -1) return 'worldsign';
+  if (n.indexOf('mysub') > -1) return 'mysub';
+  if (n.indexOf('cinnamon') > -1 || n.indexOf('dock') > -1) return 'dock';
+  if (n.indexOf('canva') > -1) return 'canva';
+  if (n.indexOf('led') > -1) return 'led';
+  if (n.indexOf('mbti') > -1) return 'mbti';
+  if (n.indexOf('flirt') > -1) return 'flirt';
+  if (n.indexOf('loves') > -1) return 'loves';
+  if (n.indexOf('layout') > -1) return 'layout';
+  if (n.indexOf('tg-bot') > -1 || n.indexOf('telegram') > -1) return 'tg';
+  return '';
+}
+function iconFor(p){
+  var key = iconKey(p && p.name);
+  if (key) return {svg:GLYPHS[key], theme:ICON_THEMES[key]};
+  var name = (p && p.name) || 'project', hash = 0;
+  for (var i = 0; i < name.length; i++)
+    hash = ((hash << 5) - hash + name.charCodeAt(i)) | 0;
+  return {svg:GLYPHS.generic,
+          theme:DEFAULT_THEMES[Math.abs(hash) % DEFAULT_THEMES.length]};
+}
+function applyIcon(el, p){
+  var icon = iconFor(p);
+  el.style.setProperty('--g1', icon.theme.g[0]);
+  el.style.setProperty('--g2', icon.theme.g[1]);
+  el.style.setProperty('--g3', icon.theme.g[2]);
+  el.style.setProperty('--glow', icon.theme.glow);
+  el.innerHTML = icon.svg;
+  return icon;
+}
 var PROJECTS = [
  {name:'Glassy',glyph:'Gl',status:'Experimental',platform:'Linux Wayland',
   desc:'A friendly one-line setup for the Caelestia shell on Quickshell (Wayland).',
@@ -360,10 +486,8 @@ function renderGrid(projects){
     a.setAttribute('aria-label', p.name + ' — ' + (p.status || 'project'));
     var tile = document.createElement('span');
     tile.className = 'tile';
-    var c = COLORS[i % COLORS.length];
-    tile.style.background = 'linear-gradient(145deg,' + c[0] + ',' + c[1] + ')';
-    tile.textContent = p.glyph || p.name.slice(0,2);
-    if (p.glyph && p.glyph.length > 2) tile.style.fontSize = '16px';
+    tile.setAttribute('aria-hidden','true');
+    applyIcon(tile, p);
     var dot = document.createElement('span');
     dot.className = 'dot ' + statusClass(p.status);
     tile.appendChild(dot);
@@ -408,12 +532,11 @@ addEventListener('keydown', function(e){
 });
 
 function openCase(p, i){
-  var c = COLORS[i % COLORS.length];
-  document.getElementById('caseEllipse').style.background =
-    'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')';
   var tile = document.getElementById('caseTile');
-  tile.style.background = 'linear-gradient(145deg,' + c[0] + ',' + c[1] + ')';
-  tile.textContent = p.glyph || p.name.slice(0,2);
+  var icon = applyIcon(tile, p);
+  document.getElementById('caseEllipse').style.background =
+    'linear-gradient(160deg,' + icon.theme.g[0] + ',' + icon.theme.g[1] +
+    ' 55%,' + icon.theme.g[2] + ')';
   var intro = (p.desc || '').split(/(?<=[.!?])\s/)[0];
   document.getElementById('caseIntro').textContent = intro;
   var chips = document.getElementById('caseChips');
