@@ -552,7 +552,7 @@ var flyLayer = document.getElementById('fly');
 var FLY_SPOTS = [
   [4,10,46],[88,7,40],[14,30,34],[80,26,52],[3,52,40],[92,48,36],
   [22,66,32],[70,64,44],[8,80,48],[86,78,42],[34,6,30],[58,14,34],
-  [44,84,36],[64,88,30],[27,44,28],[74,40,28]
+  [40,76,36],[62,80,30],[27,44,28],[74,40,28]
 ];
 function renderFly(projects){
   if (!flyLayer || reduced) return;
@@ -566,9 +566,9 @@ function renderFly(projects){
     el.style.top = spot[1] + '%';
     el.style.width = size + 'px';
     el.style.height = size + 'px';
-    el.style.setProperty('--d', (5.2 + (i % 6) * 0.9) + 's');
-    el.style.setProperty('--x', ((i % 2 ? -1 : 1) * (34 + (i % 4) * 16)) + 'px');
-    el.style.setProperty('--y', ((i % 3 - 1) * 42 - 18) + 'px');
+    el.style.setProperty('--d', (4.2 + (i % 6) * 0.7) + 's');
+    el.style.setProperty('--x', ((i % 2 ? -1 : 1) * (58 + (i % 4) * 26)) + 'px');
+    el.style.setProperty('--y', ((i % 3 - 1) * 64 - 26) + 'px');
     el.style.animationDelay = (-i * 0.7) + 's';
     el.style.opacity = (0.82 + (i % 3) * 0.09).toFixed(2);
     if (i % 5 === 4) el.style.filter = 'blur(1.2px)';
