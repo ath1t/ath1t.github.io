@@ -311,6 +311,93 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
   .work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:rotate(-2deg)}
   .work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:none}}
 
+/* ---------- graphic design system pass ----------
+   Rules: one margin token + 8pt spacing scale; optical centre axis
+   (mug/name); left/right columns share margin + bottom baseline;
+   hierarchy name > mug > intro > microcopy > footer; type scale
+   11/12.5/14.5/16/20/26/display; radii 16/22/pill; contrast >=4.5
+   for small text; proximity groups, repetition across views. */
+:root{
+  --margin:clamp(20px,4vw,48px);
+  --bottom:max(32px,env(safe-area-inset-bottom));
+  --top:max(24px,env(safe-area-inset-top));
+  --r-sm:16px; --r-md:22px; --r-pill:999px;
+  --muted-on-black:#9a9a94; --footer-on-black:#b5b5ae;
+}
+.skip{left:var(--margin);top:-64px;padding:12px 16px;border-radius:var(--r-pill)}
+.skip:focus{top:16px}
+/* hero frame: every edge element sits on the same margin */
+.stage-top{grid-template-columns:240px 240px 1fr;gap:16px;
+  padding:var(--top) var(--margin) 0;line-height:1.5}
+.stage-top .k{color:var(--muted-on-black);margin-bottom:4px}
+.stage-nav{gap:8px;margin-top:8px}
+.stage-nav button,.stage-nav a{border-radius:var(--r-sm)}
+.food-plate{border-radius:var(--r-sm)}
+#navHome .food-plate{border-radius:var(--r-sm)}
+/* thought bubble anchored to the mug rim, not a fixed offset:
+   clears nav at 1280x720, stays beside handle at 1440x900 */
+.stage-thought{left:calc(50% + min(30vw,23vh,250px) - 24px);
+  top:calc(35vh - min(24.6vw,18.9vh,205px) + 8px);padding:8px 16px}
+/* name: optical centre (italic overhang compensated) */
+.giant-name{padding-left:.05em}
+/* bottom row: intro left / footer right share one baseline */
+.stage-intro{left:var(--margin);bottom:var(--bottom);max-width:336px;line-height:1.6}
+.stage-footer{right:var(--margin);bottom:var(--bottom);color:var(--footer-on-black);line-height:1.6}
+/* work view: microcopy + bubble leave, nav + back share top line */
+body.work-mode .stage-top>div:not(.col-r){opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+.stage-top>div{transition:opacity .5s var(--ease)}
+body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+.back-home{top:var(--top);border-radius:var(--r-pill)}
+.work-meta{left:var(--margin);bottom:var(--bottom)}
+.work-meta .nm{margin-top:4px}
+.work-meta .cat{margin-top:4px;color:#d6d6d2}
+.work-count{right:var(--margin);bottom:var(--bottom)}
+.work-arrows{margin-top:16px}
+.work-card .folder-paper{border-radius:var(--r-sm);padding:16px}
+.work-card .folder-front{border-radius:var(--r-md);padding:24px}
+.work-card .folder-back{border-radius:8px var(--r-md) var(--r-md) var(--r-md)}
+.work-card .fp-cat{color:#6b6b64} /* 3.16:1 -> 4.88:1 on paper */
+.work-card .fp-name{margin-top:8px}
+.work-card .fp-desc{margin-top:8px}
+.work-card .fp-caution{margin-top:8px}
+.work-card .fp-cat{margin-top:8px}
+.work-card .wc-name{margin-top:16px}
+.work-card .wc-status{margin-top:4px}
+/* about / case / map share the frame + radii */
+.about-inner{padding:var(--top) var(--margin) 72px}
+.case-inner{padding:var(--top) var(--margin) 80px}
+.card{border-radius:var(--r-sm);padding:32px;margin-top:32px}
+.card h2{margin-top:16px}
+.card p{margin-top:16px;font-size:16px;line-height:1.6}
+.card .caution{margin-top:16px;padding:16px;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.case-links{margin-top:24px;gap:8px}
+.case-intro{margin-top:24px}
+.contact-row{margin-top:40px;gap:8px}
+.map-top{padding:var(--top) var(--margin) 0}
+.map-credit{left:var(--margin);bottom:var(--bottom)}
+.map-status .box{border-radius:var(--r-md);padding:32px 24px}
+#burst span{top:35%;padding:8px 16px;border-radius:var(--r-pill)}
+@media(max-width:640px){
+  :root{--bottom:max(16px,env(safe-area-inset-bottom));--top:max(16px,env(safe-area-inset-top))}
+  .stage-top{grid-template-columns:1fr 1fr;gap:8px 16px;padding:var(--top) var(--margin) 0}
+  .stage-nav{gap:4px;margin-top:0}
+  .stage-nav button,.stage-nav a{min-width:52px;min-height:60px}
+  .food-plate{width:44px;height:44px}
+  #navHome .food-plate{width:48px;height:48px}
+  /* vertical rhythm: nav -> mug -> name -> intro -> footer,
+     near-equal gaps at 390x844 and 360x640 */
+  .giant-name{font-size:clamp(76px,22vw,104px);bottom:27vh}
+  .stage-thought{left:calc(50% + 52px);font-size:13px;
+    top:calc(40vh - min(30.3vw,13.9vh) - 6px)}
+  .stage-intro{max-width:62vw;font-size:12.5px;line-height:1.55;bottom:56px}
+  .stage-footer{font-size:11.5px;bottom:var(--bottom)}
+  .work-card{top:47%}
+  .work-meta{bottom:var(--bottom)}
+  .work-count{bottom:var(--bottom)}
+  .card{padding:24px}
+  #burst span{top:40%}
+}
+
 </style>
 </head>
 <body>
@@ -1120,9 +1207,9 @@ function buildFromAvatar(keepPos){
       minY=Math.max(0,minY-pad); maxY=Math.min(S-1,maxY+pad);
       var cropW = maxX-minX+1, cropH = maxY-minY+1;
       var mobile = innerWidth < 640;
-      var dispW = Math.min(innerWidth*(mobile?0.74:0.60), innerHeight*(mobile?0.36:0.46), 500);
+      var dispW = Math.min(innerWidth*(mobile?0.74:0.60), innerHeight*(mobile?0.34:0.46), 500);
       var dispH = dispW * cropH/cropW;
-      var cx = innerWidth/2, cy = innerHeight*(mobile?0.39:0.35);
+      var cx = innerWidth/2 - (mobile?0:Math.min(18,innerWidth*0.012)), cy = innerHeight*(mobile?0.40:0.35);
       var ox = cx - dispW/2, oy = cy - dispH/2;
       mugGeom = {cx:cx, cy:cy, w:dispW, top:oy + dispH*0.06};
       var step = mobile ? 3 : 2, out = [];
