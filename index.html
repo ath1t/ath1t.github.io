@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thio — Builder from Myanmar</title>
+<meta name="description" content="Thio builds offline-first PWAs, Linux desktop tools, browser games, automation and Myanmar-first products that still work when the network does not.">
+<meta property="og:title" content="Thio — Builder from Myanmar">
+<meta property="og:description" content="Offline-first PWAs · Linux desktop · browser games · automation · AI tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ath1t.is-a.dev/">
+<style>
+:root{
+  --bg:#0a0f0d; --bg2:#0e1512; --card:#121b17; --card2:#16211c;
+  --text:#e8f0ec; --muted:#9db3a8; --accent:#34d399; --accent2:#2dd4bf;
+  --border:#1f2d26; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(52,211,153,.14), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(45,212,191,.10), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--text);
+  font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,15,13,.72);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.04em;font-size:1.05rem;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.95rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.hero{padding:96px 0 72px}
+.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--border);border-radius:999px;color:var(--accent);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(52,211,153,.07)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.02em;margin:26px 0 20px}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:680px}
+.hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .18s ease,box-shadow .18s ease}
+.btn-primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#06231a}
+.btn-primary:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,211,153,.28)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{text-decoration:none;transform:translateY(-2px)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.tag{padding:7px 15px;border:1px solid var(--border);border-radius:999px;font-size:.88rem;color:var(--muted);background:rgba(255,255,255,.02)}
+section{padding:64px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.01em;margin-bottom:10px}
+.section-sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--border);border-radius:var(--radius);padding:28px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card h3{font-size:1.22rem}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.badge-live{background:rgba(52,211,153,.14);color:var(--accent)}
+.badge-exp{background:rgba(245,158,11,.14);color:#fbbf24}
+.badge-rel{background:rgba(45,212,191,.14);color:var(--accent2)}
+.card p{color:var(--muted);font-size:.97rem;flex:1}
+.card .note{font-size:.86rem;color:#c8a24a}
+.card-links{display:flex;gap:18px;font-weight:600;font-size:.93rem;flex-wrap:wrap}
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.stack span{padding:9px 17px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-weight:600;font-size:.93rem}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.principle{border-left:3px solid var(--accent);padding:6px 0 6px 20px}
+.principle h3{margin-bottom:6px;font-size:1.05rem}
+.principle p{color:var(--muted);font-size:.95rem}
+.cta{
+  text-align:center;padding:64px 32px;border:1px solid var(--border);border-radius:24px;
+  background:radial-gradient(600px 300px at 50% -20%,rgba(52,211,153,.16),transparent 65%),var(--card);
+}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 30px}
+footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted);font-size:.92rem}
+.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:640px){
+  .hero{padding:64px 0 48px}
+  section{padding:44px 0}
+  .nav-links{gap:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">THIO<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/ath1t">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <span class="eyebrow">🇲🇲 Based in Myanmar</span>
+    <h1>Hey, I'm Thio 👋<br>I build software that <span class="grad">still works when the network doesn't.</span></h1>
+    <p class="lede">Offline-first PWAs, Linux desktop tools, browser games, automation and AI-assisted products — built for constrained, real-world environments, with Myanmar users first.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-ghost" href="https://github.com/ath1t">github.com/ath1t</a>
+    </div>
+    <div class="tags" aria-label="Focus areas">
+      <span class="tag">Offline-first PWAs</span>
+      <span class="tag">Linux desktop — GNOME · Cinnamon · Hyprland</span>
+      <span class="tag">Browser games</span>
+      <span class="tag">Automation</span>
+      <span class="tag">AI tools</span>
+      <span class="tag">Myanmar-first products</span>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>✨ Featured projects</h2>
+    <p class="section-sub">Real, working things — each one built, shipped and verified, with honest status labels.</p>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-top"><h3>MySub</h3><span class="badge badge-live">Live</span></div>
+        <p>Myanmar-first public proxy subscription aggregator. Scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text / Base64 / Clash / sing-box endpoints.</p>
+        <div class="card-links">
+          <a href="https://mysub.ath1t.workers.dev/">Live dashboard →</a>
+          <a href="https://github.com/ath1t/mysub">Repository</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>MHW — Hunters of Shadebloom</h3><span class="badge badge-live">Live</span></div>
+        <p>A third-person Three.js hunting game in the browser. Hunt and capture creatures, gather resources, cook meals, forge gear and save progress — with landscape controls and a virtual stick for phones. No install, just play.</p>
+        <div class="card-links">
+          <a href="https://mhw.ath1t.workers.dev/">Play in browser →</a>
+          <a href="https://github.com/ath1t/MHW">Repository</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>WorldSign</h3><span class="badge badge-live">Live</span></div>
+        <p>A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export and strict data-consent rules.</p>
+        <div class="card-links">
+          <a href="https://worldsign-theta.vercel.app/">Live site →</a>
+          <a href="https://github.com/ath1t/WorldSign">Repository</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>Glassy</h3><span class="badge badge-exp">Experimental</span></div>
+        <p>A friendly one-line setup for the Caelestia shell on Quickshell (Wayland), bringing a glassy, macOS-taste desktop to Linux.</p>
+        <p class="note">Caution: the installer currently clones the shell only — it does not install Hyprland, Quickshell, Qt6 or fonts yet, so it is not a complete install on a clean machine.</p>
+        <div class="card-links">
+          <a href="https://github.com/ath1t/Glassy">Repository →</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>Canva Linux App</h3><span class="badge badge-rel">v1.1.0 released</span></div>
+        <p>An unofficial Tauri desktop shell for canva.com on Linux — sign-in through Canva, offline queue and tray controls, with real editing done by Canva online.</p>
+        <div class="card-links">
+          <a href="https://github.com/ath1t/canva-linux-app">Repository →</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>Centered Cinnamon Dock</h3><span class="badge badge-rel">Fork · v1.7</span></div>
+        <p>My fork of the Cinnamon dock extension, tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, and settings / auto-hide fixes. Shared for friends who want a clean, centered dock.</p>
+        <div class="card-links">
+          <a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Get the extension →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>🛠️ Core stack</h2>
+    <p class="section-sub">Simple architecture, minimal dependencies, free and open-source where possible.</p>
+    <div class="stack">
+      <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Three.js</span>
+      <span>Rust</span><span>GitHub Actions</span><span>Cloudflare</span><span>Vercel</span>
+      <span>Linux</span><span>Docker</span><span>AI / LLM APIs</span>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2>💡 How I work</h2>
+    <p class="section-sub">The rules behind everything above.</p>
+    <div class="principles">
+      <div class="principle reveal">
+        <h3>Complete, not snippets</h3>
+        <p>Whole working solutions with structure, config and deploy steps — not disconnected code fragments.</p>
+      </div>
+      <div class="principle reveal">
+        <h3>Verified before claimed</h3>
+        <p>Built, merged, deployed, published and device-confirmed are different states. I say which one it is.</p>
+      </div>
+      <div class="principle reveal">
+        <h3>Built for real constraints</h3>
+        <p>Slow networks, blocked sites, low-end phones, Burmese text rendering — designed for, not worked around.</p>
+      </div>
+      <div class="principle reveal">
+        <h3>Open by default</h3>
+        <p>Open-source tooling and honest labels. If something is experimental or incomplete, the README says so.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta reveal">
+      <h2>🤝 Say hi</h2>
+      <p>Found a bug, have an idea, or want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports and stars are always welcome.</p>
+      <a class="btn btn-primary" href="https://github.com/ath1t">Find me on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year">2026</span> Thio · Built with plain HTML/CSS, hosted on GitHub Pages.</span>
+    <span><a href="https://github.com/ath1t">github.com/ath1t</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
