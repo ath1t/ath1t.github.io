@@ -76,7 +76,13 @@ body.dark .name small{color:#a8a8a8}
 html.js .headline .w{animation:blurIn .9s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
 @keyframes blurIn{from{opacity:0;filter:blur(10px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
 .skill-btn{display:inline-grid;place-items:center;vertical-align:-6px;width:40px;height:40px;margin:0 2px;border-radius:13px;background:#111110;color:#f5f4f0;box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .2s var(--ease)}
-.skill-btn:hover{transform:rotate(-8deg) scale(1.08)}
+@keyframes skillHint{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}12%{transform:translateY(-5px) rotate(-9deg) scale(1.1)}24%{transform:translateY(0) rotate(7deg) scale(1.05)}36%{transform:translateY(-3px) rotate(-4deg) scale(1.08)}48%{transform:translateY(0) rotate(0deg) scale(1)}}
+.skill-btn{position:relative;cursor:pointer;animation:skillHint 2.6s ease-in-out infinite}
+.skill-btn::after{content:"";position:absolute;inset:-5px;border-radius:17px;border:2px solid rgba(14,159,110,.65);opacity:0;animation:skillRing 2.6s ease-out infinite;pointer-events:none}
+@keyframes skillRing{0%,38%{opacity:0;transform:scale(.92)}52%{opacity:.9}78%,100%{opacity:0;transform:scale(1.22)}}
+.skill-btn:hover{animation-play-state:paused;transform:rotate(-8deg) scale(1.14)}
+.skill-btn:active{transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){.skill-btn,.skill-btn::after{animation:none}}
 .skill-btn svg{width:20px;height:20px}
 .burmese{margin-top:0;font-size:14px;color:var(--muted-ink)}
 body.dark .burmese{color:#a8a8a8}
