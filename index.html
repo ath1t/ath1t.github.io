@@ -200,6 +200,100 @@ html.js .reveal.in{opacity:1;transform:none}
   .card{padding:26px 22px 20px}
   .proof{gap:8px 18px}
 }
+
+/* --- UI animation layer (aurora bento, original) --- */
+:root{--radius:26px}
+header{transition:box-shadow .3s ease,background .3s ease}
+header.scrolled{box-shadow:0 14px 34px rgba(0,0,0,.45);background:rgba(5,8,7,.92)}
+/* aurora ambient drift behind hero */
+.hero .aurora{position:absolute;inset:-90px -14vw auto;height:620px;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(42% 58% at 18% 30%,rgba(99,102,241,.30),transparent 70%),
+    radial-gradient(38% 52% at 46% 12%,rgba(168,85,247,.26),transparent 70%),
+    radial-gradient(36% 50% at 74% 34%,rgba(217,70,239,.20),transparent 70%),
+    radial-gradient(40% 56% at 92% 16%,rgba(34,211,238,.22),transparent 70%),
+    radial-gradient(30% 42% at 60% 58%,rgba(245,158,11,.14),transparent 70%),
+    radial-gradient(46% 60% at 30% 66%,rgba(52,211,153,.24),transparent 72%);
+  background-size:180% 180%;
+  filter:saturate(1.12);
+  -webkit-mask-image:radial-gradient(78% 72% at 50% 32%,#000 34%,transparent 82%);
+          mask-image:radial-gradient(78% 72% at 50% 32%,#000 34%,transparent 82%);
+  animation:aurora-drift 13s ease-in-out infinite alternate;will-change:background-position,transform,opacity}
+.hero .aurora.paused{animation-play-state:paused}
+@keyframes aurora-drift{
+  0%{background-position:0% 18%,12% 0%,88% 22%,100% 6%,58% 80%,22% 92%;transform:translate3d(0,0,0) scale(1);opacity:.82}
+  50%{background-position:38% 42%,44% 30%,60% 48%,72% 34%,40% 52%,48% 62%;opacity:1}
+  100%{background-position:76% 10%,70% 52%,34% 8%,40% 56%,76% 26%,78% 38%;transform:translate3d(0,14px,0) scale(1.045);opacity:.9}
+}
+/* iridescent accent text, slow shimmer */
+h1 .grad{background:linear-gradient(96deg,var(--accent) 0%,var(--accent2) 26%,#818cf8 52%,#e879f9 76%,#fbbf24 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:grad-shimmer 11s ease-in-out infinite alternate}
+@keyframes grad-shimmer{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* live dot pulse */
+.eyebrow::before{animation:dot-pulse 2.6s ease-in-out infinite}
+.badge-live::before{animation:dot-pulse 2.6s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.42)}55%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+/* bento cards: gloss sheen sweep + glow */
+.card{background:linear-gradient(165deg,#18241d,#0e1511 58%,#101813);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 40px rgba(0,0,0,.30)}
+.card::before{background:linear-gradient(90deg,var(--accent),#818cf8 55%,transparent 86%)}
+.card .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.075) 48%,transparent 64%);
+  transform:translateX(-120%);transition:transform .9s ease}
+.card:hover .sheen,.card:focus-within .sheen{transform:translateX(120%)}
+.card:hover,.card:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 54px rgba(0,0,0,.46),0 0 0 1px rgba(52,211,153,.22),0 12px 44px rgba(99,102,241,.14)}
+.status-panel{border-radius:26px;background:linear-gradient(165deg,#18241d,#0e1511 62%,#101813);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 56px rgba(0,0,0,.42)}
+.more-list li{border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.more-list li:hover,.more-list li:focus-within{box-shadow:0 14px 30px rgba(0,0,0,.34),0 0 0 1px rgba(52,211,153,.18)}
+.stack span{border-radius:999px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.stack span:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.07)}
+.tag{transition:transform .2s ease,border-color .2s ease,color .2s ease}
+.tag:hover{transform:translateY(-2px);border-color:rgba(129,140,248,.55);color:var(--text)}
+.cta{border-radius:32px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:-40% -10% auto;height:78%;pointer-events:none;
+  background:radial-gradient(38% 90% at 24% 40%,rgba(99,102,241,.22),transparent 70%),
+             radial-gradient(36% 90% at 58% 30%,rgba(217,70,239,.16),transparent 70%),
+             radial-gradient(40% 90% at 86% 44%,rgba(34,211,238,.18),transparent 70%);
+  background-size:170% 170%;animation:aurora-drift 14s ease-in-out infinite alternate-reverse}
+/* buttons + link micro-motion */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary:hover{transform:translateY(-2px) scale(1.015)}
+.btn-primary:active{transform:translateY(0) scale(.975)}
+.nav-links a{transition:color .2s ease,background .2s ease,transform .2s ease}
+.nav-links a:active{transform:scale(.97)}
+.card-links a,.more-list a,.footer-row a,.sync-note a{position:relative}
+.card-links a::after,.footer-row a::after,.sync-note a::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;
+  border-radius:2px;background:linear-gradient(90deg,var(--accent),#818cf8);
+  transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.footer-row a::after,.sync-note a::after{left:0;right:0;bottom:5px}
+.card-links a:hover::after,.card-links a:focus-visible::after,
+.footer-row a:hover::after,.footer-row a:focus-visible::after,
+.sync-note a:hover::after,.sync-note a:focus-visible::after{transform:scaleX(1)}
+a:hover{text-decoration:none}
+/* staggered reveal */
+html.js .reveal{transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.28,1);transition-delay:var(--d,0s)}
+html.js .reveal.in{opacity:1;transform:none}
+/* hero entrance + status row stagger */
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.js .hero-grid>div>*{animation:rise-in .8s cubic-bezier(.22,.8,.28,1) both}
+html.js .hero-grid>div>*:nth-child(2){animation-delay:.08s}
+html.js .hero-grid>div>*:nth-child(3){animation-delay:.16s}
+html.js .hero-grid>div>*:nth-child(4){animation-delay:.23s}
+html.js .hero-grid>div>*:nth-child(5){animation-delay:.30s}
+html.js .hero-grid>div>*:nth-child(6){animation-delay:.37s}
+html.js .status-panel{animation:rise-in .9s cubic-bezier(.22,.8,.28,1) .18s both}
+html.js .status-list li{animation:rise-in .65s cubic-bezier(.22,.8,.28,1) both}
+html.js .status-list li:nth-child(1){animation-delay:.34s}
+html.js .status-list li:nth-child(2){animation-delay:.44s}
+html.js .status-list li:nth-child(3){animation-delay:.54s}
+html.js .status-list li:nth-child(4){animation-delay:.64s}
+@media (prefers-reduced-motion:reduce){
+  .hero .aurora,.cta::before{animation:none!important}
+  html.js .hero-grid>div>*,html.js .status-panel,html.js .status-list li{animation:none!important}
+  .card .sheen{display:none}
+}
 </style>
 </head>
 <body>
@@ -220,6 +314,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
 <main id="top" class="wrap">
   <div class="hero">
+    <div class="aurora" aria-hidden="true"></div>
     <div class="hero-grid">
       <div>
         <span class="eyebrow">Myanmar developer · ath1t</span>
@@ -265,7 +360,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <p class="section-sub">Real projects with honest status labels — live, released, or experimental — so you know exactly what state each one is in.</p>
     <div class="grid" id="featured-grid">
 
-      <article class="card reveal">
+      <article class="card reveal"><span class="sheen" aria-hidden="true"></span>
         <div class="card-top"><h3>Glassy — Caelestia shell, one line</h3><span class="badge badge-exp">Experimental · Linux Wayland</span></div>
         <p>A friendly one-line setup for the Caelestia shell on Quickshell (Wayland):</p>
         <p class="note">Caution: get.sh currently clones the shell only — it does not install Hyprland, Quickshell, Qt6, fonts, or other dependencies, so it is not a complete install on a clean machine yet.</p>
@@ -275,7 +370,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal"><span class="sheen" aria-hidden="true"></span>
         <div class="card-top"><h3>MHW — Hunters of Shadebloom</h3><span class="badge badge-live">Live · Browser</span></div>
         <p>Grab a weapon and explore — a third-person Three.js hunting game set across Shadebloom Hamlet and the Verdant Rift. Hunt and capture creatures, gather resources, cook meals, forge gear, and save progress in the browser. It includes landscape controls and a virtual stick for phones.</p>
         <div class="card-links">
@@ -284,7 +379,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal"><span class="sheen" aria-hidden="true"></span>
         <div class="card-top"><h3>WorldSign</h3><span class="badge badge-live">Live · Web</span></div>
         <p>A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export, and strict data-consent rules.</p>
         <div class="card-links">
@@ -293,7 +388,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal"><span class="sheen" aria-hidden="true"></span>
         <div class="card-top"><h3>MySub</h3><span class="badge badge-live">Live · Web + Automation</span></div>
         <p>Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins.</p>
         <div class="card-links">
@@ -382,7 +477,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold: 0.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.reveal').forEach(function(el,i){ el.style.setProperty('--d', ((i%4)*0.09)+'s'); io.observe(el); });
 } else {
   document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
 }
@@ -519,6 +614,7 @@ function renderSync(data){
     grid.textContent = '';
     data.featured.forEach(function(p){
       var card = el('article','card reveal in');
+      var sheen = el('span','sheen'); sheen.setAttribute('aria-hidden','true'); card.appendChild(sheen);
       var top = el('div','card-top');
       top.appendChild(el('h3', null, p.name));
       var b = badgeFor(p.status, p.platform);
@@ -602,6 +698,27 @@ if (typeof document !== 'undefined' && typeof fetch !== 'undefined'){
     })
     .catch(function(){ /* static fallback stays */ });
 }
+</script>
+
+<script>
+(function(){
+  var header=document.querySelector('header');
+  var aurora=document.querySelector('.hero .aurora');
+  var ticking=false;
+  function onScroll(){
+    if(header) header.classList.toggle('scrolled', window.scrollY>10);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  onScroll();
+  if(aurora && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ aurora.classList.toggle('paused', !e.isIntersecting); });
+    },{threshold:0}).observe(aurora);
+  }
+})();
 </script>
 </body>
 </html>
