@@ -188,6 +188,38 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
 .case-links a:hover{transform:translateY(-2px)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+
+/* ---------- map scene ---------- */
+#mapBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:-13px -4px;
+  font:inherit;color:inherit;letter-spacing:inherit;border-radius:8px;
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
+  transition:color .2s,text-decoration-color .2s}
+#mapBtn:hover{color:var(--accent);text-decoration-color:currentColor}
+body.dark #mapBtn:hover{color:#34d399}
+#map{position:fixed;inset:0;z-index:30;background:#010607;color:#f5f4f0;display:none;overflow:hidden}
+#map.open{display:block;animation:fadeIn .45s var(--ease) both}
+#mapCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 20px 0;pointer-events:none}
+.map-top .back-pill,.map-replay{pointer-events:auto}
+#map .back-pill,.map-replay{background:rgba(10,40,44,.55);border:1px solid rgba(94,234,212,.35);color:#ecfeff;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#map .back-pill:hover,.map-replay:hover{background:rgba(13,84,90,.65)}
+.map-replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;
+  font-weight:600;font-size:14.5px;transition:background .2s,transform .15s}
+.map-replay:active{transform:scale(.96)}
+.map-replay svg{width:15px;height:15px}
+.map-credit{position:absolute;z-index:3;left:16px;bottom:max(14px,env(safe-area-inset-bottom));
+  font-size:11px;color:rgba(204,251,241,.55);letter-spacing:.02em}
+.map-status{position:absolute;z-index:4;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+.map-status.show{display:grid}
+.map-status .box{max-width:340px;padding:28px 24px;border-radius:20px;background:rgba(6,32,36,.78);
+  border:1px solid rgba(94,234,212,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.map-status h2{font-size:20px;letter-spacing:-.01em}
+.map-status p{margin-top:10px;font-size:14.5px;line-height:1.55;color:#b9d8d4}
+.map-status button{margin-top:18px;min-height:44px;padding:10px 22px;border-radius:999px;
+  background:#0d9488;color:#fff;font-weight:650}
+
 @media(max-height:640px){.identity{padding-top:2.5vh}.headline{font-size:26px}.grid{gap:16px 10px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -213,7 +245,7 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
 
   <section class="identity">
     <div class="avatar"><img src="https://github.com/ath1t.png?size=144" alt="Thio" width="72" height="72"><i aria-hidden="true"></i></div>
-    <h1 class="name">Thio<small>@ath1t · Yangon, Myanmar</small></h1>
+    <h1 class="name">Thio<small>@ath1t · <button id="mapBtn" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button></small></h1>
     <p class="headline" id="headline"></p>
     <p class="burmese" lang="my">ဟယ်လို မင်္ဂလာပါ</p>
   </section>
@@ -255,6 +287,23 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
       <div class="case-links" id="caseLinks"></div>
     </article>
   </div>
+</section>
+
+
+<section id="map" role="dialog" aria-modal="true" aria-label="Map of Yangon, Myanmar" aria-hidden="true">
+  <canvas id="mapCanvas" aria-label="Animated map zooming from a globe to Yangon, Myanmar"></canvas>
+  <div class="map-top">
+    <button class="back-pill" type="button" data-close><svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15" style="vertical-align:-2px" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg> Back</button>
+    <button class="map-replay" id="mapReplay" type="button" aria-label="Replay map animation"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-28.1-67.9L224,88.05V40a12,12,0,0,1,24,0v72a12,12,0,0,1-12,12H164a12,12,0,0,1,0-24h43.2A72,72,0,1,0,200,128a12,12,0,0,1,24,0Z" transform="translate(-12 0)"/></svg> Replay</button>
+  </div>
+  <div class="map-status" id="mapStatus" role="status">
+    <div class="box">
+      <h2 id="mapStatusTitle">Loading map…</h2>
+      <p id="mapStatusText">Fetching country outlines.</p>
+      <button id="mapRetry" type="button" hidden>Try again</button>
+    </div>
+  </div>
+  <p class="map-credit">Map data © Natural Earth</p>
 </section>
 
 <noscript>
@@ -491,6 +540,7 @@ renderGrid(PROJECTS);
 /* ---------- views ---------- */
 var about = document.getElementById('about');
 var caseEl = document.getElementById('case');
+var mapEl = document.getElementById('map');
 var lastFocus = null;
 function openView(el){
   lastFocus = document.activeElement;
@@ -502,7 +552,8 @@ function openView(el){
   if (back) back.focus({preventScroll:true});
 }
 function closeViews(){
-  [about, caseEl].forEach(function(el){
+  stopMap();
+  [about, caseEl, mapEl].forEach(function(el){
     el.classList.remove('open');
     el.setAttribute('aria-hidden','true');
   });
@@ -587,6 +638,307 @@ document.getElementById('aboutBtn').addEventListener('click', function(){
   renderAbout(false);
 });
 
+
+
+/* ---------- map scene: globe -> Yangon ----------
+   Country outlines: world-atlas (Natural Earth 110m) via jsDelivr,
+   decoded from TopoJSON in-page. Myanmar = id 104. */
+/* map-geometry-start */
+function decodeTopo(topo){
+  var arcs = topo.arcs.map(function(arc){
+    var x = 0, y = 0;
+    return arc.map(function(pt){
+      x += pt[0]; y += pt[1];
+      return [x * topo.transform.scale[0] + topo.transform.translate[0],
+              y * topo.transform.scale[1] + topo.transform.translate[1]];
+    });
+  });
+  function ring(indexes){
+    var out = [];
+    indexes.forEach(function(i){
+      var pts = i >= 0 ? arcs[i] : arcs[~i].slice().reverse();
+      pts.forEach(function(pt, j){
+        if (j === 0 && out.length) return;
+        out.push(pt);
+      });
+    });
+    return out;
+  }
+  return topo.objects.countries.geometries.map(function(g){
+    var polys = g.type === 'Polygon' ? [g.arcs] : g.arcs;
+    return {
+      id: String(g.id),
+      name: (g.properties && g.properties.name) || '',
+      rings: polys.reduce(function(acc, poly){
+        return acc.concat(poly.map(ring));
+      }, [])
+    };
+  });
+}
+/* map-geometry-end */
+
+var YANGON = [96.17, 16.84];
+var mapCanvas = document.getElementById('mapCanvas');
+var mapCtx = mapCanvas.getContext('2d');
+var mapStatus = document.getElementById('mapStatus');
+var mapCountries = null, mapPromise = null;
+var mapRaf = 0, mapStart = 0, mapOpen = false;
+var MAP_MS = 4800;
+
+function loadMapData(){
+  if (mapCountries) return Promise.resolve(mapCountries);
+  if (mapPromise) return mapPromise;
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+  mapPromise = fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+                     ctrl ? {signal: ctrl.signal} : {})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(topo){
+      if (timer) clearTimeout(timer);
+      var countries = decodeTopo(topo);
+      var mm = countries.filter(function(c){ return c.id === '104'; })[0];
+      if (!mm || !mm.rings.length) throw new Error('Myanmar outline missing');
+      mapCountries = countries;
+      return countries;
+    })
+    .catch(function(err){
+      if (timer) clearTimeout(timer);
+      mapPromise = null;
+      throw err;
+    });
+  return mapPromise;
+}
+
+function mapStatusShow(title, text, retry){
+  document.getElementById('mapStatusTitle').textContent = title;
+  document.getElementById('mapStatusText').textContent = text;
+  document.getElementById('mapRetry').hidden = !retry;
+  mapStatus.classList.add('show');
+}
+function mapStatusHide(){ mapStatus.classList.remove('show'); }
+
+function easeInOut(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+function clamp01(t){ return Math.max(0, Math.min(1, t)); }
+function phase(t, a, b){ return clamp01((t - a) / (b - a)); }
+function lerp(a, b, t){ return a + (b - a) * t; }
+
+function drawSpacedText(ctx, text, x, y, spacing){
+  var widths = [], total = 0, i;
+  for (i = 0; i < text.length; i++){
+    widths.push(ctx.measureText(text[i]).width);
+    total += widths[i] + (i ? spacing : 0);
+  }
+  var cx = x - total / 2;
+  var prevAlign = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (i = 0; i < text.length; i++){
+    ctx.fillText(text[i], cx, y);
+    cx += widths[i] + spacing;
+  }
+  ctx.textAlign = prevAlign;
+}
+
+function drawMap(t, now){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = mapCanvas.clientWidth, H = mapCanvas.clientHeight;
+  if (!W || !H) return;
+  if (mapCanvas.width !== Math.round(W * dpr) || mapCanvas.height !== Math.round(H * dpr)){
+    mapCanvas.width = Math.round(W * dpr);
+    mapCanvas.height = Math.round(H * dpr);
+  }
+  var ctx = mapCtx;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#010607';
+  ctx.fillRect(0, 0, W, H);
+  if (!mapCountries) return;
+
+  var zoom = easeInOut(phase(t, .10, .80));
+  var lon0 = lerp(68, 96.0, zoom) * Math.PI / 180;
+  var lat0 = lerp(17, 20.4, zoom) * Math.PI / 180;
+  var R0 = Math.min(W, H) * .44;
+  var R1 = Math.min(Math.max(W, H) * 2.4, H * 2.1);
+  var R = Math.exp(lerp(Math.log(R0), Math.log(R1), zoom));
+  var cx = W / 2, cy = H / 2;
+  var sinLat0 = Math.sin(lat0), cosLat0 = Math.cos(lat0);
+
+  function project(lonLat){
+    var lam = lonLat[0] * Math.PI / 180 - lon0;
+    var phi = lonLat[1] * Math.PI / 180;
+    var cosPhi = Math.cos(phi);
+    var x = cosPhi * Math.sin(lam);
+    var y = cosLat0 * Math.sin(phi) - sinLat0 * cosPhi * Math.cos(lam);
+    var z = sinLat0 * Math.sin(phi) + cosLat0 * cosPhi * Math.cos(lam);
+    return [cx + R * x, cy - R * y, z];
+  }
+
+  /* faint stars, deterministic */
+  ctx.fillStyle = 'rgba(204,251,241,.5)';
+  for (var s = 0; s < 90; s++){
+    var sx = ((s * 197.3) % 1 + ((s * 37) % 100) / 100) % 1 * W;
+    var sy = ((s * 113.7) % 1 + ((s * 53) % 100) / 100) % 1 * H;
+    ctx.globalAlpha = .12 + ((s * 29) % 40) / 100;
+    ctx.fillRect(sx, sy, 1.3, 1.3);
+  }
+  ctx.globalAlpha = 1;
+
+  /* atmosphere glow while the globe is on screen */
+  var globeAlpha = 1 - phase(t, .45, .75);
+  if (globeAlpha > 0){
+    var glow = ctx.createRadialGradient(cx, cy, R * .82, cx, cy, R * 1.22);
+    glow.addColorStop(0, 'rgba(45,212,191,0)');
+    glow.addColorStop(.72, 'rgba(45,212,191,' + (.34 * globeAlpha) + ')');
+    glow.addColorStop(.86, 'rgba(94,234,212,' + (.55 * globeAlpha) + ')');
+    glow.addColorStop(1, 'rgba(45,212,191,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 6.2832); ctx.fill();
+    var ocean = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+    ocean.addColorStop(0, '#0a2e35');
+    ocean.addColorStop(.75, '#04202a');
+    ocean.addColorStop(1, '#02141d');
+    ctx.fillStyle = ocean;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
+  }
+
+  var gold = easeInOut(phase(t, .72, .92));
+  function traceCountry(c){
+    ctx.beginPath();
+    c.rings.forEach(function(ringPts){
+      var pen = false;
+      ringPts.forEach(function(pt){
+        var pr = project(pt);
+        if (pr[2] <= .015){ pen = false; return; }
+        if (!pen){ ctx.moveTo(pr[0], pr[1]); pen = true; }
+        else ctx.lineTo(pr[0], pr[1]);
+      });
+      if (pen) ctx.closePath();
+    });
+  }
+
+  mapCountries.forEach(function(c){
+    if (c.id === '104') return;
+    traceCountry(c);
+    ctx.fillStyle = '#07272d';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(45,212,191,.75)';
+    ctx.lineWidth = Math.max(.7, Math.min(1.4, R / 900));
+    ctx.stroke();
+  });
+
+  var myanmar = mapCountries.filter(function(c){ return c.id === '104'; })[0];
+  if (myanmar){
+    traceCountry(myanmar);
+    ctx.fillStyle = '#07272d';
+    ctx.fill();
+    if (gold > 0){
+      ctx.save();
+      ctx.globalAlpha = gold;
+      ctx.shadowColor = 'rgba(217,154,6,.65)';
+      ctx.shadowBlur = 26 * gold;
+      ctx.fillStyle = '#d99a06';
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.strokeStyle = gold > .5 ? 'rgba(255,224,150,.95)' : 'rgba(45,212,191,.9)';
+    ctx.lineWidth = Math.max(1, Math.min(2, R / 700));
+    ctx.stroke();
+  }
+
+  /* globe rim */
+  if (globeAlpha > 0){
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832);
+    ctx.strokeStyle = 'rgba(94,234,212,' + (.85 * globeAlpha) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.shadowColor = 'rgba(45,212,191,.9)';
+    ctx.shadowBlur = 22 * globeAlpha;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  /* Yangon marker + label */
+  var yangonAlpha = phase(t, .55, .72);
+  var yp = project(YANGON);
+  if (yangonAlpha > 0 && yp[2] > 0){
+    ctx.save();
+    ctx.globalAlpha = yangonAlpha;
+    var pulse = reduced ? .5 : ((now / 1400) % 1);
+    ctx.beginPath();
+    ctx.arc(yp[0], yp[1], 6 + pulse * 20, 0, 6.2832);
+    ctx.strokeStyle = 'rgba(255,255,255,' + (.75 * (1 - pulse)) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(yp[0], yp[1], 4.5, 0, 6.2832);
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 6;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.font = '700 ' + Math.max(13, Math.min(19, W / 24)) + 'px ' +
+      '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 7;
+    ctx.fillStyle = '#fff';
+    drawSpacedText(ctx, 'YANGON', yp[0], yp[1] + 26, 3.5);
+    ctx.restore();
+  }
+
+  /* Myanmar label */
+  var mmAlpha = phase(t, .82, .97);
+  if (mmAlpha > 0){
+    var mp = project([95.95, 21.7]);
+    ctx.save();
+    ctx.globalAlpha = mmAlpha;
+    ctx.font = '800 ' + Math.max(17, Math.min(30, W / 16)) + 'px ' +
+      '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(60,35,0,.75)'; ctx.shadowBlur = 8;
+    ctx.fillStyle = '#fff';
+    drawSpacedText(ctx, 'MYANMAR', mp[0], mp[1], 5);
+    ctx.restore();
+  }
+}
+
+function mapFrame(now){
+  if (!mapOpen) return;
+  var t = reduced ? 1 : clamp01((now - mapStart) / MAP_MS);
+  drawMap(t, now);
+  if (t < 1 || !reduced) mapRaf = requestAnimationFrame(mapFrame);
+}
+function startMap(){
+  cancelAnimationFrame(mapRaf);
+  mapStart = performance.now();
+  mapRaf = requestAnimationFrame(mapFrame);
+}
+function stopMap(){
+  mapOpen = false;
+  cancelAnimationFrame(mapRaf);
+}
+function openMap(){
+  openView(mapEl);
+  mapOpen = true;
+  if (mapCountries){ mapStatusHide(); startMap(); return; }
+  mapStatusShow('Loading map…', 'Fetching country outlines.', false);
+  drawMap(0, performance.now());
+  loadMapData().then(function(){
+    if (!mapOpen) return;
+    mapStatusHide();
+    startMap();
+  }).catch(function(){
+    if (!mapOpen) return;
+    mapStatusShow('Map could not load',
+      'The country outlines did not arrive — check your connection and try again.', true);
+  });
+}
+document.getElementById('mapBtn').addEventListener('click', openMap);
+document.getElementById('mapBtn').addEventListener('pointerenter', function(){
+  loadMapData().catch(function(){});
+});
+document.getElementById('mapReplay').addEventListener('click', function(){
+  if (mapCountries){ mapStatusHide(); startMap(); }
+  else openMap();
+});
+document.getElementById('mapRetry').addEventListener('click', openMap);
+addEventListener('resize', function(){
+  if (mapOpen && mapCountries && reduced) drawMap(1, performance.now());
+});
 
 /* ---------- theme ---------- */
 var themeBtn = document.getElementById('themeBtn');
