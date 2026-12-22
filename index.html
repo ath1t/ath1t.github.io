@@ -268,7 +268,7 @@ html.js .ellipse,html.js .pill,html.js .identity,html.js .grid-wrap,html.js #fly
 html.js #stageCanvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;will-change:transform}
 html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
 .stage-ui button,.stage-ui a{pointer-events:auto}
-.stage-top{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
+.stage-top{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
   padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#d6d6d2}
 .stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .stage-top .col-r{text-align:right}
@@ -316,11 +316,13 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
 .work-card.swap-prev{animation-name:cardSwapPrev}
 @keyframes cardSwap{0%{opacity:0;transform:translate(-38%,-46%) scale(.86) rotate(2.5deg)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
 @keyframes cardSwapPrev{0%{opacity:0;transform:translate(-62%,-46%) scale(.86) rotate(-2.5deg)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-.work-meta{position:absolute;left:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#f5f4f0}
+.work-meta{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;left:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#f5f4f0}
 .work-meta .num{font-family:Georgia,serif;font-style:italic;font-size:30px}
 .work-meta .nm{font-size:17px;font-weight:650;margin-top:2px}
 .work-meta .cat{font-size:13.5px;color:#d6d6d2;margin-top:2px}
-.work-count{position:absolute;right:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#cfcfc9;font-size:14px;text-align:right}
+.work-meta.swap,.work-count.swap{animation:metaSwap .5s cubic-bezier(.22,1,.36,1)}
+@keyframes metaSwap{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.work-count{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;right:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#cfcfc9;font-size:14px;text-align:right}
 .work-arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .work-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
 .work-arrows button:hover{background:rgba(255,255,255,.16)}
@@ -1303,6 +1305,7 @@ function setWork(i, dir){
   document.getElementById('workCount').textContent = (workIndex+1) + ' of ' + workProjects.length + ' works';
   card.classList.remove('swap','swap-prev'); void card.offsetWidth;
   card.classList.add('swap'); if (dir && dir < 0) card.classList.add('swap-prev');
+  ['.work-meta','.work-count'].forEach(function(s){var el=document.querySelector(s);if(el){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');}});
 }
 function enterWork(){
   if (stageMode === 'work') return;
