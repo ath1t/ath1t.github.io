@@ -166,6 +166,10 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
 #case .back-pill{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff}
 .about-statement{margin-top:7vh;font-size:clamp(19px,3.4vw,22px);line-height:1.5;font-weight:450;letter-spacing:-.01em;min-height:9em}
 .about-statement a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.about-statement .caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-0.12em;background:currentColor;animation:caretBlink 1.05s steps(1) infinite}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.about-statement .caret{display:none}}
 .about-statement .hl{background:linear-gradient(transparent 62%,#b9ecd4 62%);padding:0 2px}
 .contact-row{margin-top:44px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .contact-row a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;background:#111110;color:#f5f4f0;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s var(--ease)}
@@ -633,15 +637,34 @@ function renderAbout(instant){
     nodes.forEach(function(n){ n.el.textContent = n.text; });
     return;
   }
+  var caret = document.createElement('span');
+  caret.className = 'caret'; caret.setAttribute('aria-hidden','true');
+  aboutText.appendChild(caret);
   var ni = 0, ci = 0;
-  clearInterval(typeTimer);
-  typeTimer = setInterval(function(){
-    if (ni >= nodes.length){ clearInterval(typeTimer); return; }
+  clearTimeout(typeTimer);
+  (function tick(){
+    if (ni >= nodes.length){
+      /* keep caret blinking a moment, then fade it out */
+      typeTimer = setTimeout(function(){ caret.remove(); }, 2600);
+      return;
+    }
     var n = nodes[ni];
-    ci += 3;
+    ci += 1;
     n.el.textContent = n.text.slice(0, ci);
+    /* move caret to just after the text being typed */
+    if (n.el.nextSibling !== caret) aboutText.insertBefore(caret, n.el.nextSibling);
+    var ch = n.text.charAt(ci - 1);
+    var next = n.text.charAt(ci);
     if (ci >= n.text.length){ ni++; ci = 0; }
-  }, 14);
+    /* human rhythm: fast inside familiar words, breathes at boundaries */
+    var delay = 42 + Math.random() * 55;
+    if (ch === ' ') delay = 70 + Math.random() * 130;
+    if (/[,;:]/.test(ch)) delay = 260 + Math.random() * 220;
+    if (/[.!?]/.test(ch)) delay = 520 + Math.random() * 420;
+    if (ch === '—') delay = 340 + Math.random() * 240;
+    if (Math.random() < 0.035) delay += 320 + Math.random() * 420; /* thinking pause */
+    typeTimer = setTimeout(tick, delay);
+  })();
 }
 document.getElementById('aboutBtn').addEventListener('click', function(){
   openView(about);
