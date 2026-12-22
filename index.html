@@ -204,9 +204,6 @@ body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#1111
 body.work-mode #navWork .food-plate{background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
 body.work-mode #navWork .nav-icon{color:#111110}
 body.work-mode #navWork .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
-.scribble{position:absolute;left:4%;top:34%;width:92%;height:120px;overflow:visible;opacity:.85;transition:opacity .6s var(--ease)}
-.scribble path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:scribbleDraw 2.6s ease .7s forwards}
-@keyframes scribbleDraw{to{stroke-dashoffset:0}}
 .stage-thought{position:absolute;left:calc(50% + 92px);top:15%;background:#fff;color:#111110;padding:8px 15px 10px;border-radius:999px;
   font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:thoughtFloat 3.6s ease-in-out infinite;transition:opacity .6s var(--ease)}
 .stage-thought::before,.stage-thought::after{content:"";position:absolute;background:#fff;border-radius:50%}
@@ -229,8 +226,7 @@ body.work-mode .stage-footer{opacity:0;transform:translateY(14px);pointer-events
 body.work-mode .work-ui{opacity:1;visibility:visible}
 body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
 body.work-mode .stage-intro{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s,visibility 0s linear .78s}
-body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
-.work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(370px,80vw);aspect-ratio:6/5;
+body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(370px,80vw);aspect-ratio:6/5;
   color:#fff;text-align:left;background:none;border:0;padding:0;cursor:pointer;
   filter:drop-shadow(0 44px 60px var(--glow,rgba(0,0,0,.55)));
   transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;will-change:transform,opacity}
@@ -307,7 +303,7 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
   .work-card .wc-name{font-size:22px}
   .work-card .glyph{width:42px;height:42px}
 }
-@media(prefers-reduced-motion:reduce){.scribble path{stroke-dashoffset:0;animation:none}.stage-loader{display:none}
+@media(prefers-reduced-motion:reduce){.stage-loader{display:none}
   .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{transform:none}
   .stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
   .stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{animation:none}
@@ -337,7 +333,6 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
         </nav>
       </div>
     </div>
-    <svg class="scribble" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M10,80 C180,10 320,115 520,55 C700,0 760,105 940,45 C1050,12 1130,60 1190,35"/></svg>
     <p class="stage-thought">Mingalabar</p>
     <h1 class="giant-name">Thio<span class="sr-only"> — Myanmar developer building offline-first software</span></h1>
     <p class="stage-intro"><b>Hey, I'm Thio.</b> I build offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not.</p>
@@ -1041,7 +1036,7 @@ var stageCanvas = document.getElementById('stageCanvas');
 var sctx = stageCanvas.getContext('2d');
 var stageMode = 'hero'; /* hero | work */
 var workIndex = 0, workProjects = PROJECTS.slice(0,12);
-var particles = [], stars = [], stageRaf = 0, stageT0 = performance.now();
+var particles = [], stars = [], meteors = [], nextMeteor = performance.now() + 1400, stageRaf = 0, stageT0 = performance.now();
 var mouseX = -9999, mouseY = -9999, explodeAt = 0, lastFrame = 0, avatarImg = null, avatarFailed = false;
 var loaderDone = false, staticDirty = true, lastDraw = 0, lastPointer = 0;
 function dismissLoader(){
@@ -1129,13 +1124,56 @@ function sampleAvatar(){
   img.onerror = function(){ avatarFailed = true; seedParticles(fallbackTargets()); wakeStage(); };
   img.src = 'https://avatars.githubusercontent.com/u/62309592?v=4&s=288';
 }
+
+/* shooting stars: periodic meteors, dt-based, max 2 concurrent */
+function spawnMeteor(W, H){
+  var dir = Math.random() < 0.72 ? 1 : -1;
+  var ang = (24 + Math.random()*16) * Math.PI/180;
+  var speed = 680 + Math.random()*460;
+  meteors.push({
+    x: dir > 0 ? Math.random()*W*0.72 : W*0.28 + Math.random()*W*0.72,
+    y: -20 + Math.random()*H*0.34,
+    vx: Math.cos(ang)*speed*dir, vy: Math.sin(ang)*speed,
+    len: 140 + Math.random()*150, age: 0,
+    gold: Math.random() < 0.4
+  });
+}
+function drawMeteors(now, dtS, W, H){
+  if (reduced) return;
+  if (now >= nextMeteor){
+    if (meteors.length < 2) spawnMeteor(W, H);
+    nextMeteor = now + 2500 + Math.random()*3500;
+    if (Math.random() < 0.22) nextMeteor = now + 450 + Math.random()*700;
+  }
+  for (var i = meteors.length - 1; i >= 0; i--){
+    var m = meteors[i];
+    m.age += dtS; m.x += m.vx*dtS; m.y += m.vy*dtS;
+    if (m.x < -320 || m.x > W + 320 || m.y > H + 120){ meteors.splice(i,1); continue; }
+    var fade = Math.min(1, m.age/0.18) * Math.max(0, Math.min(1, (H*0.92 - m.y)/(H*0.35)));
+    if (fade <= 0) continue;
+    var sp = Math.hypot(m.vx, m.vy), ux = m.vx/sp, uy = m.vy/sp;
+    var tx = m.x - ux*m.len, ty = m.y - uy*m.len;
+    var grad = sctx.createLinearGradient(m.x, m.y, tx, ty);
+    var head = m.gold ? '255,224,150' : '255,255,255';
+    grad.addColorStop(0, 'rgba(' + head + ',' + (0.95*fade).toFixed(3) + ')');
+    grad.addColorStop(0.35, 'rgba(' + head + ',' + (0.38*fade).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba(' + head + ',0)');
+    sctx.strokeStyle = grad; sctx.lineWidth = 2.2; sctx.lineCap = 'round';
+    sctx.beginPath(); sctx.moveTo(m.x, m.y); sctx.lineTo(tx, ty); sctx.stroke();
+    sctx.save();
+    sctx.shadowColor = 'rgba(' + head + ',0.95)'; sctx.shadowBlur = 14;
+    sctx.fillStyle = 'rgba(' + head + ',' + fade.toFixed(3) + ')';
+    sctx.beginPath(); sctx.arc(m.x, m.y, 2.4, 0, Math.PI*2); sctx.fill();
+    sctx.restore();
+  }
+}
 function drawStage(now){
   stageRaf = 0;
   if (reduced && !staticDirty && particles.length) return;
   /* idle hero: cap at ~30fps once settled and pointer is away */
   if (!reduced && stageMode === 'hero' && particles.length &&
       now - stageT0 > 3800 && now - lastPointer > 2500 &&
-      now - lastDraw < 33){
+      now - lastDraw < 33 && !meteors.length){
     stageRaf = requestAnimationFrame(drawStage);
     return;
   }
@@ -1158,6 +1196,7 @@ function drawStage(now){
     sctx.fillRect(s.x,s.y,s.r,s.r);
   }
   sctx.globalAlpha = 1;
+  drawMeteors(now, dtS, W, H);
   var flying = stageMode === 'work';
   var boomK = flying ? Math.max(0, Math.min(1,(now-explodeAt)/1100)) : 0;
   var boom = 1 - Math.pow(1-boomK,3); /* ease-out explode */
@@ -1264,8 +1303,7 @@ function exitWork(focusEl){
     if (!reduced){ p.vx += (Math.random()-.5)*90; p.vy += (Math.random()-.5)*90; }
   });
   document.body.classList.remove('work-mode');
-  (focusEl || document.getElementById('footYear').textContent = new Date().getFullYear();
-document.getElementById('navWork')).focus({preventScroll:true});
+  (focusEl || document.getElementById('navWork')).focus({preventScroll:true});
 }
 var lastAdvance = 0;
 function advance(dir, force){
@@ -1275,6 +1313,7 @@ function advance(dir, force){
   if (stageMode === 'hero'){ if (dir > 0) enterWork(); return; }
   setWork(workIndex + dir, dir);
 }
+document.getElementById('footYear').textContent = new Date().getFullYear();
 document.getElementById('navWork').addEventListener('click', enterWork);
 document.getElementById('navHome').addEventListener('click', function(){ if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
