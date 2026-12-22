@@ -1212,24 +1212,24 @@ function drawMeteors(now, dtS, W, H){
 /* steam wisps rising from the mug rim (hero only, subtle) */
 function drawSteam(now, dtS, W, H, floatY){
   if (reduced || stageMode !== 'hero' || !mugGeom || now - stageT0 < 1700) return;
-  var target = W < 640 ? 15 : 26;
+  var target = W < 640 ? 9 : 16;
   if (steam.length < target && Math.random() < 0.35){
     steam.push({x:mugGeom.cx + (Math.random()-0.5)*mugGeom.w*0.34,
-      y:mugGeom.top + floatY, age:0, life:2.6 + Math.random()*1.6,
-      ph:Math.random()*Math.PI*2, r:5 + Math.random()*7});
+      y:mugGeom.top + floatY, age:0, life:1.7 + Math.random()*0.9,
+      ph:Math.random()*Math.PI*2, r:2.5 + Math.random()*3.5});
   }
   for (var i=steam.length-1;i>=0;i--){
     var s = steam[i];
     s.age += dtS;
     if (s.age >= s.life){ steam.splice(i,1); continue; }
     var k = s.age/s.life;
-    s.y -= dtS*(26 + k*30);
+    s.y -= dtS*(18 + k*16);
     s.x += Math.sin(now/620 + s.ph + k*4.2)*dtS*16;
-    var alpha = Math.sin(Math.min(1,k)*Math.PI) * 0.16;
+    var alpha = Math.sin(Math.min(1,k)*Math.PI) * 0.10;
     sctx.globalAlpha = alpha;
     sctx.fillStyle = '#e8f4f2';
     sctx.beginPath();
-    sctx.arc(s.x, s.y, s.r + k*15, 0, Math.PI*2);
+    sctx.arc(s.x, s.y, s.r + k*7, 0, Math.PI*2);
     sctx.fill();
   }
   sctx.globalAlpha = 1;
