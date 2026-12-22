@@ -127,8 +127,6 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
 .dot.exp{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#d97706);box-shadow:0 0 9px rgba(245,158,11,.7),inset 0 1px 1px rgba(255,255,255,.55)}
 .dot.rel{background:radial-gradient(circle at 35% 30%,#bae6fd,#38bdf8 55%,#0284c7);box-shadow:0 0 9px rgba(56,189,248,.7),inset 0 1px 1px rgba(255,255,255,.55)}
 .app label{font-size:12.5px;font-weight:560;letter-spacing:.01em;color:#bababa;line-height:1.25;max-width:88px;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.sync-note{margin-top:22px;text-align:center;font-size:12px;color:#8a8a8a}
-.sync-note a{color:#b8b8b8}
 
 @media(min-width:900px){
   .grid{display:flex;justify-content:center;align-items:flex-end;gap:18px;max-width:none;padding:16px 22px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:26px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);width:fit-content;margin:0 auto}
@@ -158,7 +156,6 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
 .contact-row a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;background:#111110;color:#f5f4f0;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s var(--ease)}
 .contact-row a:hover{transform:translateY(-2px)}
 .contact-row svg{width:20px;height:20px}
-.about-foot{margin-top:56px;font-size:13px;color:var(--muted-ink)}
 
 /* ---------- case scene ---------- */
 #case{position:fixed;inset:0;z-index:20;background:#000;color:#f5f4f0;overflow-y:auto;display:none}
@@ -222,7 +219,6 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
 
   <section class="grid-wrap" aria-label="Projects">
     <div class="grid" id="grid"></div>
-    <p class="sync-note">Synced from <a href="https://github.com/ath1t">github.com/ath1t</a> profile README · tap an app to open it</p>
   </section>
 </main>
 
@@ -236,7 +232,6 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
         Say hi on GitHub
       </a>
     </div>
-    <p class="about-foot">© <span id="year"></span> Thio — software developer, Yangon, Myanmar. Open-source by default; honest about what is live, released, or experimental.</p>
   </div>
 </section>
 
@@ -601,7 +596,7 @@ document.getElementById('aboutBtn').addEventListener('click', function(){
   openView(about);
   renderAbout(false);
 });
-document.getElementById('year').textContent = new Date().getFullYear();
+
 
 /* ---------- theme ---------- */
 var themeBtn = document.getElementById('themeBtn');
