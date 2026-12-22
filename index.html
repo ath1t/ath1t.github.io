@@ -76,6 +76,10 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.01em;margin-bottom:10px}
 .card p{color:var(--muted);font-size:.97rem;flex:1}
 .card .note{font-size:.86rem;color:#c8a24a}
 .card-links{display:flex;gap:18px;font-weight:600;font-size:.93rem;flex-wrap:wrap}
+.sync-note{color:var(--muted);font-size:.88rem;margin-top:22px}
+.more-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.more-list li{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;color:var(--muted);font-size:.95rem}
+.more-list a{font-weight:700}
 .stack{display:flex;gap:10px;flex-wrap:wrap}
 .stack span{padding:9px 17px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-weight:600;font-size:.93rem}
 .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -128,7 +132,7 @@ footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted)
       <a class="btn btn-primary" href="#projects">See my projects</a>
       <a class="btn btn-ghost" href="https://github.com/ath1t">github.com/ath1t</a>
     </div>
-    <div class="tags" aria-label="Focus areas">
+    <div class="tags" id="interest-tags" aria-label="Focus areas">
       <span class="tag">Offline-first PWAs</span>
       <span class="tag">Linux desktop — GNOME · Cinnamon · Hyprland</span>
       <span class="tag">Browser games</span>
@@ -141,7 +145,7 @@ footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted)
   <section id="projects">
     <h2>✨ Featured projects</h2>
     <p class="section-sub">Real, working things — each one built, shipped and verified, with honest status labels.</p>
-    <div class="grid">
+    <div class="grid" id="featured-grid">
 
       <article class="card reveal">
         <div class="card-top"><h3>MySub</h3><span class="badge badge-live">Live</span></div>
@@ -196,12 +200,28 @@ footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted)
       </article>
 
     </div>
+    <p class="sync-note">🔄 Synced from <a href="https://github.com/ath1t">github.com/ath1t</a> profile README — edit the README and this page updates on next load.</p>
+  </section>
+
+  <section id="more">
+    <h2>🧰 More projects</h2>
+    <p class="section-sub">Smaller tools, experiments and forks.</p>
+    <ul class="more-list" id="more-list">
+      <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3">Centered Cinnamon Dock (fork)</a> — v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8.</li>
+      <li><a href="https://github.com/ath1t/canva-linux-app">Canva Linux App</a> — Tauri desktop shell for canva.com, v1.1.0 released.</li>
+      <li><a href="https://github.com/ath1t/led-signboard">LED Sign Board</a> — Offline-first responsive PWA with Myanmar/English support.</li>
+      <li><a href="https://github.com/ath1t/my-mbti-test">MBTI Tester</a> — Personality test web app.</li>
+      <li><a href="https://github.com/ath1t/flirt_fast">Flirt Fast</a> — Typing-tutor mini game.</li>
+      <li><a href="https://github.com/ath1t/Loves_me_not">Loves Me Not</a> — Mini-game experiment.</li>
+      <li><a href="https://github.com/ath1t/layout-spark">Layout Spark</a> — Random layout generator.</li>
+      <li><a href="https://github.com/ath1t/tg-bot">tg-bot</a> — Telegram bot written in Python.</li>
+    </ul>
   </section>
 
   <section id="stack">
     <h2>🛠️ Core stack</h2>
     <p class="section-sub">Simple architecture, minimal dependencies, free and open-source where possible.</p>
-    <div class="stack">
+    <div class="stack" id="stack-list">
       <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Three.js</span>
       <span>Rust</span><span>GitHub Actions</span><span>Cloudflare</span><span>Vercel</span>
       <span>Linux</span><span>Docker</span><span>AI / LLM APIs</span>
@@ -211,7 +231,7 @@ footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted)
   <section id="principles">
     <h2>💡 How I work</h2>
     <p class="section-sub">The rules behind everything above.</p>
-    <div class="principles">
+    <div class="principles" id="principles-list">
       <div class="principle reveal">
         <h3>Complete, not snippets</h3>
         <p>Whole working solutions with structure, config and deploy steps — not disconnected code fragments.</p>
@@ -256,6 +276,173 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 } else {
   document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+<script>
+/* === README sync: portfolio data mirrors github.com/ath1t profile README === */
+function stripMd(t){
+  return t
+    .replace(/!\[[^\]]*\]\([^)]*\)/g,'')            // images/badges
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')          // links -> text
+    .replace(/<[^>]+>/g,'')                           // html tags
+    .replace(/`([^`]*)`/g,'$1')                       // inline code
+    .replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1')
+    .replace(/\s+/g,' ').trim();
+}
+function sectionBody(md, headingRe){
+  var lines = md.split('\n'), out = [], on = false;
+  for (var i=0;i<lines.length;i++){
+    if (/^##\s/.test(lines[i])){ on = headingRe.test(lines[i]); continue; }
+    if (on) out.push(lines[i]);
+  }
+  return out.join('\n');
+}
+function parseReadme(md){
+  var data = {featured:[], more:[], stack:[], interests:[], principles:[]};
+  // Featured: ### ● Name blocks inside Featured section
+  var feat = sectionBody(md, /Featured projects/i);
+  var blocks = feat.split(/^###\s+/m).slice(1);
+  blocks.forEach(function(block){
+    var lines = block.split('\n');
+    var name = stripMd(lines[0].replace(/^●\s*/,'').replace(/★+/g,'').trim());
+    if (!name) return;
+    var status = '', m = block.match(/status-([a-zA-Z]+)/i) || block.match(/Status:\s*([A-Za-z]+)/i);
+    if (m) status = m[1];
+    // links line(s): [Label](url) pairs, skip badge/image links
+    var links = [], lm, linkRe = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+    while ((lm = linkRe.exec(block)) !== null){
+      if (/img\.shields\.io/.test(lm[2])) continue;
+      if (/^(Repository|Live|Play|Archive|Dashboard|Site)/i.test(lm[1]) || /github\.com\/ath1t\//.test(lm[2]))
+        links.push({label: stripMd(lm[1]), url: lm[2]});
+    }
+    // dedupe links by url, prefer last label (footer links line wins)
+    var seen = {}, dedup = [];
+    links.slice().reverse().forEach(function(l){ if(!seen[l.url]){seen[l.url]=1;dedup.unshift(l);} });
+    // first descriptive paragraph + caution note
+    var desc = '', note = '', inCode = false, para = [];
+    function flush(){
+      if (!para.length) return;
+      var text = stripMd(para.join(' ')); para = [];
+      if (!text) return;
+      if (/^Caution:/i.test(text)){ if(!note) note = text; return; }
+      if (/^(Repository|Archive)\b[^.]*·/.test(text)) return; // footer links line
+      if (!desc && text.length > 40) desc = text;
+      else if (desc && (/:$/.test(desc) || desc.length < 90) && text.length > 30)
+        desc = desc.replace(/:$/,'') + ' — ' + text;
+    }
+    lines.slice(1).forEach(function(line){
+      if (/^```/.test(line)){ inCode = !inCode; flush(); return; }
+      if (inCode) return;
+      if (!line.trim()){ flush(); return; }
+      if (/^!\[Status/.test(line) || /^!\[Platform/.test(line)) return;
+      if (/^\[Repository\]/.test(line.trim())){ flush(); return; }
+      para.push(line.replace(/^>\s?/,''));
+    });
+    flush();
+    data.featured.push({name:name, status:status, desc:desc, note:note, links:dedup});
+  });
+  // More projects: - [Name](url) — description
+  sectionBody(md, /More projects/i).split('\n').forEach(function(line){
+    var mm = line.match(/^-\s+\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)\s*[—–-]\s*(.+)$/);
+    if (mm) data.more.push({name:stripMd(mm[1]), url:mm[2], desc:stripMd(mm[3])});
+  });
+  // Core stack: first non-empty, non-image line, split by ·
+  var stackLines = sectionBody(md, /Core stack/i).split('\n')
+    .map(function(l){return l.trim();})
+    .filter(function(l){return l && !/^!\[|^\[|</.test(l);});
+  if (stackLines.length)
+    data.stack = stackLines[0].split('·').map(function(x){return stripMd(x);}).filter(Boolean);
+  // Interests + principles: bullet lists
+  [['interests',/Current interests/i],['principles',/Working principles/i]].forEach(function(pair){
+    sectionBody(md, pair[1]).split('\n').forEach(function(line){
+      var mm = line.match(/^-\s+(.+)$/);
+      if (mm) data[pair[0]].push(stripMd(mm[1]));
+    });
+  });
+  return data;
+}
+function badgeFor(status){
+  var s = (status||'').toLowerCase();
+  if (s === 'live') return ['badge-live','Live'];
+  if (s === 'experimental') return ['badge-exp','Experimental'];
+  if (s) return ['badge-rel', status.charAt(0).toUpperCase()+status.slice(1)];
+  return ['badge-rel','Project'];
+}
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function safeLink(label, url){
+  if (!/^https?:\/\//i.test(url)) return null;
+  var a = el('a', null, label); a.href = url; return a;
+}
+function renderSync(data){
+  if (!data || data.featured.length < 3) return false; // keep static fallback
+  var grid = document.getElementById('featured-grid');
+  if (grid){
+    grid.textContent = '';
+    data.featured.forEach(function(p){
+      var card = el('article','card reveal in');
+      var top = el('div','card-top');
+      top.appendChild(el('h3', null, p.name));
+      var b = badgeFor(p.status);
+      top.appendChild(el('span','badge '+b[0], b[1]));
+      card.appendChild(top);
+      if (p.desc) card.appendChild(el('p', null, p.desc));
+      if (p.note) card.appendChild(el('p','note', p.note));
+      var links = el('div','card-links');
+      p.links.forEach(function(l){
+        var a = safeLink(l.label + (/live|play/i.test(l.label) ? ' →' : ''), l.url);
+        if (a) links.appendChild(a);
+      });
+      if (links.childNodes.length) card.appendChild(links);
+      grid.appendChild(card);
+    });
+  }
+  var more = document.getElementById('more-list');
+  if (more && data.more.length >= 3){
+    more.textContent = '';
+    data.more.forEach(function(p){
+      var li = el('li');
+      var a = safeLink(p.name, p.url);
+      if (a) li.appendChild(a); else li.appendChild(el('strong',null,p.name));
+      li.appendChild(document.createTextNode(' — ' + p.desc));
+      more.appendChild(li);
+    });
+  }
+  var stack = document.getElementById('stack-list');
+  if (stack && data.stack.length >= 4){
+    stack.textContent = '';
+    data.stack.forEach(function(s){ stack.appendChild(el('span', null, s)); });
+  }
+  var tags = document.getElementById('interest-tags');
+  if (tags && data.interests.length >= 3){
+    tags.textContent = '';
+    data.interests.forEach(function(s){
+      var short = s.split('—')[0].split(',')[0].trim();
+      tags.appendChild(el('span','tag', short.length > 46 ? s.slice(0,46).trim()+'…' : short));
+    });
+  }
+  var pr = document.getElementById('principles-list');
+  if (pr && data.principles.length >= 3){
+    var titles = ['Complete, not snippets','Verified before claimed','Built for real constraints','Open by default'];
+    pr.textContent = '';
+    data.principles.forEach(function(s, i){
+      var d = el('div','principle reveal in');
+      d.appendChild(el('h3', null, titles[i] || ('Principle '+(i+1))));
+      d.appendChild(el('p', null, s));
+      pr.appendChild(d);
+    });
+  }
+  return true;
+}
+if (typeof document !== 'undefined' && typeof fetch !== 'undefined'){
+  fetch('https://raw.githubusercontent.com/ath1t/ath1t/main/README.md?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(md){ renderSync(parseReadme(md)); })
+    .catch(function(){ /* static fallback stays */ });
 }
 </script>
 </body>
