@@ -171,7 +171,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#d6d6d2}
 .stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .stage-top .col-r{text-align:right}
-/* food-plate navigation, matching the coffee-mug particle theme */
+/* ASCII food-plate navigation, matching the coffee-mug particle theme */
 .stage-top{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
 .stage-nav{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:8px;margin-top:2px}
 .stage-nav button,.stage-nav a{color:#f5f4f0;text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.15;
@@ -181,7 +181,14 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#f3ead9 55%,#ddd0b8 100%);
   box-shadow:0 14px 28px -8px rgba(0,0,0,.65),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22),inset 0 0 0 1px rgba(255,255,255,.5);
   transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
-.food-plate svg{width:40px;height:40px;display:block;filter:drop-shadow(0 3px 4px rgba(90,50,10,.28))}
+.food-plate pre{margin:0;padding:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:7.5px;line-height:.88;font-weight:700;letter-spacing:0;text-align:left;white-space:pre;
+  user-select:none;-webkit-user-select:none;pointer-events:none;text-shadow:none}
+.ascii-donut{color:#ec4899}.ascii-pizza{color:#f59e0b}.ascii-burger{color:#d97706}
+.ascii-fries{color:#eab308}.ascii-soda{color:#0d9488}
+.food-plate pre .a1{color:#06b6d4}.food-plate pre .a2{color:#facc15}.food-plate pre .a3{color:#22c55e}
+.food-plate pre .a4{color:#dc2626}.food-plate pre .a5{color:#92400e}.food-plate pre .a6{color:#f472b6}
+.food-plate pre .a7{color:#fef3c7}
 .food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
   transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
 .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{opacity:1;transform:translateY(-3px)}
@@ -194,7 +201,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
 @keyframes foodWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1.08)}25%{transform:translateY(-4px) rotate(-8deg) scale(1.1)}55%{transform:translateY(-2px) rotate(7deg) scale(1.1)}80%{transform:translateY(-3px) rotate(-3deg) scale(1.08)}}
 /* Home stays prominent; Work lights up while in the work deck */
 #navHome .food-plate{width:56px;height:56px;border-radius:19px;box-shadow:0 16px 32px -8px rgba(0,0,0,.7),0 0 0 2.5px #ffd166,inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
-#navHome .food-plate svg{width:45px;height:45px}
+#navHome .food-plate pre{font-size:8.4px}
 #navHome .food-label{background:#ffd166;color:#241a05;text-shadow:none}
 body.work-mode #navHome .food-plate{box-shadow:0 16px 32px -8px rgba(0,0,0,.7),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
 body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#111110}
@@ -284,9 +291,9 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
   .stage-nav{justify-content:flex-end;gap:4px}
   .stage-nav button,.stage-nav a{min-width:52px;min-height:66px;font-size:10.5px;gap:4px}
   .food-plate{width:46px;height:46px;border-radius:15px}
-  .food-plate svg{width:37px;height:37px}
+  .food-plate pre{font-size:6.8px}
   #navHome .food-plate{width:50px;height:50px}
-  #navHome .food-plate svg{width:41px;height:41px}
+  #navHome .food-plate pre{font-size:7.4px}
   body.work-mode .stage-nav{transform:scale(.88);transform-origin:top right}
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
@@ -319,11 +326,36 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
         <nav class="stage-nav" aria-label="Primary">
-          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="33" r="24" fill="#e8a558"/><circle cx="32" cy="33" r="24" fill="none" stroke="#c97f35" stroke-width="2"/><path d="M32 10c7 0 11 3 15 7s6 9 6 14c0 6-4 8-8 7s-5-4-9-3-6 4-11 3-7-4-11-3-7 1-6-6c1-8 7-13 13-16 4-2 7-3 11-3z" fill="#f472b6"/><circle cx="32" cy="33" r="9" fill="#f3ead9"/><circle cx="32" cy="33" r="9" fill="none" stroke="#c97f35" stroke-width="2"/><g stroke-linecap="round" stroke-width="3"><path d="M20 22l4 2" stroke="#fff"/><path d="M42 19l-3 4" stroke="#38bdf8"/><path d="M47 31l-5 1" stroke="#fde047"/><path d="M18 36l4-2" stroke="#4ade80"/><path d="M27 16l2 4" stroke="#a78bfa"/><path d="M38 44l4-2" stroke="#fff"/></g></svg></span><span class="food-label">Home</span></button>
-          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M8 14c16-6 32-6 48 0L34 56c-1.4 2.6-4.6 2.6-6 0L8 14z" fill="#fbbf24"/><path d="M8 14c16-6 32-6 48 0l-2.4 6.4c-14.4-5-28.8-5-43.2 0L8 14z" fill="#d97706"/><path d="M14 22c12-4 24-4 36 0l-4 7c-9-3-19-3-28 0l-4-7z" fill="#f59e0b" opacity=".65"/><circle cx="25" cy="27" r="5.5" fill="#dc2626"/><circle cx="41" cy="25" r="5" fill="#dc2626"/><circle cx="32" cy="39" r="4.6" fill="#dc2626"/><circle cx="25" cy="27" r="2" fill="#f87171"/><circle cx="41" cy="25" r="1.8" fill="#f87171"/><path d="M36 32c3-1 5 1 5 4-3 1-5-1-5-4z" fill="#22c55e"/><path d="M22 38c2.6-.8 4.4 1 4.4 3.4-2.6.8-4.4-1-4.4-3.4z" fill="#22c55e"/></svg></span><span class="food-label">Work</span></button>
-          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 28c0-9 9-16 20-16s20 7 20 16H12z" fill="#f0a04b"/><g fill="#fff7e0"><ellipse cx="24" cy="20" rx="2.4" ry="1.4" transform="rotate(-18 24 20)"/><ellipse cx="34" cy="17" rx="2.4" ry="1.4" transform="rotate(12 34 17)"/><ellipse cx="43" cy="22" rx="2.4" ry="1.4" transform="rotate(-8 43 22)"/></g><path d="M10 30c4-3 7 2 11 0s7 2 11 0 7 2 11 0 7 2 11 0v4H10z" fill="#4ade80"/><path d="M14 35h36l-5 6H19z" fill="#facc15"/><rect x="12" y="41" width="40" height="7" rx="3.5" fill="#7c3f21"/><path d="M12 49h40c0 5-6 8-20 8S12 54 12 49z" fill="#e8933f"/></svg></span><span class="food-label">About</span></button>
-          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g fill="#fcd34d" stroke="#d97706" stroke-width="1.6"><rect x="17" y="10" width="7" height="30" rx="3" transform="rotate(-9 20 25)"/><rect x="26" y="6" width="7" height="34" rx="3"/><rect x="35" y="8" width="7" height="32" rx="3" transform="rotate(7 38 24)"/><rect x="43" y="13" width="7" height="27" rx="3" transform="rotate(14 46 26)"/></g><path d="M13 27h38l-4.5 28c-.3 2-2 3.4-4 3.4h-21c-2 0-3.7-1.4-4-3.4L13 27z" fill="#dc2626"/><path d="M13 27h38l-1.2 7.5c-6 4-12 6-17.8 6s-11.8-2-17.8-6L13 27z" fill="#b91c1c"/><circle cx="32" cy="47" r="6" fill="#fff"/><path d="M28.5 47h7M32 43.5v7" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="food-label">Skills</span></button>
-          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M38 6l-6 14" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/><path d="M38 6h8" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/><path d="M17 20h30l-3.4 36c-.2 2.2-2 3.8-4.2 3.8H24.6c-2.2 0-4-1.6-4.2-3.8L17 20z" fill="#2dd4bf"/><path d="M18.6 34h26.8l-1 10H19.6z" fill="#f8fafc"/><rect x="15" y="15" width="34" height="7" rx="3.5" fill="#0f766e"/><circle cx="27" cy="50" r="2.4" fill="#ccfbf1"/><circle cx="36" cy="53" r="1.8" fill="#ccfbf1"/><circle cx="33" cy="27" r="2" fill="#99f6e4"/></svg></span><span class="food-label">Contact</span></a>
+          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-donut" aria-hidden="true"> .@@@@@.
+@<span class="a1">*</span>@@.<span class="a2">*</span>@@@
+@@.   .<span class="a3">*</span>@
+<span class="a2">*</span>@.   .@@
+@@@.<span class="a1">*</span>.@@@
+ .@@@@@.</pre></span><span class="food-label">Home</span></button>
+          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-pizza" aria-hidden="true"><span class="a5">@@@@@@@@@</span>
+\<span class="a4">o</span>~~<span class="a4">o</span>~~<span class="a4">o</span>/
+ \~<span class="a3">+</span>~<span class="a4">o</span>~/
+  \<span class="a4">o</span>~~~/
+   \~/
+    V</pre></span><span class="food-label">Work</span></button>
+          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-burger" aria-hidden="true"> .@@@@@.
+@@<span class="a7">.</span>@<span class="a7">.</span>@<span class="a7">.</span>@@
+<span class="a3">~~~~~~~~~</span>
+<span class="a2">=========</span>
+<span class="a5">#########</span>
+ \@@@@@/ </pre></span><span class="food-label">About</span></button>
+          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-fries" aria-hidden="true">| | | | |
+| | | | |
+<span class="a4">\#######/</span>
+<span class="a4"> \##</span><span class="a7">*</span><span class="a4">##/</span>
+<span class="a4">  \###/</span>
+<span class="a4">   \#/ </span></pre></span><span class="food-label">Skills</span></button>
+          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-soda" aria-hidden="true">     <span class="a6">//</span>
+    <span class="a6">//</span>
+  =======
+  \~~~~~/
+   \ <span class="a1">o</span> /
+    \_/</pre></span><span class="food-label">Contact</span></a>
         </nav>
       </div>
     </div>
