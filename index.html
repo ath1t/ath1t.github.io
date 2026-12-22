@@ -178,30 +178,34 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   padding:3px 2px 5px;min-width:56px;min-height:72px;display:inline-flex;flex-direction:column;align-items:center;gap:5px;
   text-align:center;border-radius:18px;opacity:.96;transition:opacity .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
 .food-plate{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;position:relative;
-  background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#f3ead9 55%,#ddd0b8 100%);
-  box-shadow:0 14px 28px -8px rgba(0,0,0,.65),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22),inset 0 0 0 1px rgba(255,255,255,.5);
+  background:radial-gradient(120% 120% at 30% 22%,#2a2a28 0%,#111110 55%,#000 100%);
+  box-shadow:0 14px 28px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85);
   transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
 .food-plate .ascii-icon{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","DejaVu Sans",sans-serif;font-size:30px;line-height:1;font-weight:400;user-select:none;-webkit-user-select:none;pointer-events:none;text-shadow:none}
-.icon-home{color:#db2777}.icon-work{color:#d97706}.icon-about{color:#ea580c}.icon-skills{color:#ca8a04}.icon-contact{color:#0d9488}
+.icon-home,.icon-work,.icon-about,.icon-skills,.icon-contact{color:#f5f4f0}
 .food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
   transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
 .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{opacity:1;transform:translateY(-3px)}
 .stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
 .stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{
-  animation:foodWiggle .55s ease-in-out;box-shadow:0 20px 34px -8px rgba(0,0,0,.7),0 0 0 2px rgba(255,209,102,.85),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
+  animation:foodWiggle .55s ease-in-out;background:#f5f4f0;box-shadow:0 20px 34px -8px rgba(0,0,0,.8),0 0 0 2px #fff,inset 0 0 0 1.5px #111}
+.stage-nav button:hover .ascii-icon,.stage-nav a:hover .ascii-icon,.stage-nav button:focus-visible .ascii-icon,.stage-nav a:focus-visible .ascii-icon{color:#111110}
 .stage-nav button:hover .food-label,.stage-nav a:hover .food-label,
-.stage-nav button:focus-visible .food-label,.stage-nav a:focus-visible .food-label{background:#ffd166;color:#241a05;text-shadow:none;transform:scale(1.07)}
+.stage-nav button:focus-visible .food-label,.stage-nav a:focus-visible .food-label{background:#f5f4f0;color:#111110;text-shadow:none;transform:scale(1.07)}
 .stage-nav button:active .food-plate,.stage-nav a:active .food-plate{transform:scale(.92)}
 @keyframes foodWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1.08)}25%{transform:translateY(-4px) rotate(-8deg) scale(1.1)}55%{transform:translateY(-2px) rotate(7deg) scale(1.1)}80%{transform:translateY(-3px) rotate(-3deg) scale(1.08)}}
 /* Home stays prominent; Work lights up while in the work deck */
-#navHome .food-plate{width:56px;height:56px;border-radius:19px;box-shadow:0 16px 32px -8px rgba(0,0,0,.7),0 0 0 2.5px #ffd166,inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
+#navHome .food-plate{width:56px;height:56px;border-radius:19px;background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
+#navHome .ascii-icon{color:#111110}
 #navHome .ascii-icon{font-size:34px}
 #navWork .ascii-icon{font-size:38px;font-weight:700;text-shadow:0 0 1px currentColor,0 1px 0 currentColor}
-#navHome .food-label{background:#ffd166;color:#241a05;text-shadow:none}
-body.work-mode #navHome .food-plate{box-shadow:0 16px 32px -8px rgba(0,0,0,.7),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
+#navHome .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
+body.work-mode #navHome .food-plate{background:radial-gradient(120% 120% at 30% 22%,#2a2a28 0%,#111110 55%,#000 100%);box-shadow:0 16px 32px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85)}
+body.work-mode #navHome .ascii-icon{color:#f5f4f0}
 body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#111110}
-body.work-mode #navWork .food-plate{box-shadow:0 16px 32px -8px rgba(0,0,0,.7),0 0 0 2.5px #7dd3fc,inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
-body.work-mode #navWork .food-label{background:#7dd3fc;color:#082f49;text-shadow:none}
+body.work-mode #navWork .food-plate{background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
+body.work-mode #navWork .ascii-icon{color:#111110}
+body.work-mode #navWork .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
 .scribble{position:absolute;left:4%;top:34%;width:92%;height:120px;overflow:visible;opacity:.85;transition:opacity .6s var(--ease)}
 .scribble path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:scribbleDraw 2.6s ease .7s forwards}
 @keyframes scribbleDraw{to{stroke-dashoffset:0}}
