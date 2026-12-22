@@ -278,7 +278,6 @@ body.dark #mapBtn:hover{color:#34d399}
         Say hi on GitHub
       </a>
     </div>
-    <p style="margin-top:18px;font-size:11px;color:#9a958c">Icons: <a href="https://phosphoricons.com" style="color:inherit">Phosphor Icons</a> (MIT)</p>
   </div>
 </section>
 
@@ -635,17 +634,14 @@ function renderAbout(instant){
     return;
   }
   var ni = 0, ci = 0;
-  clearTimeout(typeTimer);
-  (function tick(){
-    if (ni >= nodes.length) return;
+  clearInterval(typeTimer);
+  typeTimer = setInterval(function(){
+    if (ni >= nodes.length){ clearInterval(typeTimer); return; }
     var n = nodes[ni];
-    ci += 1;
+    ci += 3;
     n.el.textContent = n.text.slice(0, ci);
-    var ch = n.text.charAt(ci - 1);
     if (ci >= n.text.length){ ni++; ci = 0; }
-    var delay = /[.!?]/.test(ch) ? 420 : /[,—:]/.test(ch) ? 180 : 34;
-    typeTimer = setTimeout(tick, delay);
-  })();
+  }, 14);
 }
 document.getElementById('aboutBtn').addEventListener('click', function(){
   openView(about);
