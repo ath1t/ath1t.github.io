@@ -324,10 +324,9 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
 .work-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);transition:background .3s ease,transform .3s var(--ease)}
 .work-arrows button:hover{background:rgba(255,255,255,.16);transform:scale(1.08)}
 .work-arrows button:active{transform:scale(.94)}
-.back-home{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);
-  min-height:46px;padding:11px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
-  color:#fff;font-weight:620;font-size:14.5px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s ease,transform .35s var(--ease)}
-.back-home:hover{background:rgba(255,255,255,.2);transform:translateX(-50%) translateY(-2px)}
+.back-home{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);z-index:8;min-height:50px;padding:13px 28px;border-radius:999px;background:#f5f4f0;color:#111110;font-weight:700;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:transform .25s var(--ease),background .25s}
+.back-home:hover{background:#fff;transform:translateX(-50%) translateY(-2px) scale(1.03)}
+.back-home:active{transform:translateX(-50%) scale(.96)}
 .stage-loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .9s cubic-bezier(.22,1,.36,1)}
 .stage-loader.done{opacity:0;pointer-events:none}
 .stage-loader .mark{font-family:Georgia,serif;font-style:italic;font-size:84px;color:#f5f4f0;animation:loaderMorph 1.15s var(--ease) both}
@@ -356,6 +355,7 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" style="color:#f5f4f0;text-decoration:underline;text-underline-offset:4px;padding:0;font-size:12.5px">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
         <nav class="stage-nav" aria-label="Primary">
+          <button id="navHome" type="button">Home</button>
           <button id="navWork" type="button">Work</button>
           <button id="navAbout" type="button">About</button>
           <button id="navSkills" type="button">Skills</button>
@@ -1342,6 +1342,7 @@ function advance(dir, force){
 }
 document.getElementById('exploreBtn').addEventListener('click', enterWork);
 document.getElementById('navWork').addEventListener('click', enterWork);
+document.getElementById('navHome').addEventListener('click', function(){ if (stageMode === 'work') exitWork(); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
 document.getElementById('backHome').addEventListener('click', exitWork);
 document.getElementById('workNext').addEventListener('click', function(){ advance(1, true); });
 document.getElementById('workPrev').addEventListener('click', function(){ advance(-1, true); });
