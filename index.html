@@ -101,8 +101,11 @@ body.dark .thought{color:#111110}
 .grid-wrap{position:relative;z-index:4;margin-top:auto;width:100%;padding:26px 20px max(30px,env(safe-area-inset-bottom))}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 10px;max-width:430px;margin:0 auto}
 .app{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
-html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + var(--i)*55ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.js .app{animation:iconPop .72s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(300ms + var(--i)*60ms)}
+@keyframes iconPop{0%{opacity:0;transform:scale(.35) translateY(14px)}55%{opacity:1;transform:scale(1.14) translateY(-3px)}78%{transform:scale(.96) translateY(1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+/* hover wiggle (iOS jiggle) */
+.app:hover .tile,.app:focus-visible .tile{animation:iconWiggle .5s ease-in-out}
+@keyframes iconWiggle{0%,100%{transform:translateY(-5px) rotate(0deg) scale(1.12)}25%{transform:translateY(-5px) rotate(-7deg) scale(1.12)}75%{transform:translateY(-5px) rotate(7deg) scale(1.12)}}
 /* premium app-icon system: squircle, multi-stop gradient, gloss, inner
    border, hue-matched glow; per-project colours via --g1/--g2/--g3/--glow */
 .tile,.case-tile{--g1:#38bdf8;--g2:#2563eb;--g3:#7c3aed;--glow:rgba(37,99,235,.5);
@@ -152,6 +155,8 @@ html.js .app{animation:rise .8s var(--ease) both;animation-delay:calc(350ms + va
   .tile .glyph{width:35px;height:35px}
   .app:hover .tile,.app:focus-visible .tile{transform:translateY(-11px) scale(1.3)}
   .grid:has(.app:hover) .app:not(:hover) .tile{transform:translateY(-2px) scale(.95)}
+  .app:hover .tile,.app:focus-visible .tile{animation:iconWiggleDock .5s ease-in-out}
+  @keyframes iconWiggleDock{0%,100%{transform:translateY(-11px) rotate(0deg) scale(1.3)}25%{transform:translateY(-11px) rotate(-6deg) scale(1.3)}75%{transform:translateY(-11px) rotate(6deg) scale(1.3)}}
   .identity{padding-top:6vh}
 }
 
