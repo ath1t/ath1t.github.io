@@ -215,18 +215,12 @@ body.work-mode #navWork .food-label{background:#7dd3fc;color:#082f49;text-shadow
 .stage-intro{position:absolute;left:clamp(18px,4vw,44px);bottom:max(26px,env(safe-area-inset-bottom));max-width:330px;
   font-size:14.5px;line-height:1.6;color:#cfcfc9;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s}
 .stage-intro b{color:#fff}
-.explore-btn{position:absolute;right:clamp(18px,4vw,44px);bottom:max(26px,env(safe-area-inset-bottom));
-  min-height:50px;padding:13px 26px;border-radius:999px;background:#f5f4f0;color:#111110;font-weight:650;font-size:15px;
-  box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.22,1.36,.36,1),opacity .7s cubic-bezier(.22,1,.36,1) .14s}
-.explore-btn:hover{transform:translateY(-3px) scale(1.03)}
-.explore-btn:active{transform:scale(.96)}
 /* work fly-through */
 .work-ui{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
 body.work-mode .work-ui{opacity:1;visibility:visible}
 body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
 body.work-mode .stage-intro{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s,visibility 0s linear .78s}
-body.work-mode .explore-btn{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.22,1.36,.36,1),opacity .7s cubic-bezier(.22,1,.36,1) .14s,visibility 0s linear .84s}
-body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
+body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
 .work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(370px,80vw);aspect-ratio:6/5;
   color:#fff;text-align:left;background:none;border:0;padding:0;cursor:pointer;
   filter:drop-shadow(0 44px 60px var(--glow,rgba(0,0,0,.55)));
@@ -315,7 +309,7 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
 </style>
 </head>
 <body>
-<a class="skip" href="#exploreBtn">Skip to projects</a>
+<a class="skip" href="#navWork">Skip to projects</a>
 
 <main id="home" aria-label="Thio — portfolio home">
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
@@ -337,7 +331,6 @@ body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:
     <p class="stage-thought">Mingalabar</p>
     <h1 class="giant-name">Thio<span class="sr-only"> — Myanmar developer building offline-first software</span></h1>
     <p class="stage-intro"><b>Hey, I'm Thio.</b> I build offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not.</p>
-    <button class="explore-btn" id="exploreBtn" type="button">Explore the work ↓</button>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
       <button class="work-card" id="workCard" type="button" aria-label="Open project"></button>
@@ -1260,7 +1253,7 @@ function exitWork(focusEl){
     if (!reduced){ p.vx += (Math.random()-.5)*90; p.vy += (Math.random()-.5)*90; }
   });
   document.body.classList.remove('work-mode');
-  (focusEl || document.getElementById('exploreBtn')).focus({preventScroll:true});
+  (focusEl || document.getElementById('navWork')).focus({preventScroll:true});
 }
 var lastAdvance = 0;
 function advance(dir, force){
@@ -1270,7 +1263,6 @@ function advance(dir, force){
   if (stageMode === 'hero'){ if (dir > 0) enterWork(); return; }
   setWork(workIndex + dir, dir);
 }
-document.getElementById('exploreBtn').addEventListener('click', enterWork);
 document.getElementById('navWork').addEventListener('click', enterWork);
 document.getElementById('navHome').addEventListener('click', function(){ if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
