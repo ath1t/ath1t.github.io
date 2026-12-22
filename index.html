@@ -635,14 +635,17 @@ function renderAbout(instant){
     return;
   }
   var ni = 0, ci = 0;
-  clearInterval(typeTimer);
-  typeTimer = setInterval(function(){
-    if (ni >= nodes.length){ clearInterval(typeTimer); return; }
+  clearTimeout(typeTimer);
+  (function tick(){
+    if (ni >= nodes.length) return;
     var n = nodes[ni];
-    ci += 3;
+    ci += 1;
     n.el.textContent = n.text.slice(0, ci);
+    var ch = n.text.charAt(ci - 1);
     if (ci >= n.text.length){ ni++; ci = 0; }
-  }, 14);
+    var delay = /[.!?]/.test(ch) ? 420 : /[,—:]/.test(ch) ? 180 : 34;
+    typeTimer = setTimeout(tick, delay);
+  })();
 }
 document.getElementById('aboutBtn').addEventListener('click', function(){
   openView(about);
