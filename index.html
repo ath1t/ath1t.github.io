@@ -171,7 +171,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#d6d6d2}
 .stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .stage-top .col-r{text-align:right}
-/* Nav icons: glyphs from dcmox/ascii-icons (Apache-2.0), inlined, no external dependency */
+/* Nav icons: Phosphor Icons bold (@phosphor-icons/core v2.1.1), MIT License, Copyright (c) 2023 Phosphor Icons */
 .stage-top{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
 .stage-nav{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:8px;margin-top:2px}
 .stage-nav button,.stage-nav a{color:#f5f4f0;text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.15;
@@ -181,7 +181,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   background:radial-gradient(120% 120% at 30% 22%,#2a2a28 0%,#111110 55%,#000 100%);
   box-shadow:0 14px 28px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85);
   transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
-.food-plate .ascii-icon{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","DejaVu Sans",sans-serif;font-size:30px;line-height:1;font-weight:400;user-select:none;-webkit-user-select:none;pointer-events:none;text-shadow:none}
+.food-plate .nav-icon{width:30px;height:30px;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
 .icon-home,.icon-work,.icon-about,.icon-skills,.icon-contact{color:#f5f4f0}
 .food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
   transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
@@ -189,22 +189,20 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
 .stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
 .stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{
   animation:foodWiggle .55s ease-in-out;background:#f5f4f0;box-shadow:0 20px 34px -8px rgba(0,0,0,.8),0 0 0 2px #fff,inset 0 0 0 1.5px #111}
-.stage-nav button:hover .ascii-icon,.stage-nav a:hover .ascii-icon,.stage-nav button:focus-visible .ascii-icon,.stage-nav a:focus-visible .ascii-icon{color:#111110}
+.stage-nav button:hover .nav-icon,.stage-nav a:hover .nav-icon,.stage-nav button:focus-visible .nav-icon,.stage-nav a:focus-visible .nav-icon{color:#111110}
 .stage-nav button:hover .food-label,.stage-nav a:hover .food-label,
 .stage-nav button:focus-visible .food-label,.stage-nav a:focus-visible .food-label{background:#f5f4f0;color:#111110;text-shadow:none;transform:scale(1.07)}
 .stage-nav button:active .food-plate,.stage-nav a:active .food-plate{transform:scale(.92)}
 @keyframes foodWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1.08)}25%{transform:translateY(-4px) rotate(-8deg) scale(1.1)}55%{transform:translateY(-2px) rotate(7deg) scale(1.1)}80%{transform:translateY(-3px) rotate(-3deg) scale(1.08)}}
 /* Home stays prominent; Work lights up while in the work deck */
 #navHome .food-plate{width:56px;height:56px;border-radius:19px;background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
-#navHome .ascii-icon{color:#111110}
-#navHome .ascii-icon{font-size:34px}
-#navWork .ascii-icon{font-size:38px;font-weight:700;text-shadow:0 0 1px currentColor,0 1px 0 currentColor}
+#navHome .nav-icon{color:#111110;width:34px;height:34px}
 #navHome .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
 body.work-mode #navHome .food-plate{background:radial-gradient(120% 120% at 30% 22%,#2a2a28 0%,#111110 55%,#000 100%);box-shadow:0 16px 32px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85)}
-body.work-mode #navHome .ascii-icon{color:#f5f4f0}
+body.work-mode #navHome .nav-icon{color:#f5f4f0}
 body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#111110}
 body.work-mode #navWork .food-plate{background:#f5f4f0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
-body.work-mode #navWork .ascii-icon{color:#111110}
+body.work-mode #navWork .nav-icon{color:#111110}
 body.work-mode #navWork .food-label{background:#f5f4f0;color:#111110;text-shadow:none}
 .scribble{position:absolute;left:4%;top:34%;width:92%;height:120px;overflow:visible;opacity:.85;transition:opacity .6s var(--ease)}
 .scribble path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:scribbleDraw 2.6s ease .7s forwards}
@@ -290,9 +288,9 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
   .stage-nav{justify-content:flex-end;gap:4px}
   .stage-nav button,.stage-nav a{min-width:52px;min-height:66px;font-size:10.5px;gap:4px}
   .food-plate{width:46px;height:46px;border-radius:15px}
-  .food-plate .ascii-icon{font-size:27px}
+  .food-plate .nav-icon{width:27px;height:27px}
   #navHome .food-plate{width:50px;height:50px}
-  #navHome .ascii-icon{font-size:30px}
+  #navHome .nav-icon{width:30px;height:30px}
   body.work-mode .stage-nav{transform:scale(.88);transform-origin:top right}
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
@@ -324,13 +322,13 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
       <div><span class="k">Currently</span>Software developer<br>Offline-first tools</div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
-        <!-- Icons from dcmox/ascii-icons (Apache-2.0): ChessRookSolid, FolderOpen, SmileyFace, StarSolid, Mail -->
+        <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, cpu, paper-plane-tilt -->
         <nav class="stage-nav" aria-label="Primary">
-          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-home">♜︎</span></span><span class="food-label">Home</span></button>
-          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-work">🗁︎</span></span><span class="food-label">Work</span></button>
-          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-about">☺︎</span></span><span class="food-label">About</span></button>
-          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-skills">★︎</span></span><span class="food-label">Skills</span></button>
-          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-contact">✉︎</span></span><span class="food-label">Contact</span></a>
+          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-home" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M72.5,150.63,100.79,128,72.5,105.37a12,12,0,1,1,15-18.74l40,32a12,12,0,0,1,0,18.74l-40,32a12,12,0,0,1-15-18.74ZM144,172h32a12,12,0,0,0,0-24H144a12,12,0,0,0,0,24ZM236,56V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212Z"/></svg></span><span class="food-label">Home</span></button>
+          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-work" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></svg></span><span class="food-label">Work</span></button>
+          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-about" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M148,108a12,12,0,0,1,12-12h28a12,12,0,0,1,0,24H160A12,12,0,0,1,148,108Zm40,28H168a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24Zm48-80V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212ZM58.28,159.37A43.82,43.82,0,0,1,71.53,142a36,36,0,1,1,56.94,0,43.84,43.84,0,0,1,13.26,17.37,12,12,0,0,1-22.15,9.26C116.48,161.19,108.42,156,100,156s-16.47,5.2-19.59,12.63a12,12,0,1,1-22.13-9.26ZM88,120a12,12,0,1,0,12-12A12,12,0,0,0,88,120Z"/></svg></span><span class="food-label">About</span></button>
+          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-skills" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M156,88H100a12,12,0,0,0-12,12v56a12,12,0,0,0,12,12h56a12,12,0,0,0,12-12V100A12,12,0,0,0,156,88Zm-12,56H112V112h32Zm88-4H220V116h12a12,12,0,0,0,0-24H220V56a20,20,0,0,0-20-20H164V24a12,12,0,0,0-24,0V36H116V24a12,12,0,0,0-24,0V36H56A20,20,0,0,0,36,56V92H24a12,12,0,0,0,0,24H36v24H24a12,12,0,0,0,0,24H36v36a20,20,0,0,0,20,20H92v12a12,12,0,0,0,24,0V220h24v12a12,12,0,0,0,24,0V220h36a20,20,0,0,0,20-20V164h12a12,12,0,0,0,0-24Zm-36,56H60V60H196Z"/></svg></span><span class="food-label">Skills</span></button>
+          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-contact" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></svg></span><span class="food-label">Contact</span></a>
         </nav>
       </div>
     </div>
