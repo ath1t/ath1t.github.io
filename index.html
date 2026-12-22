@@ -1134,7 +1134,7 @@ function spawnMeteor(W, H){
     x: dir > 0 ? Math.random()*W*0.72 : W*0.28 + Math.random()*W*0.72,
     y: -20 + Math.random()*H*0.34,
     vx: Math.cos(ang)*speed*dir, vy: Math.sin(ang)*speed,
-    len: 140 + Math.random()*150, age: 0,
+    len: 190 + Math.random()*190, age: 0,
     gold: Math.random() < 0.4
   });
 }
@@ -1142,7 +1142,7 @@ function drawMeteors(now, dtS, W, H){
   if (reduced) return;
   if (now >= nextMeteor){
     if (meteors.length < 2) spawnMeteor(W, H);
-    nextMeteor = now + 2500 + Math.random()*3500;
+    nextMeteor = now + 2000 + Math.random()*2800;
     if (Math.random() < 0.22) nextMeteor = now + 450 + Math.random()*700;
   }
   for (var i = meteors.length - 1; i >= 0; i--){
@@ -1158,12 +1158,12 @@ function drawMeteors(now, dtS, W, H){
     grad.addColorStop(0, 'rgba(' + head + ',' + (0.95*fade).toFixed(3) + ')');
     grad.addColorStop(0.35, 'rgba(' + head + ',' + (0.38*fade).toFixed(3) + ')');
     grad.addColorStop(1, 'rgba(' + head + ',0)');
-    sctx.strokeStyle = grad; sctx.lineWidth = 2.2; sctx.lineCap = 'round';
+    sctx.strokeStyle = grad; sctx.lineWidth = 3.2; sctx.lineCap = 'round';
     sctx.beginPath(); sctx.moveTo(m.x, m.y); sctx.lineTo(tx, ty); sctx.stroke();
     sctx.save();
-    sctx.shadowColor = 'rgba(' + head + ',0.95)'; sctx.shadowBlur = 14;
+    sctx.shadowColor = 'rgba(' + head + ',0.95)'; sctx.shadowBlur = 22;
     sctx.fillStyle = 'rgba(' + head + ',' + fade.toFixed(3) + ')';
-    sctx.beginPath(); sctx.arc(m.x, m.y, 2.4, 0, Math.PI*2); sctx.fill();
+    sctx.beginPath(); sctx.arc(m.x, m.y, 3.2, 0, Math.PI*2); sctx.fill();
     sctx.restore();
   }
 }
