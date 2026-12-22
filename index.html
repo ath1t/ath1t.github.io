@@ -171,7 +171,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#d6d6d2}
 .stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .stage-top .col-r{text-align:right}
-/* ASCII food-plate navigation, matching the coffee-mug particle theme */
+/* Nav icons: glyphs from dcmox/ascii-icons (Apache-2.0), inlined, no external dependency */
 .stage-top{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
 .stage-nav{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:8px;margin-top:2px}
 .stage-nav button,.stage-nav a{color:#f5f4f0;text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.15;
@@ -181,14 +181,9 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#f3ead9 55%,#ddd0b8 100%);
   box-shadow:0 14px 28px -8px rgba(0,0,0,.65),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22),inset 0 0 0 1px rgba(255,255,255,.5);
   transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
-.food-plate pre{margin:0;padding:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  font-size:7.5px;line-height:.88;font-weight:700;letter-spacing:0;text-align:left;white-space:pre;
-  user-select:none;-webkit-user-select:none;pointer-events:none;text-shadow:none}
+.food-plate .ascii-icon{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","DejaVu Sans",sans-serif;font-size:30px;line-height:1;font-weight:400;user-select:none;-webkit-user-select:none;pointer-events:none;text-shadow:none}
 .ascii-donut{color:#ec4899}.ascii-pizza{color:#f59e0b}.ascii-burger{color:#d97706}
 .ascii-fries{color:#eab308}.ascii-soda{color:#0d9488}
-.food-plate pre .a1{color:#06b6d4}.food-plate pre .a2{color:#facc15}.food-plate pre .a3{color:#22c55e}
-.food-plate pre .a4{color:#dc2626}.food-plate pre .a5{color:#92400e}.food-plate pre .a6{color:#f472b6}
-.food-plate pre .a7{color:#fef3c7}
 .food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
   transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
 .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{opacity:1;transform:translateY(-3px)}
@@ -201,7 +196,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
 @keyframes foodWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1.08)}25%{transform:translateY(-4px) rotate(-8deg) scale(1.1)}55%{transform:translateY(-2px) rotate(7deg) scale(1.1)}80%{transform:translateY(-3px) rotate(-3deg) scale(1.08)}}
 /* Home stays prominent; Work lights up while in the work deck */
 #navHome .food-plate{width:56px;height:56px;border-radius:19px;box-shadow:0 16px 32px -8px rgba(0,0,0,.7),0 0 0 2.5px #ffd166,inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
-#navHome .food-plate pre{font-size:8.4px}
+#navHome .ascii-icon{font-size:34px}
 #navHome .food-label{background:#ffd166;color:#241a05;text-shadow:none}
 body.work-mode #navHome .food-plate{box-shadow:0 16px 32px -8px rgba(0,0,0,.7),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,90,40,.22)}
 body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#111110}
@@ -291,9 +286,9 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
   .stage-nav{justify-content:flex-end;gap:4px}
   .stage-nav button,.stage-nav a{min-width:52px;min-height:66px;font-size:10.5px;gap:4px}
   .food-plate{width:46px;height:46px;border-radius:15px}
-  .food-plate pre{font-size:6.8px}
+  .food-plate .ascii-icon{font-size:27px}
   #navHome .food-plate{width:50px;height:50px}
-  #navHome .food-plate pre{font-size:7.4px}
+  #navHome .ascii-icon{font-size:30px}
   body.work-mode .stage-nav{transform:scale(.88);transform-origin:top right}
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
@@ -325,37 +320,13 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;
       <div><span class="k">Currently</span>Software developer<br>Offline-first tools</div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
+        <!-- Icons from dcmox/ascii-icons (Apache-2.0): ChessRookSolid, FolderOpen, SmileyFace, StarSolid, Mail -->
         <nav class="stage-nav" aria-label="Primary">
-          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-donut" aria-hidden="true"> .@@@@@.
-@<span class="a1">*</span>@@.<span class="a2">*</span>@@@
-@@.   .<span class="a3">*</span>@
-<span class="a2">*</span>@.   .@@
-@@@.<span class="a1">*</span>.@@@
- .@@@@@.</pre></span><span class="food-label">Home</span></button>
-          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-pizza" aria-hidden="true"><span class="a5">@@@@@@@@@</span>
-\<span class="a4">o</span>~~<span class="a4">o</span>~~<span class="a4">o</span>/
- \~<span class="a3">+</span>~<span class="a4">o</span>~/
-  \<span class="a4">o</span>~~~/
-   \~/
-    V</pre></span><span class="food-label">Work</span></button>
-          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-burger" aria-hidden="true"> .@@@@@.
-@@<span class="a7">.</span>@<span class="a7">.</span>@<span class="a7">.</span>@@
-<span class="a3">~~~~~~~~~</span>
-<span class="a2">=========</span>
-<span class="a5">#########</span>
- \@@@@@/ </pre></span><span class="food-label">About</span></button>
-          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-fries" aria-hidden="true">| | | | |
-| | | | |
-<span class="a4">\#######/</span>
-<span class="a4"> \##</span><span class="a7">*</span><span class="a4">##/</span>
-<span class="a4">  \###/</span>
-<span class="a4">   \#/ </span></pre></span><span class="food-label">Skills</span></button>
-          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><pre class="ascii-food ascii-soda" aria-hidden="true">     <span class="a6">//</span>
-    <span class="a6">//</span>
-  =======
-  \~~~~~/
-   \ <span class="a1">o</span> /
-    \_/</pre></span><span class="food-label">Contact</span></a>
+          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-home">♜︎</span></span><span class="food-label">Home</span></button>
+          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-work">🗁︎</span></span><span class="food-label">Work</span></button>
+          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-about">☺︎</span></span><span class="food-label">About</span></button>
+          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-skills">★︎</span></span><span class="food-label">Skills</span></button>
+          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><span class="ascii-icon icon-contact">✉︎</span></span><span class="food-label">Contact</span></a>
         </nav>
       </div>
     </div>
