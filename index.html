@@ -54,12 +54,6 @@ a{color:inherit}
 @keyframes thoughtFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* skill burst */
-#burst{position:absolute;inset:0;z-index:6;pointer-events:none}
-#burst span{position:absolute;left:50%;top:34%;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#1c1c1a;white-space:nowrap;opacity:0;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-#burst.go span{animation:burst 2.8s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
-@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}}
-
 /* case tile (premium squircle, per-project colours via --g1/--g2/--g3/--glow) */
 .case-tile{--g1:#38bdf8;--g2:#2563eb;--g3:#7c3aed;--glow:rgba(37,99,235,.5);
   position:relative;display:grid;place-items:center;color:#fff;
@@ -104,6 +98,13 @@ a{color:inherit}
 .contact-row a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;background:#f5f4f0;color:#111110;text-decoration:none;font-weight:600;font-size:15px;transition:transform .35s var(--ease),box-shadow .35s ease}
 .contact-row a:hover{transform:translateY(-2px)}
 .contact-row svg{width:20px;height:20px}
+.about-skills{margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.14)}
+.about-skills .k{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5eead4}
+.about-skills h2{margin-top:8px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.01em}
+.skill-chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.skill-chips li{max-width:100%;padding:9px 15px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(255,255,255,.06);color:#f5f4f0;font-size:14px;font-weight:600;line-height:1.35;transition:border-color .25s ease,background .25s ease,transform .25s var(--ease)}
+.skill-chips li:hover{border-color:rgba(94,234,212,.8);background:rgba(94,234,212,.1);transform:translateY(-1px)}
+#about.open .skill-chips li{animation:rise .55s var(--ease) both;animation-delay:calc(.15s + var(--i,0)*40ms)}
 
 /* ---------- case scene ---------- */
 #case{position:fixed;inset:0;z-index:20;background:#000;color:#f5f4f0;overflow-y:auto}
@@ -160,7 +161,6 @@ html.js #case.open .card{animation:rise .7s var(--ease) .25s both}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  #burst{display:none}
 }
 
 /* ---------- particle stage (hero + fly-through work) ---------- */
@@ -184,7 +184,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
   box-shadow:0 14px 28px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85);
   transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
 .food-plate .nav-icon{width:30px;height:30px;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
-.icon-home,.icon-work,.icon-about,.icon-skills,.icon-contact{color:#f5f4f0}
+.icon-home,.icon-work,.icon-about,.icon-contact{color:#f5f4f0}
 .food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
   transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
 .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{opacity:1;transform:translateY(-3px)}
@@ -391,7 +391,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
 .map-top{padding:var(--top) var(--margin) 0}
 .map-credit{left:var(--margin);bottom:var(--bottom)}
 .map-status .box{border-radius:var(--r-md);padding:32px 24px}
-#burst span{top:35%;padding:8px 16px;border-radius:var(--r-pill)}
 @media(max-width:640px){
   :root{--bottom:max(16px,env(safe-area-inset-bottom));--top:max(16px,env(safe-area-inset-top))}
   .stage-top{grid-template-columns:1fr 1fr;gap:8px 16px;padding:var(--top) var(--margin) 0}
@@ -407,7 +406,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .stage-intro{max-width:62vw;font-size:12.5px;line-height:1.55;bottom:56px}
   .stage-footer{font-size:11.5px;bottom:var(--bottom)}
   .card{padding:24px}
-  #burst span{top:40%}
 }
 
 </style>
@@ -422,12 +420,11 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
       <div><span class="k">Currently</span>Software developer<br>Offline-first tools</div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
-        <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, cpu, paper-plane-tilt -->
+        <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
         <nav class="stage-nav" aria-label="Primary">
           <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-home" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M72.5,150.63,100.79,128,72.5,105.37a12,12,0,1,1,15-18.74l40,32a12,12,0,0,1,0,18.74l-40,32a12,12,0,0,1-15-18.74ZM144,172h32a12,12,0,0,0,0-24H144a12,12,0,0,0,0,24ZM236,56V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212Z"/></svg></span><span class="food-label">Home</span></button>
           <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-work" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></svg></span><span class="food-label">Work</span></button>
           <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-about" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M148,108a12,12,0,0,1,12-12h28a12,12,0,0,1,0,24H160A12,12,0,0,1,148,108Zm40,28H168a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24Zm48-80V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212ZM58.28,159.37A43.82,43.82,0,0,1,71.53,142a36,36,0,1,1,56.94,0,43.84,43.84,0,0,1,13.26,17.37,12,12,0,0,1-22.15,9.26C116.48,161.19,108.42,156,100,156s-16.47,5.2-19.59,12.63a12,12,0,1,1-22.13-9.26ZM88,120a12,12,0,1,0,12-12A12,12,0,0,0,88,120Z"/></svg></span><span class="food-label">About</span></button>
-          <button id="navSkills" type="button" aria-label="Skills"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-skills" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M156,88H100a12,12,0,0,0-12,12v56a12,12,0,0,0,12,12h56a12,12,0,0,0,12-12V100A12,12,0,0,0,156,88Zm-12,56H112V112h32Zm88-4H220V116h12a12,12,0,0,0,0-24H220V56a20,20,0,0,0-20-20H164V24a12,12,0,0,0-24,0V36H116V24a12,12,0,0,0-24,0V36H56A20,20,0,0,0,36,56V92H24a12,12,0,0,0,0,24H36v24H24a12,12,0,0,0,0,24H36v36a20,20,0,0,0,20,20H92v12a12,12,0,0,0,24,0V220h24v12a12,12,0,0,0,24,0V220h36a20,20,0,0,0,20-20V164h12a12,12,0,0,0,0-24Zm-36,56H60V60H196Z"/></svg></span><span class="food-label">Skills</span></button>
           <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-contact" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></svg></span><span class="food-label">Contact</span></a>
         </nav>
       </div>
@@ -451,7 +448,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   </div>
   <div class="stage-loader" id="stageLoader" aria-hidden="true"><div class="mark">T.</div></div>
 
-  <div id="burst" aria-hidden="true"></div>
 </main>
 
 <section id="about" aria-label="About Thio" aria-hidden="true">
@@ -464,6 +460,25 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
         Say hi on GitHub
       </a>
     </div>
+    <section class="about-skills" aria-labelledby="skillsHeading">
+      <span class="k">Core stack</span>
+      <h2 id="skillsHeading">Skills</h2>
+      <ul class="skill-chips" id="skillChips">
+        <li style="--i:0">AI/LLM APIs</li>
+        <li style="--i:1">Python</li>
+        <li style="--i:2">JavaScript</li>
+        <li style="--i:3">TypeScript</li>
+        <li style="--i:4">HTML</li>
+        <li style="--i:5">CSS</li>
+        <li style="--i:6">Three.js</li>
+        <li style="--i:7">Rust</li>
+        <li style="--i:8">GitHub Actions</li>
+        <li style="--i:9">Cloudflare</li>
+        <li style="--i:10">Vercel</li>
+        <li style="--i:11">Linux / GNOME / Cinnamon / Hyprland</li>
+        <li style="--i:12">Docker</li>
+      </ul>
+    </section>
   </div>
 </section>
 
@@ -665,24 +680,18 @@ var PROJECTS = [
 ];
 var SKILLS = ['AI/LLM APIs','Python','JavaScript','TypeScript','HTML','CSS','Three.js','Rust','GitHub Actions','Cloudflare','Vercel','Linux / GNOME / Cinnamon / Hyprland','Docker'];
 
-/* ---------- skill burst ---------- */
-var PASTELS = ['#b9ecd4','#fde68a','#fbcfe8','#bfdbfe','#ddd6fe','#fecaca','#a7f3d0','#fde2c8'];
-var burst = document.getElementById('burst');
-function renderBurst(skills){
-  burst.textContent = '';
-  skills.slice(0,13).forEach(function(s,i){
-    var el = document.createElement('span');
-    var ang = (i / Math.min(skills.length,13)) * Math.PI * 2;
-    var rx = Math.min(innerWidth * .38, 330), ry = 150 + (i % 3) * 42;
+/* ---------- skills (in About; synced from README core stack) ---------- */
+var skillChips = document.getElementById('skillChips');
+function renderSkills(skills){
+  skillChips.textContent = '';
+  skills.slice(0,24).forEach(function(s,i){
+    var el = document.createElement('li');
     el.style.setProperty('--i', i);
-    el.style.setProperty('--x', Math.cos(ang) * rx + 'px');
-    el.style.setProperty('--y', Math.sin(ang) * ry + 'px');
-    el.style.background = PASTELS[i % PASTELS.length];
     el.textContent = s;
-    burst.appendChild(el);
+    skillChips.appendChild(el);
   });
 }
-renderBurst(SKILLS);
+renderSkills(SKILLS);
 function statusClass(s){
   s = (s || '').toLowerCase();
   if (s.indexOf('live') === 0) return 'live';
@@ -1500,10 +1509,6 @@ document.getElementById('backHome').addEventListener('click', function(){ exitWo
 document.getElementById('navAbout').addEventListener('click', function(){
   openView(about); renderAbout(false);
 });
-document.getElementById('navSkills').addEventListener('click', function(){
-  if (reduced) return;
-  burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
-});
 document.getElementById('mapBtn2').addEventListener('click', openMap);
 document.getElementById('mapBtn2').addEventListener('pointerenter', function(){
   loadMapData().catch(function(){});
@@ -1707,7 +1712,7 @@ function sync(){
       }
       if (data.stack.length >= 5){
         SKILLS = data.stack;
-        renderBurst(SKILLS);
+        renderSkills(SKILLS);
       }
     })
     .catch(function(){ if (timer) clearTimeout(timer); });
