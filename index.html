@@ -260,12 +260,121 @@ body.dark #mapBtn:hover{color:#34d399}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   #burst{display:none}
 }
+
+/* ---------- particle stage (hero + fly-through work) ---------- */
+.stage-ui,#stageCanvas{display:none}
+html.js #home{background:#000;color:#f5f4f0}
+html.js .ellipse,html.js .pill,html.js .identity,html.js .grid-wrap,html.js #fly{display:none}
+html.js #stageCanvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+.stage-ui button,.stage-ui a{pointer-events:auto}
+.stage-top{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
+  padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#d6d6d2}
+.stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.stage-top .col-r{text-align:right}
+.stage-nav{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.stage-nav button,.stage-nav a{color:#f5f4f0;text-decoration:none;font-size:12.5px;padding:3px 0;min-height:28px;text-align:right}
+.stage-nav button:hover,.stage-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.scribble{position:absolute;left:4%;top:34%;width:92%;height:120px;overflow:visible;opacity:.85}
+.scribble path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:scribbleDraw 2.6s ease .7s forwards}
+@keyframes scribbleDraw{to{stroke-dashoffset:0}}
+.stage-thought{position:absolute;left:calc(50% + 92px);top:15%;background:#fff;color:#111110;padding:8px 15px 10px;border-radius:999px;
+  font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:thoughtFloat 3.6s ease-in-out infinite}
+.stage-thought::before,.stage-thought::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.stage-thought::before{width:13px;height:13px;left:-4px;bottom:-8px}
+.stage-thought::after{width:7px;height:7px;left:-12px;bottom:-17px}
+.giant-name{position:absolute;left:0;right:0;bottom:9vh;text-align:center;pointer-events:none;
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;
+  font-size:clamp(92px,21vw,300px);line-height:.9;letter-spacing:-.03em;color:#f5f4f0;
+  text-shadow:0 18px 60px rgba(0,0,0,.65);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.stage-intro{position:absolute;left:clamp(18px,4vw,44px);bottom:max(26px,env(safe-area-inset-bottom));max-width:330px;
+  font-size:14.5px;line-height:1.6;color:#cfcfc9;transition:opacity .6s var(--ease)}
+.stage-intro b{color:#fff}
+.explore-btn{position:absolute;right:clamp(18px,4vw,44px);bottom:max(26px,env(safe-area-inset-bottom));
+  min-height:50px;padding:13px 26px;border-radius:999px;background:#f5f4f0;color:#111110;font-weight:650;font-size:15px;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .25s var(--ease),opacity .6s}
+.explore-btn:hover{transform:translateY(-3px) scale(1.03)}
+.explore-btn:active{transform:scale(.96)}
+/* work fly-through */
+.work-ui{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+body.work-mode .work-ui{opacity:1;visibility:visible}
+body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
+body.work-mode .stage-intro,body.work-mode .explore-btn,body.work-mode .stage-thought,body.work-mode .scribble{opacity:0;pointer-events:none}
+.work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(340px,74vw);aspect-ratio:4/5;
+  border-radius:26px;color:#fff;text-align:left;overflow:hidden;
+  background:radial-gradient(130% 95% at 18% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
+  linear-gradient(155deg,var(--g1,#38bdf8),var(--g2,#2563eb) 52%,var(--g3,#7c3aed));
+  box-shadow:0 44px 110px -18px var(--glow,rgba(0,0,0,.6)),inset 0 1px 1px rgba(255,255,255,.65),inset 0 -18px 34px rgba(0,0,0,.25);
+  transition:transform .55s var(--ease),opacity .45s}
+.work-card:hover{transform:translate(-50%,-52%) scale(1.025)}
+.work-card .glyph{position:absolute;left:50%;top:42%;width:46%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.work-card .wc-name{position:absolute;left:24px;right:24px;bottom:24px;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.work-card .wc-open{position:absolute;left:24px;top:20px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.work-card.swap{animation:cardSwap .55s var(--ease)}
+@keyframes cardSwap{0%{opacity:0;transform:translate(-50%,-42%) scale(.82) rotate(-2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.work-meta{position:absolute;left:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#f5f4f0}
+.work-meta .num{font-family:Georgia,serif;font-style:italic;font-size:30px}
+.work-meta .nm{font-size:17px;font-weight:650;margin-top:2px}
+.work-meta .cat{font-size:13px;color:#a8a8a2;margin-top:2px}
+.work-count{position:absolute;right:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#cfcfc9;font-size:14px;text-align:right}
+.work-arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.work-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.work-arrows button:hover{background:rgba(255,255,255,.16)}
+.back-home{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);
+  min-height:46px;padding:11px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  color:#fff;font-weight:620;font-size:14.5px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.back-home:hover{background:rgba(255,255,255,.2)}
+.stage-loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .7s var(--ease)}
+.stage-loader.done{opacity:0;pointer-events:none}
+.stage-loader .mark{font-family:Georgia,serif;font-style:italic;font-size:84px;color:#f5f4f0;animation:loaderMorph 1.15s var(--ease) both}
+@keyframes loaderMorph{0%{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(14px)}60%{opacity:1;filter:blur(0)}100%{transform:scale(1) rotate(0)}}
+@media(max-width:640px){
+  .stage-top{grid-template-columns:1fr 1fr;font-size:11.5px}
+  .stage-top .col-mid{display:none}
+  .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
+  .giant-name{bottom:17vh}
+  .stage-thought{left:calc(50% + 44px);top:13%;font-size:13px}
+  .work-card{width:min(300px,78vw);top:44%}
+}
+@media(prefers-reduced-motion:reduce){.scribble path{stroke-dashoffset:0;animation:none}.stage-loader{display:none}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#grid">Skip to projects</a>
+<a class="skip" href="#exploreBtn">Skip to projects</a>
 
 <main id="home" aria-label="Thio — portfolio home">
+  <canvas id="stageCanvas" aria-hidden="true"></canvas>
+  <div class="stage-ui">
+    <div class="stage-top">
+      <div><span class="k">Currently</span>Software developer<br>Offline-first tools</div>
+      <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" style="color:#f5f4f0;text-decoration:underline;text-underline-offset:4px;padding:0;font-size:12.5px">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
+      <div class="col-r"><span class="k">Navigation</span>
+        <nav class="stage-nav" aria-label="Primary">
+          <button id="navWork" type="button">Work</button>
+          <button id="navAbout" type="button">About</button>
+          <button id="navSkills" type="button">Skills</button>
+          <a href="https://github.com/ath1t">Contact — GitHub</a>
+          <button id="navTheme" type="button">Theme</button>
+        </nav>
+      </div>
+    </div>
+    <svg class="scribble" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M10,80 C180,10 320,115 520,55 C700,0 760,105 940,45 C1050,12 1130,60 1190,35"/></svg>
+    <p class="stage-thought">Mingalabar</p>
+    <div class="giant-name" aria-hidden="true">Thio</div>
+    <p class="stage-intro"><b>Hey, I'm Thio.</b> I build offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not.</p>
+    <button class="explore-btn" id="exploreBtn" type="button">Explore the work ↓</button>
+    <div class="work-ui" id="workUi">
+      <button class="back-home" id="backHome" type="button">← Back to home</button>
+      <button class="work-card" id="workCard" type="button" aria-label="Open project"></button>
+      <div class="work-meta"><div class="num" id="workNum">001</div><div class="nm" id="workName"></div><div class="cat" id="workCat"></div></div>
+      <div class="work-count"><div id="workCount">1 of 12 works</div>
+        <div class="work-arrows"><button id="workPrev" type="button" aria-label="Previous project">←</button><button id="workNext" type="button" aria-label="Next project">→</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage-loader" id="stageLoader" aria-hidden="true"><div class="mark">T.</div></div>
+
   <div class="ellipse" aria-hidden="true"></div>
 
   <nav class="pill" aria-label="Controls">
@@ -1037,6 +1146,219 @@ themeBtn.addEventListener('click', function(){
   try{ localStorage.setItem('thio-theme', dark ? 'dark' : 'light'); }catch(e){}
 });
 
+
+/* ---------- particle stage: portrait hero + fly-through work ---------- */
+var stageCanvas = document.getElementById('stageCanvas');
+var sctx = stageCanvas.getContext('2d');
+var stageMode = 'hero'; /* hero | work */
+var workIndex = 0, workProjects = PROJECTS.slice(0,12);
+var particles = [], stars = [], stageRaf = 0, stageT0 = performance.now();
+var mouseX = -9999, mouseY = -9999, explodeAt = 0;
+var PALETTE = ['#f87171','#fbbf24','#34d399','#38bdf8','#818cf8','#e879f9','#f5f4f0','#2dd4bf'];
+function stageSize(){
+  var dpr = Math.min(devicePixelRatio || 1, 1.75);
+  stageCanvas.width = innerWidth * dpr;
+  stageCanvas.height = innerHeight * dpr;
+  sctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function buildStars(){
+  stars = [];
+  var n = innerWidth < 640 ? 90 : 170;
+  for (var i=0;i<n;i++) stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.4+.3,tw:Math.random()*Math.PI*2});
+}
+function seedParticles(targets){
+  particles = targets.map(function(t,i){
+    return {hx:t.x,hy:t.y,x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      c:t.c,s:t.s||3,delay:Math.random()*900,ph:Math.random()*Math.PI*2,
+      vx:0,vy:0,z:Math.random()};
+  });
+}
+function fallbackTargets(){
+  /* abstract head/shoulders silhouette + ring, if avatar sampling fails */
+  var out=[], cx=innerWidth/2, cy=innerHeight*0.38, R=Math.min(innerWidth,innerHeight)*0.21;
+  var step = innerWidth < 640 ? 9 : 7;
+  for (var y=-R;y<R;y+=step) for (var x=-R;x<R;x+=step){
+    if (x*x+y*y < R*R && Math.random()<0.82)
+      out.push({x:cx+x,y:cy+y,c:PALETTE[(Math.random()*PALETTE.length)|0],s:3});
+  }
+  for (var y2=0;y2<R*0.9;y2+=step) for (var x2=-R*1.5;x2<R*1.5;x2+=step){
+    if (Math.abs(x2) < R*1.5*(0.35+y2/(R*1.4)) && Math.random()<0.7)
+      out.push({x:cx+x2,y:cy+R+y2,c:PALETTE[(Math.random()*PALETTE.length)|0],s:3});
+  }
+  return out;
+}
+function sampleAvatar(){
+  var img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function(){
+    try{
+      var S = 150, off = document.createElement('canvas');
+      off.width = S; off.height = S;
+      var octx = off.getContext('2d');
+      octx.drawImage(img,0,0,S,S);
+      var data = octx.getImageData(0,0,S,S).data;
+      var size = Math.min(innerWidth*0.72, innerHeight*0.58, 560);
+      var ox = innerWidth/2 - size/2, oy = innerHeight*0.40 - size/2;
+      var step = innerWidth < 640 ? 3 : 2, out = [];
+      for (var y=0;y<S;y+=step) for (var x=0;x<S;x+=step){
+        var i = (y*S+x)*4, r=data[i], g=data[i+1], b=data[i+2], a=data[i+3];
+        var lum = (r+g+b)/3;
+        if (a < 40 || lum < 18) continue;
+        if (Math.random() < 0.14) continue;
+        /* boost saturation toward palette for colorful squares */
+        var c = 'rgb(' + Math.min(255,r*1.25+18) + ',' + Math.min(255,g*1.25+18) + ',' + Math.min(255,b*1.25+18) + ')';
+        out.push({x:ox + x/S*size, y:oy + y/S*size, c:c, s:innerWidth<640?3.4:3});
+      }
+      if (out.length < 300) throw new Error('sparse');
+      seedParticles(out);
+    }catch(e){ seedParticles(fallbackTargets()); }
+  };
+  img.onerror = function(){ seedParticles(fallbackTargets()); };
+  img.src = 'https://avatars.githubusercontent.com/u/62309592?v=4&s=288';
+}
+function drawStage(now){
+  stageRaf = requestAnimationFrame(drawStage);
+  if (document.hidden || about.classList.contains('open') ||
+      caseEl.classList.contains('open') || mapEl.classList.contains('open')) return;
+  var W = innerWidth, H = innerHeight, t = now - stageT0;
+  sctx.fillStyle = '#000'; sctx.fillRect(0,0,W,H);
+  stars.forEach(function(s){
+    sctx.globalAlpha = .35 + .4*Math.abs(Math.sin(now/1400 + s.tw));
+    sctx.fillStyle = '#fff'; sctx.fillRect(s.x,s.y,s.r,s.r);
+  });
+  sctx.globalAlpha = 1;
+  var flying = stageMode === 'work';
+  var boom = flying ? Math.min(1,(now-explodeAt)/900) : 0;
+  particles.forEach(function(p){
+    var tx, ty;
+    if (!flying){
+      var k = reduced ? 1 : Math.max(0, Math.min(1,(t-p.delay)/1700));
+      var e = 1-Math.pow(1-k,3);
+      tx = p.hx + Math.sin(now/900+p.ph)*2.2;
+      ty = p.hy + Math.cos(now/1100+p.ph)*2.2;
+      p.x += (tx-p.x)*(0.025+0.09*e);
+      p.y += (ty-p.y)*(0.025+0.09*e);
+      var dx=p.x-mouseX, dy=p.y-mouseY, d2=dx*dx+dy*dy;
+      if (d2 < 8100){ var d=Math.sqrt(d2)||1; p.x += dx/d*2.4; p.y += dy/d*2.4; }
+      sctx.fillStyle = p.c;
+      sctx.fillRect(p.x,p.y,p.s,p.s);
+    } else {
+      /* stream past camera: radial outward + recycle */
+      if (!p.fx){ p.fx=p.x; p.fy=p.y; p.z=Math.random(); }
+      p.z += reduced ? 0 : 0.0035 + boom*0.01;
+      if (p.z > 1){ p.z = 0.02; p.fx = W/2+(Math.random()-.5)*W*.7; p.fy = H/2+(Math.random()-.5)*H*.7; }
+      var scale = 0.25 + p.z*p.z*2.6;
+      var sx = W/2 + (p.fx-W/2)*scale, sy = H/2 + (p.fy-H/2)*scale;
+      var sz = Math.max(1, p.s*scale*1.7);
+      sctx.globalAlpha = Math.min(1, p.z*2.2);
+      sctx.fillStyle = p.c;
+      sctx.fillRect(sx,sy,sz,sz);
+      sctx.globalAlpha = 1;
+    }
+  });
+}
+function setWork(i, announce){
+  workProjects = PROJECTS.slice(0,12);
+  workIndex = ((i % workProjects.length) + workProjects.length) % workProjects.length;
+  var p = workProjects[workIndex];
+  var card = document.getElementById('workCard');
+  var icon = applyIcon(card, p);
+  var nm = document.createElement('span'); nm.className='wc-name'; nm.textContent = shortLabel(p);
+  var op = document.createElement('span'); op.className='wc-open'; op.textContent = 'Open project ↗';
+  card.appendChild(op); card.appendChild(nm);
+  card.setAttribute('aria-label','Open ' + p.name);
+  document.getElementById('workNum').textContent = ('00'+(workIndex+1)).slice(-3);
+  document.getElementById('workName').textContent = p.name.replace(/ ★+$/,'');
+  document.getElementById('workCat').textContent = [p.status,p.platform].filter(Boolean).join(' · ') || 'Open source';
+  document.getElementById('workCount').textContent = (workIndex+1) + ' of ' + workProjects.length + ' works';
+  card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+}
+function enterWork(){
+  if (stageMode === 'work') return;
+  stageMode = 'work'; explodeAt = performance.now();
+  document.body.classList.add('work-mode');
+  setWork(workIndex);
+  document.getElementById('workCard').focus({preventScroll:true});
+}
+function exitWork(){
+  stageMode = 'hero';
+  particles.forEach(function(p){ p.fx = 0; });
+  document.body.classList.remove('work-mode');
+  document.getElementById('exploreBtn').focus({preventScroll:true});
+}
+var lastAdvance = 0;
+function advance(dir){
+  var now = performance.now();
+  if (now - lastAdvance < 480) return;
+  lastAdvance = now;
+  if (stageMode === 'hero'){ if (dir > 0) enterWork(); return; }
+  setWork(workIndex + dir);
+}
+document.getElementById('exploreBtn').addEventListener('click', enterWork);
+document.getElementById('navWork').addEventListener('click', enterWork);
+document.getElementById('backHome').addEventListener('click', exitWork);
+document.getElementById('workNext').addEventListener('click', function(){ advance(1); });
+document.getElementById('workPrev').addEventListener('click', function(){ advance(-1); });
+document.getElementById('workCard').addEventListener('click', function(){
+  openCase(workProjects[workIndex], workIndex);
+});
+document.getElementById('navAbout').addEventListener('click', function(){
+  openView(about); renderAbout(false);
+});
+document.getElementById('navSkills').addEventListener('click', function(){
+  if (reduced) return;
+  burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
+});
+document.getElementById('navTheme').addEventListener('click', function(){
+  themeBtn.click();
+});
+document.getElementById('mapBtn2').addEventListener('click', function(){
+  document.getElementById('mapBtn').click();
+});
+addEventListener('wheel', function(e){
+  if (about.classList.contains('open') || caseEl.classList.contains('open') ||
+      mapEl.classList.contains('open')) return;
+  if (Math.abs(e.deltaY) < 24) return;
+  advance(e.deltaY > 0 ? 1 : -1);
+}, {passive:true});
+var touchY = null;
+addEventListener('touchstart', function(e){ touchY = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', function(e){
+  if (touchY === null) return;
+  var dy = touchY - e.changedTouches[0].clientY;
+  touchY = null;
+  if (Math.abs(dy) < 48) return;
+  if (about.classList.contains('open') || caseEl.classList.contains('open') ||
+      mapEl.classList.contains('open')) return;
+  advance(dy > 0 ? 1 : -1);
+}, {passive:true});
+addEventListener('keydown', function(e){
+  if (about.classList.contains('open') || caseEl.classList.contains('open') ||
+      mapEl.classList.contains('open')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') advance(1);
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') advance(-1);
+  if (e.key === 'Home' && stageMode === 'work') exitWork();
+});
+addEventListener('pointermove', function(e){ mouseX = e.clientX; mouseY = e.clientY; }, {passive:true});
+addEventListener('resize', function(){ stageSize(); buildStars(); });
+function tickClock(){
+  try{
+    document.getElementById('yangonTime').textContent =
+      new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Yangon',hour:'2-digit',minute:'2-digit'});
+  }catch(e){}
+}
+tickClock(); setInterval(tickClock, 30000);
+stageSize(); buildStars();
+if (reduced){ seedParticles(fallbackTargets()); }
+else sampleAvatar();
+setWork(0);
+stageRaf = requestAnimationFrame(drawStage);
+setTimeout(function(){
+  document.getElementById('stageLoader').classList.add('done');
+}, reduced ? 60 : 950);
+
+
 /* ---------- README sync ---------- */
 function cleanMd(s){
   return s.replace(/!\[([^\]]*)\]\([^)]*\)/g,'')
@@ -1157,6 +1479,7 @@ function sync(){
         });
         PROJECTS = all;
         renderGrid(PROJECTS);
+        setWork(workIndex);
       }
       if (data.stack.length >= 5){
         SKILLS = data.stack;
