@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thio (ath1t) — Myanmar developer building offline-first software</title>
-<meta name="description" content="Thio (ath1t) is a Myanmar developer building offline-first PWAs, Linux desktop tools, browser games, automation and Myanmar-first products that still work when the network does not.">
+<meta name="description" content="Thio (ath1t) — I build useful software for constrained, real-world environments — and I like sharing what I learn along the way. Based in Yangon, Myanmar.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="Thio (ath1t)">
 <meta property="og:title" content="Thio (ath1t) — Myanmar developer">
-<meta property="og:description" content="Offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products — built for real-world constraints, open-source by default.">
+<meta property="og:description" content="Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools">
 <meta property="og:type" content="website">
 <!-- Canonical/og:url point at ath1t.github.io until is-a.dev PR #67015 merges
      and HTTPS on ath1t.is-a.dev verifies; flip both (and re-add CNAME) then. -->
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Thio (ath1t) — Myanmar developer, offline-first software">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thio (ath1t) — Myanmar developer">
-<meta name="twitter:description" content="Offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products.">
+<meta name="twitter:description" content="Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools">
 <meta name="twitter:image" content="https://ath1t.github.io/og.png">
 <link rel="canonical" href="https://ath1t.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -103,6 +103,9 @@ a{color:inherit}
 .about-skills h2{margin-top:8px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.01em}
 .skill-chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .skill-chips li{max-width:100%;padding:9px 15px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(255,255,255,.06);color:#f5f4f0;font-size:14px;font-weight:600;line-height:1.35;transition:border-color .25s ease,background .25s ease,transform .25s var(--ease)}
+.about-list{margin-top:24px;list-style:none;display:grid;gap:12px}
+.about-list li{padding-left:22px;position:relative;font-size:16px;line-height:1.55;color:#e6e6e2}
+.about-list li::before{content:"—";position:absolute;left:0;color:#5eead4}
 .skill-chips li:hover{border-color:rgba(94,234,212,.8);background:rgba(94,234,212,.1);transform:translateY(-1px)}
 #about.open .skill-chips li{animation:rise .55s var(--ease) both;animation-delay:calc(.15s + var(--i,0)*40ms)}
 
@@ -417,7 +420,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
   <div class="stage-ui">
     <div class="stage-top">
-      <div><span class="k">Currently</span>Software developer<br>Offline-first tools</div>
+      <div><span class="k">Currently</span><span id="currently1">Offline-first PWAs</span><br><span id="currently2">Linux desktop (GNOME + Cinnamon + Hyprland)</span></div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
         <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
@@ -429,10 +432,10 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
         </nav>
       </div>
     </div>
-    <p class="stage-thought">Mingalabar</p>
-    <h1 class="giant-name">Thio<span class="sr-only"> — Myanmar developer building offline-first software</span></h1>
-    <p class="stage-intro"><b>Hey, I'm Thio.</b> I build offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not.</p>
-    <footer class="stage-footer">© <span id="footYear">2026</span> Thio · Yangon, Myanmar<br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
+    <p class="stage-thought" id="thoughtBubble">Mingalabar</p>
+    <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — Myanmar developer building offline-first software</span></h1>
+    <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> I build useful software for constrained, real-world environments — and I like sharing what I learn along the way.</p>
+    <footer class="stage-footer">© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span><br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
       <div class="work-scroll" id="workScroll">
@@ -477,6 +480,28 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
         <li style="--i:10">Vercel</li>
         <li style="--i:11">Linux / GNOME / Cinnamon / Hyprland</li>
         <li style="--i:12">Docker</li>
+      </ul>
+    </section>
+    <section class="about-skills" aria-labelledby="interestsHeading">
+      <span class="k">Current interests</span>
+      <h2 id="interestsHeading">Interests</h2>
+      <ul class="about-list" id="interestList">
+        <li>Offline-first web applications and progressive web apps</li>
+        <li>Linux desktop software — GNOME, Cinnamon, Hyprland/Quickshell, Rust tooling, and open-source theming</li>
+        <li>Browser games and retro digital interfaces</li>
+        <li>Automation and developer tooling</li>
+        <li>Networking, DNS, and connectivity tools</li>
+        <li>Myanmar-first products for Burmese language users and real local constraints</li>
+      </ul>
+    </section>
+    <section class="about-skills" aria-labelledby="principlesHeading">
+      <span class="k">Working principles</span>
+      <h2 id="principlesHeading">Principles</h2>
+      <ul class="about-list" id="principleList">
+        <li>Build complete solutions rather than disconnected snippets.</li>
+        <li>Prefer simple architecture and avoid unnecessary dependencies.</li>
+        <li>Verify behavior before claiming it works; distinguish built, merged, deployed, published, and device-confirmed states.</li>
+        <li>Prioritize security, maintainability, and performance.</li>
       </ul>
     </section>
   </div>
@@ -524,11 +549,14 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .noscript-home p{margin-top:20px;font-size:17px;line-height:1.65;color:#d6d6d2}
   .noscript-home h2{margin-top:40px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#a8a8a2}
   .noscript-home ul{margin-top:14px;list-style:none}
+  .noscript-home li{padding:8px 2px;font-size:16px;line-height:1.55;color:#d6d6d2}
   .noscript-home li a{display:block;padding:13px 2px;min-height:44px;color:#f5f4f0;font-size:17px;text-decoration:underline;text-underline-offset:4px;border-bottom:1px solid rgba(255,255,255,.14)}</style>
   <section class="noscript-home">
     <p>Mingalabar</p>
     <h1>Thio</h1>
-    <p><b>Hey, I'm Thio.</b> Software developer building offline-first tools from Myanmar — offline-first PWAs, Linux desktop tools, browser games and Myanmar-first products that still work when the network does not. Based in Yangon, Myanmar.</p>
+    <p><b>Hey, I'm Thio.</b> I build useful software for constrained, real-world environments — and I like sharing what I learn along the way.</p>
+    <p>Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools</p>
+    <p>Mingalabar — Based in Yangon, Myanmar. Building open-source tooling, Myanmar-first products, and resilient, offline-first software. Feel free to reach out if you try any of the projects below.</p>
     <h2>Projects</h2>
     <ul>
       <li><a href="https://github.com/ath1t/Glassy" target="_blank" rel="noopener noreferrer">Glassy</a></li>
@@ -544,6 +572,25 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
       <li><a href="https://github.com/ath1t/layout-spark" target="_blank" rel="noopener noreferrer">Layout Spark</a></li>
       <li><a href="https://github.com/ath1t/tg-bot" target="_blank" rel="noopener noreferrer">tg-bot</a></li>
     </ul>
+    <h2>Core stack</h2>
+    <p>AI/LLM APIs · Python · JavaScript · TypeScript · HTML · CSS · Three.js · Rust · GitHub Actions · Cloudflare · Vercel · Linux / GNOME / Cinnamon / Hyprland · Docker</p>
+    <h2>Current interests</h2>
+    <ul>
+      <li>Offline-first web applications and progressive web apps</li>
+      <li>Linux desktop software — GNOME, Cinnamon, Hyprland/Quickshell, Rust tooling, and open-source theming</li>
+      <li>Browser games and retro digital interfaces</li>
+      <li>Automation and developer tooling</li>
+      <li>Networking, DNS, and connectivity tools</li>
+      <li>Myanmar-first products for Burmese language users and real local constraints</li>
+    </ul>
+    <h2>Working principles</h2>
+    <ul>
+      <li>Build complete solutions rather than disconnected snippets.</li>
+      <li>Prefer simple architecture and avoid unnecessary dependencies.</li>
+      <li>Verify behavior before claiming it works; distinguish built, merged, deployed, published, and device-confirmed states.</li>
+      <li>Prioritize security, maintainability, and performance.</li>
+    </ul>
+    <p>Found a bug, have an idea, or just want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports, and stars are always welcome ⭐</p>
     <p><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" style="color:#f5f4f0">Contact — GitHub (@ath1t)</a></p>
   </section>
 </noscript>
@@ -639,42 +686,42 @@ function applyIcon(el, p){
   return icon;
 }
 var PROJECTS = [
- {name:'Glassy',glyph:'Gl',status:'Experimental',platform:'Linux Wayland',
-  desc:'A friendly one-line setup for the Caelestia shell on Quickshell (Wayland).',
+ {name:'Glassy — Caelestia shell, one line',label:'Glassy',glyph:'Gl',status:'Experimental',platform:'Linux Wayland',
+  desc:'An experimental one-line clone of the Caelestia shell on Quickshell (Wayland): The previous Liquid Glass GNOME/Hyprland build (through v2.12.0) is archived at Glassy-archive-2026.',
   caution:'Caution: get.sh currently clones the shell only — it does not install Hyprland, Quickshell, Qt6, fonts, or other dependencies, so it is not a complete install on a clean machine yet.',
   links:[['Repository','https://github.com/ath1t/Glassy'],['Archive','https://github.com/ath1t/Glassy-archive-2026']]},
  {name:'MHW — Hunters of Shadebloom',label:'MHW',glyph:'MH',status:'Live',platform:'Browser',
   desc:'Grab a weapon and explore — a third-person Three.js hunting game set across Shadebloom Hamlet and the Verdant Rift. Hunt and capture creatures, gather resources, cook meals, forge gear, and save progress in the browser. It includes landscape controls and a virtual stick for phones.',
-  links:[['Repository','https://github.com/ath1t/MHW'],['Live site','https://mhw.ath1t.workers.dev/']]},
+  links:[['Repository','https://github.com/ath1t/MHW'],['Play live','https://mhw.ath1t.workers.dev/']]},
  {name:'WorldSign',glyph:'WS',status:'Live (web)',platform:'Web',
   desc:'A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export, and strict data-consent rules.',
   links:[['Repository','https://github.com/ath1t/WorldSign'],['Live site','https://worldsign-theta.vercel.app/']]},
  {name:'MySub',glyph:'My',status:'Live',platform:'Web + Automation',
-  desc:'Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins.',
-  links:[['Repository','https://github.com/ath1t/mysub'],['Live site','https://mysub.ath1t.workers.dev/']]},
+  desc:'Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins. In Myanmar without a VPN, use the raw/jsDelivr links in the repo README (workers.dev may be blocked); a separate Hiddify WARP subscription is also published.',
+  links:[['Repository','https://github.com/ath1t/mysub'],['Live dashboard','https://mysub.ath1t.workers.dev/']]},
  {name:'Centered Cinnamon Dock (fork)',label:'Dock fork',glyph:'Dk',status:'v1.7',platform:'Linux Mint 27',
   desc:'v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, settings and auto-hide fixes.',
   caution:'Caution: flickering icons may occur on some themes/setups; disable zoom if it happens.',
   links:[['Repository','https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3']]},
  {name:'Canva Linux App',label:'Canva Linux',glyph:'Cv',status:'v1.1.0',platform:'Tauri',
-  desc:'Tauri desktop shell for canva.com, v1.1.0 released; offline queue and tray controls, uses Canva online for real editing.',
+  desc:'Tauri desktop shell for canva.com, v1.1.0 released; local offline queue (not offline editing) and tray controls, uses Canva online for real editing.',
   links:[['Repository','https://github.com/ath1t/canva-linux-app']]},
- {name:'LED Sign Board',label:'LED Sign',glyph:'LED',status:'PWA',platform:'Web',
+ {name:'LED Sign Board',label:'LED Sign',glyph:'LED',status:'Open source',platform:'Web',
   desc:'Offline-first responsive PWA with Myanmar/English support and local storage.',
   links:[['Repository','https://github.com/ath1t/led-signboard']]},
- {name:'MBTI Tester',label:'MBTI',glyph:'MB',status:'Web app',platform:'Web',
+ {name:'MBTI Tester',label:'MBTI',glyph:'MB',status:'Open source',platform:'Web',
   desc:'Personality test web app.',
   links:[['Repository','https://github.com/ath1t/my-mbti-test']]},
- {name:'Flirt Fast',glyph:'FF',status:'Game',platform:'Web',
+ {name:'Flirt Fast',glyph:'FF',status:'Open source',platform:'Web',
   desc:'Typing-tutor mini game.',
   links:[['Repository','https://github.com/ath1t/flirt_fast']]},
- {name:'Loves Me Not',glyph:'LM',status:'Game',platform:'Web',
+ {name:'Loves Me Not',glyph:'LM',status:'Open source',platform:'Web',
   desc:'Mini-game experiment.',
   links:[['Repository','https://github.com/ath1t/Loves_me_not']]},
- {name:'Layout Spark',glyph:'LS',status:'Tool',platform:'Web',
+ {name:'Layout Spark',glyph:'LS',status:'Open source',platform:'Web',
   desc:'Random layout generator.',
   links:[['Repository','https://github.com/ath1t/layout-spark']]},
- {name:'tg-bot',glyph:'tg',status:'Bot',platform:'Python',
+ {name:'tg-bot',glyph:'tg',status:'Open source',platform:'Python',
   desc:'Telegram bot written in Python.',
   links:[['Repository','https://github.com/ath1t/tg-bot']]}
 ];
@@ -794,9 +841,9 @@ function openCase(p, i){
 
 /* ---------- about (typewriter) ---------- */
 var ABOUT = [
-  {t:"Hey, I'm Thio 👋 — a software developer in Myanmar building useful software for constrained, real-world environments, and sharing what I learn along the way. "},
-  {t:"I build "},{t:"offline-first PWAs",hl:1},{t:", Linux desktop tools for GNOME, Cinnamon and Hyprland 🐧, browser games, automation, and AI-assisted tools — Myanmar-first products that still work when the network does not 🇲🇲. "},
-  {t:"Everything here is open-source, and I'm honest about status: live, released, or experimental — never dressed up as more than it is. "},
+  {t:"Hey, I'm Thio 👋 I build useful software for constrained, real-world environments — and I like sharing what I learn along the way. "},
+  {t:"I build "},{t:"Offline-first PWAs",hl:1},{t:" · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools. "},
+  {t:"Mingalabar — Based in Yangon, Myanmar. Building open-source tooling, Myanmar-first products, and resilient, offline-first software. Feel free to reach out if you try any of the projects below. "},
   {t:"Found a bug, have an idea, or just want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports, and stars are always welcome ⭐"}
 ];
 var aboutText = document.getElementById('aboutText');
@@ -1598,40 +1645,94 @@ function glyphFor(name){
   if (parts.length === 1) return parts[0].slice(0,2);
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
+function badgeVal(b, kind){
+  var m = b.match(new RegExp('badge/' + kind + '-([^-)]+(?:-[^-)]+)*?)-[0-9a-f]{6}\\)','i'));
+  if (!m) return '';
+  var v;
+  try { v = decodeURIComponent(m[1].replace(/_/g,' ')); }
+  catch(e){ v = m[1]; }
+  return v.charAt(0).toUpperCase() + v.slice(1);
+}
+function sectionBullets(md, title){
+  var sec = md.split(new RegExp('^## .*' + title,'m'))[1] || '';
+  sec = sec.split(/^## /m)[0];
+  var out = [];
+  sec.split('\n').forEach(function(line){
+    if (/^- /.test(line)) out.push(line.replace(/^- /,''));
+    else if (out.length && line.trim() && !/^!/.test(line.trim()))
+      out[out.length-1] += ' ' + line.trim();
+  });
+  return out.map(cleanMd).filter(Boolean);
+}
 function parseReadme(md){
   var featured = [], more = [], stack = [];
+  /* profile: greeting / tagline / areas / quote / say-hi */
+  var head = md.split(/^## /m)[0];
+  var nameM = head.match(/^#\s+Hey, I'm\s+([^\n👋]+)/m);
+  var tagM = head.match(/^\*\*(.+)\*\*\s*$/m);
+  var areas = [];
+  head.split('\n').forEach(function(line){
+    var t = line.trim();
+    if (!areas.length && t.indexOf(' · ') > -1 && t.indexOf('[') === -1 &&
+        t.indexOf('<') === -1 && t.indexOf('#') !== 0)
+      areas = t.split('·').map(function(s){return s.trim();}).filter(Boolean);
+  });
+  var quoteM = head.match(/^>\s*(.+)$/m);
+  var quote = quoteM ? cleanMd(quoteM[1].replace(/^🇲🇲\s*/,'')) : '';
+  var greetM = quote.match(/^([^—–-]+?)\s*[—–-]\s*/);
+  var locM = quote.match(/Based in\s+([^.]+)\./);
+  var saySec = md.split(/^## .*Say hi/m)[1] || '';
+  saySec = saySec.replace(/^[^\n]*\n/,''); /* drop heading remainder */
+  var sayHi = cleanMd(saySec.split('\n').filter(function(l){
+    return l.trim() && !/^Thanks for stopping/.test(l.trim());
+  }).join(' '));
+  var profile = {
+    name: nameM ? nameM[1].trim() : '',
+    tagline: tagM ? cleanMd(tagM[1]) : '',
+    areas: areas,
+    greeting: greetM ? greetM[1].trim() : '',
+    location: locM ? locM[1].trim() : '',
+    quote: quote,
+    sayHi: sayHi,
+    interests: sectionBullets(md, 'Current interests'),
+    principles: sectionBullets(md, 'Working principles')
+  };
   var featSec = md.split(/^## .*Featured projects/m)[1] || '';
   featSec = featSec.split(/^## /m)[0];
   var blocks = featSec.split(/^### ● /m).slice(1);
   blocks.forEach(function(b){
     var lines = b.split('\n');
     var name = cleanMd(lines[0] || '');
-    var statusM = b.match(/badge\/status-([a-z]+)/i);
-    var platM = b.match(/badge\/platform-([^-)]+(?:%20[^-)]+)*)-/i);
     var cautionM = b.match(/^> Caution:\s*(.+)$/m);
-    var descLines = [], links = [], inCode = false;
+    var descLines = [], links = [], boldLinks = [], inCode = false;
     lines.slice(1).forEach(function(line){
       var t = line.trim();
       if (t.indexOf('```') === 0){ inCode = !inCode; return; }
       if (inCode || !t) return;
       if (t.indexOf('![') === 0 || t.indexOf('>') === 0) return;
-      var linkOnly = t.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)(\s*·\s*\[([^\]]+)\]\((https:\/\/[^)]+)\))?$/);
-      if (linkOnly){
-        links.push([linkOnly[1], linkOnly[2]]);
-        if (linkOnly[4]) links.push([linkOnly[4], linkOnly[5]]);
+      /* link-only line: one or more [label](https://…) joined by · */
+      var rest = t.replace(/\[[^\]]+\]\(https:\/\/[^)]+\)/g,'')
+                  .replace(/[·\s*]/g,'');
+      if (rest === '' && /\]\(https:\/\//.test(t)){
+        var lm, re = /\[([^\]]+)\]\((https:\/\/[^)]+)\)/g;
+        var target = t.indexOf('**') === 0 ? boldLinks : links;
+        while ((lm = re.exec(t))){
+          if (!target.some(function(l){return l[1] === lm[2];}))
+            target.push([lm[1], lm[2]]);
+        }
         return;
       }
-      if (/^\*\*\[.+\]\(https:\/\//.test(t)) return;
       descLines.push(t);
     });
+    boldLinks.forEach(function(l){
+      if (!links.some(function(x){return x[1] === l[1];})) links.push(l);
+    });
     var desc = cleanMd(descLines.join(' '));
-    /* drop trailing archive sentence bleed for Glassy-like blocks */
-    desc = desc.replace(/\s*The previous .*?archived at [^.]*\./,'').trim();
     if (name && desc.length >= 25){
       featured.push({
         name:name, glyph:glyphFor(name),
-        status: statusM ? statusM[1][0].toUpperCase() + statusM[1].slice(1) : '',
-        platform: platM ? decodeURIComponent(platM[1]).replace(/%2B/g,'+') : '',
+        status: badgeVal(b,'status'),
+        platform: badgeVal(b,'platform'),
         desc:desc,
         caution: cautionM ? 'Caution: ' + cleanMd(cautionM[1]) : '',
         links:links
@@ -1640,7 +1741,6 @@ function parseReadme(md){
   });
   var moreSec = md.split(/^## .*More projects/m)[1] || '';
   moreSec = moreSec.split(/^## /m)[0];
-  /* join wrapped bullet continuations */
   var bullets = [];
   moreSec.split('\n').forEach(function(line){
     if (/^- \[/.test(line)) bullets.push(line);
@@ -1656,8 +1756,7 @@ function parseReadme(md){
     if (cm){ caution = 'Caution: ' + cm[1]; desc = desc.slice(0, cm.index).trim(); }
     var ver = desc.match(/\bv\d+\.\d+(?:\.\d+)?\b/);
     more.push({
-      name:m[1], glyph:glyphFor(m[1]),
-      label: m[1].replace(/\s*\(fork\)/,' fork').length > 14 ? undefined : undefined,
+      name:m[1], glyph:glyphFor(m[1]), more:true,
       status: ver ? ver[0] : 'Open source', platform:'',
       desc:desc, caution:caution, links:[['Repository', m[2]]]
     });
@@ -1667,7 +1766,63 @@ function parseReadme(md){
   stack = stackSec.split('\n').map(function(l){return l.trim();})
     .filter(Boolean).join(' ')
     .split('·').map(function(s){return s.trim();}).filter(Boolean);
-  return {featured:featured, more:more, stack:stack};
+  return {featured:featured, more:more, stack:stack, profile:profile};
+}
+function renderList(id, items){
+  var ul = document.getElementById(id);
+  if (!ul || items.length < 3) return;
+  ul.textContent = '';
+  items.slice(0,12).forEach(function(t){
+    var li = document.createElement('li');
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+}
+function applyProfile(pr){
+  if (!pr) return;
+  if (pr.name && pr.name.length <= 40){
+    document.getElementById('giantName').textContent = pr.name;
+    document.title = pr.name + ' (ath1t) — Myanmar developer building offline-first software';
+  }
+  if (pr.greeting && pr.greeting.length <= 40)
+    document.getElementById('thoughtBubble').textContent = pr.greeting;
+  if (pr.tagline && pr.tagline.length >= 20){
+    var intro = document.getElementById('stageIntro');
+    intro.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = "Hey, I'm " + (pr.name || 'Thio') + '.';
+    intro.appendChild(b);
+    intro.appendChild(document.createTextNode(' ' + pr.tagline));
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content',
+      (pr.name || 'Thio') + ' (ath1t) — ' + pr.tagline);
+  }
+  if (pr.areas.length >= 2){
+    document.getElementById('currently1').textContent = pr.areas[0];
+    document.getElementById('currently2').textContent = pr.areas[1];
+  }
+  if (pr.location && pr.location.length <= 60){
+    var mapBtn = document.getElementById('mapBtn2');
+    mapBtn.textContent = pr.location;
+    mapBtn.setAttribute('aria-label','Open map of ' + pr.location);
+    document.getElementById('footNameLoc').textContent =
+      (pr.name || 'Thio') + ' · ' + pr.location;
+  }
+  /* About typewriter rebuilt from README sentences */
+  if (pr.tagline && pr.quote && pr.sayHi){
+    var parts = [{t:"Hey, I'm " + (pr.name || 'Thio') + ' 👋 ' + pr.tagline + ' '}];
+    if (pr.areas.length >= 2){
+      parts.push({t:'I build '});
+      parts.push({t:pr.areas[0], hl:1});
+      parts.push({t:' · ' + pr.areas.slice(1).join(' · ') + '. '});
+    }
+    parts.push({t:pr.quote + ' '});
+    parts.push({t:pr.sayHi});
+    ABOUT = parts;
+    if (about.classList.contains('open')) renderAbout(reduced);
+  }
+  renderList('interestList', pr.interests);
+  renderList('principleList', pr.principles);
 }
 
 function sync(){
@@ -1700,11 +1855,9 @@ function sync(){
             return x.name.split(' — ')[0] === p.name.split(' — ')[0];
           })[0];
           if (s){
+            /* curated presentation only; facts come from README */
             p.label = s.label; p.glyph = s.glyph;
-            if (!p.platform) p.platform = s.platform;
-            if (!p.caution && s.caution) p.caution = s.caution;
-            if (s.status === 'Live (web)' && p.status === 'Live')
-              p.status = 'Live (web)';
+            if (p.more && !p.platform) p.platform = s.platform;
           }
         });
         PROJECTS = all;
@@ -1714,6 +1867,7 @@ function sync(){
         SKILLS = data.stack;
         renderSkills(SKILLS);
       }
+      applyProfile(data.profile);
     })
     .catch(function(){ if (timer) clearTimeout(timer); });
 }
