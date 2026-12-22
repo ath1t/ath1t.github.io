@@ -228,11 +228,29 @@ body.work-mode .stage-footer{opacity:0;transform:translateY(14px);pointer-events
 body.work-mode .work-ui{opacity:1;visibility:visible}
 body.work-mode .giant-name{opacity:0;transform:translateY(40px) scale(.96)}
 body.work-mode .stage-intro{opacity:0;transform:translateY(18px);pointer-events:none;visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1) .08s,transform .7s cubic-bezier(.22,1,.36,1) .08s,visibility 0s linear .78s}
-body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(370px,80vw);aspect-ratio:6/5;
+.work-ui{z-index:5}
+.stage-top{z-index:9}
+.work-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;pointer-events:auto;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.28) transparent}
+.work-scroll::-webkit-scrollbar{width:8px}
+.work-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.24);border-radius:999px}
+.work-page{max-width:1280px;margin:0 auto;
+  padding:calc(var(--top) + 118px) var(--margin) 72px}
+.work-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px}
+.work-head h2{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;
+  font-size:clamp(38px,5vw,58px);line-height:1;letter-spacing:-.02em;color:#f5f4f0;
+  text-shadow:0 10px 36px rgba(0,0,0,.7)}
+.work-head p{font-size:13px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#b5b5ae;white-space:nowrap}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px 24px}
+.work-card{position:relative;width:100%;aspect-ratio:6/5;display:block;
   color:#fff;text-align:left;background:none;border:0;padding:0;cursor:pointer;
-  filter:drop-shadow(0 44px 60px var(--glow,rgba(0,0,0,.55)));
-  transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;will-change:transform,opacity}
-.work-card:hover,.work-card:focus-visible{transform:translate(-50%,-52%) scale(1.02)}
+  filter:drop-shadow(0 30px 42px var(--glow,rgba(0,0,0,.5)));
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+body.work-mode .work-card{animation:cardIn .7s cubic-bezier(.22,1,.36,1) backwards;
+  animation-delay:calc(var(--i,0)*55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+.work-card:hover,.work-card:focus-visible{transform:translateY(-7px) scale(1.015)}
 .work-card .folder-tab{position:absolute;z-index:1;left:0;top:3%;width:38%;height:12%;
   background:linear-gradient(180deg,var(--g1,#38bdf8),var(--g2,#2563eb));border-radius:14px 20px 0 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -244,9 +262,9 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
   transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35);
   transition:transform .55s cubic-bezier(.22,1.28,.36,1)}
 .work-card .fp-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6b64}
-.work-card .fp-name{display:block;font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.15;margin-top:5px}
-.work-card .fp-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.5;color:#45453f;margin-top:7px}
-.work-card .fp-caution{display:block;font-size:11.5px;line-height:1.45;color:#8a5a12;margin-top:7px}
+.work-card .fp-name{display:block;font-size:18px;font-weight:750;letter-spacing:-.02em;line-height:1.15;margin-top:5px}
+.work-card .fp-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.5;color:#45453f;margin-top:7px}
+.work-card .fp-caution{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:#8a5a12;margin-top:7px}
 .work-card .fp-cat{display:block;font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#8a8a82;margin-top:9px}
 .work-card .folder-front{position:absolute;z-index:3;left:0;right:0;top:45%;bottom:0;display:block;
   background:radial-gradient(130% 95% at 18% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
@@ -256,26 +274,11 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
   transition:transform .55s cubic-bezier(.22,1.28,.36,1)}
 .work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:translateY(-11%) rotate(1.5deg)}
 .work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:perspective(700px) rotateX(-9deg)}
-.work-card .glyph{display:block;width:52px;height:52px;color:#fff;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.work-card .glyph{display:block;width:44px;height:44px;color:#fff;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
 .work-card .glyph svg{width:100%;height:100%;display:block}
-.work-card .wc-name{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.12;margin-top:12px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.work-card .wc-name{display:block;font-size:22px;font-weight:750;letter-spacing:-.02em;line-height:1.12;margin-top:12px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
 .work-card .wc-status{display:block;font-size:13px;color:rgba(255,255,255,.88);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .work-card .wc-open{position:absolute;right:18px;top:16px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.42);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-.work-card.swap{animation:cardSwap .68s cubic-bezier(.22,1.28,.36,1)}
-.work-card.swap-prev{animation-name:cardSwapPrev}
-@keyframes cardSwap{0%{opacity:0;transform:translate(-38%,-46%) scale(.86) rotate(2.5deg)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-@keyframes cardSwapPrev{0%{opacity:0;transform:translate(-62%,-46%) scale(.86) rotate(-2.5deg)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-.work-meta{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;left:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#f5f4f0}
-.work-meta .num{font-family:Georgia,serif;font-style:italic;font-size:30px}
-.work-meta .nm{font-size:17px;font-weight:650;margin-top:2px}
-.work-meta .cat{font-size:13.5px;color:#d6d6d2;margin-top:2px}
-.work-meta.swap,.work-count.swap{animation:metaSwap .5s cubic-bezier(.22,1,.36,1)}
-@keyframes metaSwap{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
-.work-count{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;right:clamp(18px,4vw,44px);bottom:max(30px,env(safe-area-inset-bottom));color:#cfcfc9;font-size:14px;text-align:right}
-.work-arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
-.work-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);transition:background .3s ease,transform .3s var(--ease)}
-.work-arrows button:hover{background:rgba(255,255,255,.16);transform:scale(1.08)}
-.work-arrows button:active{transform:scale(.94)}
 .back-home{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);z-index:8;min-height:50px;padding:13px 28px;border-radius:999px;background:#f5f4f0;color:#111110;font-weight:700;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:transform .25s var(--ease),background .25s}
 .back-home:hover{background:#fff;transform:translateX(-50%) translateY(-2px) scale(1.03)}
 .back-home:active{transform:translateX(-50%) scale(.96)}
@@ -283,6 +286,12 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
 .stage-loader.done{opacity:0;pointer-events:none}
 .stage-loader .mark{font-family:Georgia,serif;font-style:italic;font-size:84px;color:#f5f4f0;animation:loaderMorph 1.15s var(--ease) both}
 @keyframes loaderMorph{0%{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(14px)}60%{opacity:1;filter:blur(0)}100%{transform:scale(1) rotate(0)}}
+@media(max-width:1100px){.work-card .fp-cat{display:none}}
+@media(max-width:900px){
+  .back-home{left:var(--margin);transform:none}
+  .back-home:hover{transform:translateY(-2px) scale(1.03)}
+  .back-home:active{transform:scale(.96)}
+}
 @media(max-width:640px){
   .stage-top{grid-template-columns:1fr 1fr;font-size:11.5px;row-gap:8px}
   .stage-top .col-mid{grid-column:2;margin-top:0;text-align:right}
@@ -298,18 +307,27 @@ body.work-mode body.work-mode .stage-thought,body.work-mode .work-card{position:
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
   .stage-thought{left:calc(50% + 66px);top:20.5%;font-size:13px}
-  .work-card{width:min(320px,78vw);top:43%}
-  .work-card .folder-paper{padding:13px 15px}
-  .work-card .fp-name{font-size:17px}
-  .work-card .fp-desc{font-size:12px}
-  .work-card .wc-name{font-size:22px}
-  .work-card .glyph{width:42px;height:42px}
+  .work-page{padding:calc(var(--top) + 148px) var(--margin) 56px}
+  .work-head{margin-bottom:20px}
+  .work-grid{grid-template-columns:repeat(2,1fr);gap:18px 14px}
+  .work-card .folder-paper{padding:10px 11px}
+  .work-card .fp-kicker{font-size:9px}
+  .work-card .fp-name{font-size:14.5px;margin-top:3px}
+  .work-card .fp-desc{font-size:10.5px;line-height:1.35;margin-top:4px}
+  .work-card .fp-caution{font-size:10px;margin-top:4px}
+  .work-card .fp-cat{display:none}
+  .work-card .folder-paper:has(.fp-caution) .fp-desc{display:none}
+  .work-card .folder-front{padding:13px 14px}
+  .work-card .wc-name{font-size:16px;margin-top:7px}
+  .work-card .wc-status{font-size:10.5px}
+  .work-card .wc-open{font-size:9px;padding:5px 8px;right:10px;top:10px}
+  .work-card .glyph{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.stage-loader{display:none}
   .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{transform:none}
   .stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
   .stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{animation:none}
-  .work-card:hover,.work-card:focus-visible{transform:translate(-50%,-50%)}
+  .work-card:hover,.work-card:focus-visible{transform:none}
   .work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:rotate(-2deg)}
   .work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:none}}
 
@@ -350,19 +368,14 @@ body.work-mode .stage-top>div:not(.col-r){opacity:0;visibility:hidden;transition
 .stage-top>div{transition:opacity .5s var(--ease)}
 body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
 .back-home{top:var(--top);border-radius:var(--r-pill)}
-.work-meta{left:var(--margin);bottom:var(--bottom)}
-.work-meta .nm{margin-top:4px}
-.work-meta .cat{margin-top:4px;color:#d6d6d2}
-.work-count{right:var(--margin);bottom:var(--bottom)}
-.work-arrows{margin-top:16px}
-.work-card .folder-paper{border-radius:var(--r-sm);padding:16px}
+.work-card .folder-paper{border-radius:var(--r-sm);padding:14px 16px}
 .work-card .folder-front{border-radius:var(--r-md);padding:24px}
 .work-card .folder-back{border-radius:8px var(--r-md) var(--r-md) var(--r-md)}
 .work-card .fp-cat{color:#6b6b64} /* 3.16:1 -> 4.88:1 on paper */
-.work-card .fp-name{margin-top:8px}
-.work-card .fp-desc{margin-top:8px}
-.work-card .fp-caution{margin-top:8px}
-.work-card .fp-cat{margin-top:8px}
+.work-card .fp-name{margin-top:5px}
+.work-card .fp-desc{margin-top:5px;line-height:1.45}
+.work-card .fp-caution{margin-top:5px;line-height:1.4}
+.work-card .fp-cat{margin-top:5px}
 .work-card .wc-name{margin-top:16px}
 .work-card .wc-status{margin-top:4px}
 /* about / case / map share the frame + radii */
@@ -393,9 +406,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
     top:calc(40vh - min(30.3vw,13.9vh) - 6px)}
   .stage-intro{max-width:62vw;font-size:12.5px;line-height:1.55;bottom:56px}
   .stage-footer{font-size:11.5px;bottom:var(--bottom)}
-  .work-card{top:47%}
-  .work-meta{bottom:var(--bottom)}
-  .work-count{bottom:var(--bottom)}
   .card{padding:24px}
   #burst span{top:40%}
 }
@@ -428,10 +438,14 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
     <footer class="stage-footer">© <span id="footYear">2026</span> Thio · Yangon, Myanmar<br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
-      <button class="work-card" id="workCard" type="button" aria-label="Open project"></button>
-      <div class="work-meta"><div class="num" id="workNum">001</div><div class="nm" id="workName"></div><div class="cat" id="workCat"></div></div>
-      <div class="work-count"><div id="workCount">1 of 12 works</div>
-        <div class="work-arrows"><button id="workPrev" type="button" aria-label="Previous project">←</button><button id="workNext" type="button" aria-label="Next project">→</button></div>
+      <div class="work-scroll" id="workScroll">
+        <section class="work-page" aria-label="All projects">
+          <div class="work-head">
+            <h2>All works</h2>
+            <p id="workSub">12 projects</p>
+          </div>
+          <div class="work-grid" id="workGrid"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -1124,7 +1138,7 @@ addEventListener('resize', function(){
 var stageCanvas = document.getElementById('stageCanvas');
 var sctx = stageCanvas.getContext('2d');
 var stageMode = 'hero'; /* hero | work */
-var workIndex = 0, workProjects = PROJECTS.slice(0,12);
+var workProjects = PROJECTS;
 var particles = [], stars = [], meteors = [], steam = [], mugGeom = null, nextMeteor = performance.now() + 1400, stageRaf = 0, stageT0 = performance.now();
 var mouseX = -9999, mouseY = -9999, explodeAt = 0, lastFrame = 0, avatarImg = null, avatarFailed = false;
 var loaderDone = false, staticDirty = true, lastDraw = 0, lastPointer = 0;
@@ -1388,7 +1402,7 @@ function drawStage(now){
       var scale = 0.25 + p.z*p.z*2.6;
       var sx = W/2 + (p.fx-W/2)*scale, sy = H/2 + (p.fy-H/2)*scale;
       var sz = Math.max(1, p.s*scale*1.7);
-      var alpha = Math.round(Math.min(1, p.z*2.2)*20)/20;
+      var alpha = Math.round(Math.min(1, p.z*2.2)*0.55*20)/20; /* subtle behind grid */
       if (alpha !== lastAlpha){ sctx.globalAlpha = alpha; lastAlpha = alpha; }
       if (p.c !== lastColor){ sctx.fillStyle = p.c; lastColor = p.c; }
       sctx.fillRect(sx,sy,sz,sz);
@@ -1400,19 +1414,18 @@ function drawStage(now){
   if (reduced){ staticDirty = false; }
   else stageRaf = requestAnimationFrame(drawStage);
 }
-function setWork(i, dir){
-  workProjects = PROJECTS.slice(0,12);
-  workIndex = ((i % workProjects.length) + workProjects.length) % workProjects.length;
-  var p = workProjects[workIndex];
-  var card = document.getElementById('workCard');
+function buildFolderCard(p, i){
+  var card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'work-card';
+  card.style.setProperty('--i', i);
   var icon = iconFor(p);
   card.style.setProperty('--g1', icon.theme.g[0]);
   card.style.setProperty('--g2', icon.theme.g[1]);
   card.style.setProperty('--g3', icon.theme.g[2]);
   card.style.setProperty('--glow', icon.theme.glow);
-  card.textContent = '';
   function el(cls, text){ var s = document.createElement('span'); s.className = cls; if (text) s.textContent = text; return s; }
-  var num = ('00'+(workIndex+1)).slice(-3);
+  var num = ('00'+(i+1)).slice(-3);
   var cat = [p.status,p.platform].filter(Boolean).join(' · ') || 'Open source';
   var desc = (p.desc || '').trim();
   var first = (desc.match(/^[^.!?]+[.!?]?/) || [''])[0].trim();
@@ -1440,21 +1453,31 @@ function setWork(i, dir){
   card.appendChild(tab); card.appendChild(back);
   card.appendChild(paper); card.appendChild(front);
   card.setAttribute('aria-label','Open ' + p.name);
-  document.getElementById('workNum').textContent = ('00'+(workIndex+1)).slice(-3);
-  document.getElementById('workName').textContent = p.name.replace(/ ★+$/,'');
-  document.getElementById('workCat').textContent = [p.status,p.platform].filter(Boolean).join(' · ') || 'Open source';
-  document.getElementById('workCount').textContent = (workIndex+1) + ' of ' + workProjects.length + ' works';
-  card.classList.remove('swap','swap-prev'); void card.offsetWidth;
-  card.classList.add('swap'); if (dir && dir < 0) card.classList.add('swap-prev');
-  ['.work-meta','.work-count'].forEach(function(s){var el=document.querySelector(s);if(el){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');}});
+  card.addEventListener('click', function(){ openCase(p, i); });
+  return card;
+}
+function renderWork(){
+  workProjects = PROJECTS;
+  var grid = document.getElementById('workGrid');
+  var focused = grid.contains(document.activeElement) ?
+    Array.prototype.indexOf.call(grid.children, document.activeElement) : -1;
+  grid.textContent = '';
+  workProjects.forEach(function(p, i){ grid.appendChild(buildFolderCard(p, i)); });
+  document.getElementById('workSub').textContent =
+    workProjects.length + ' projects';
+  if (focused >= 0 && grid.children[focused])
+    grid.children[focused].focus({preventScroll:true});
 }
 function enterWork(){
   if (stageMode === 'work') return;
   stageMode = 'work'; explodeAt = performance.now();
   wakeStage();
   document.body.classList.add('work-mode');
-  setWork(workIndex);
-  document.getElementById('workCard').focus({preventScroll:true});
+  renderWork();
+  var scroller = document.getElementById('workScroll');
+  scroller.scrollTop = 0;
+  var first = document.querySelector('#workGrid .work-card');
+  if (first) first.focus({preventScroll:true});
 }
 function exitWork(focusEl){
   if (stageMode !== 'work') return;
@@ -1467,23 +1490,13 @@ function exitWork(focusEl){
   document.body.classList.remove('work-mode');
   (focusEl || document.getElementById('navWork')).focus({preventScroll:true});
 }
-var lastAdvance = 0;
-function advance(dir, force){
-  var now = performance.now();
-  if (!force && now - lastAdvance < 620) return;
-  lastAdvance = now;
-  if (stageMode === 'hero'){ if (dir > 0) enterWork(); return; }
-  setWork(workIndex + dir, dir);
+function advance(dir){
+  if (stageMode === 'hero' && dir > 0) enterWork();
 }
 document.getElementById('footYear').textContent = new Date().getFullYear();
 document.getElementById('navWork').addEventListener('click', enterWork);
 document.getElementById('navHome').addEventListener('click', function(){ if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
-document.getElementById('workNext').addEventListener('click', function(){ advance(1, true); });
-document.getElementById('workPrev').addEventListener('click', function(){ advance(-1, true); });
-document.getElementById('workCard').addEventListener('click', function(){
-  openCase(workProjects[workIndex], workIndex);
-});
 document.getElementById('navAbout').addEventListener('click', function(){
   openView(about); renderAbout(false);
 });
@@ -1500,6 +1513,7 @@ document.querySelector('.skip').addEventListener('click', function(e){
 });
 var wheelAcc = 0, wheelLast = 0;
 addEventListener('wheel', function(e){
+  if (stageMode === 'work') return; /* grid scrolls natively */
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
       mapEl.classList.contains('open')) return;
   var now = performance.now();
@@ -1523,6 +1537,7 @@ addEventListener('touchend', function(e){
   var dy = touchY - e.changedTouches[0].clientY;
   touchY = null;
   if (touchInteractive){ touchInteractive = false; return; }
+  if (stageMode === 'work') return; /* grid scrolls natively */
   var vel = Math.abs(dy) / Math.max(1, performance.now()-touchT);
   if (Math.abs(dy) < 42 && vel < 0.45) return;
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
@@ -1532,8 +1547,9 @@ addEventListener('touchend', function(e){
 addEventListener('keydown', function(e){
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
       mapEl.classList.contains('open')) return;
-  if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') advance(1);
-  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') advance(-1);
+  if (stageMode === 'hero' &&
+      (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown'))
+    advance(1);
   if (e.key === 'Home' && stageMode === 'work') exitWork();
 });
 addEventListener('pointermove', function(e){ mouseX = e.clientX; mouseY = e.clientY; lastPointer = performance.now(); }, {passive:true});
@@ -1558,7 +1574,7 @@ function tickClock(){
 tickClock(); setInterval(tickClock, 30000);
 stageSize(); buildStars();
 sampleAvatar();
-setWork(0);
+renderWork();
 stageRaf = requestAnimationFrame(drawStage);
 setTimeout(dismissLoader, 1600); /* cap: first particle frame dismisses sooner */
 
@@ -1687,7 +1703,7 @@ function sync(){
           }
         });
         PROJECTS = all;
-        setWork(workIndex);
+        renderWork();
       }
       if (data.stack.length >= 5){
         SKILLS = data.stack;
