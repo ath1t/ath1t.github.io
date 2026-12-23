@@ -1423,12 +1423,12 @@ function drawStage(now){
   }
   sctx.globalAlpha = 1;
   drawMeteors(now, dtS, W, H);
-  var flying = stageMode === 'work';
+  var flying = stageMode === 'work'; /* work bg matches home: black starfield + meteors, no fly-through particles */
   var boomK = flying ? Math.max(0, Math.min(1,(now-explodeAt)/1100)) : 0;
   var boom = 1 - Math.pow(1-boomK,3); /* ease-out explode */
   var lastColor = '', lastAlpha = 1;
   var floatY = reduced ? 0 : Math.sin(now/2400)*5;
-  for (var pi=0; pi<particles.length; pi++){
+  for (var pi=0; !flying && pi<particles.length; pi++){
     var p = particles[pi];
     if (!flying){
       var k = reduced ? 1 : Math.max(0, Math.min(1,(t-p.delay)/1900));
