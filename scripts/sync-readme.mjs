@@ -221,6 +221,7 @@ const noscriptList = (items) => '\n' + items.map(
 
 /* ---------- merge (each anchor exactly once, else refuse) ---------- */
 let out = html;
+const heroTagline = pr.tagline.replace(/^I(?:'m| am) an?\s+/i, '').replace(/^./, (c) => c.toUpperCase());
 function replaceOnce(re, replacement, what) {
   const matches = out.match(new RegExp(re.source, 'g'));
   if (!matches || matches.length !== 1)
@@ -248,7 +249,7 @@ replaceOnce(/(<span id="giantName">)[^<]*(<\/span>)/,
 replaceOnce(/(<p class="stage-thought" id="thoughtBubble">)[^<]*(<\/p>)/,
   '$1' + esc(pr.greeting) + '$2', 'thoughtBubble');
 replaceOnce(/(<p class="stage-intro" id="stageIntro">)[\s\S]*?(<\/p>)/,
-  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(pr.tagline) + '$2',
+  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(heroTagline) + '$2',
   'stageIntro');
 replaceOnce(/(<span id="currently1">)[^<]*(<\/span>)/,
   '$1' + esc(pr.areas[0]) + '$2', 'currently1');
@@ -262,7 +263,7 @@ replaceOnce(/(<span id="footNameLoc">)[^<]*(<\/span>)/,
 
 replaceOnce(/(<title>)[^<]*(<\/title>)/,
   '$1' + esc(pr.name) +
-  ' (ath1t) — Myanmar developer building offline-first software$2', 'title');
+  ' (ath1t) — programming hobbyist &amp; tech enthusiast$2', 'title');
 replaceOnce(/(<meta name="description" content=")[^"]*(">)/,
   '$1' + esc(pr.name) + ' (ath1t) — ' + esc(pr.tagline) +
   ' Based in ' + esc(pr.location) + '.$2', 'meta description');
@@ -276,7 +277,7 @@ replaceOnce(/(<meta name="twitter:description" content=")[^"]*(">)/,
 replaceOnce(/(<section class="noscript-home">\n    <p>)[^<]*(<\/p>\n    <h1>)[^<]*(<\/h1>)/,
   '$1' + esc(pr.greeting) + '$2' + esc(pr.name) + '$3', 'noscript head');
 replaceOnce(/(<\/h1>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <h2>Projects<\/h2>)/,
-  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(pr.tagline) +
+  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(heroTagline) +
   '$2' + areasLine + '$3' + esc(pr.quote) + '$4', 'noscript intro');
 replaceOnce(/(<h2>Projects<\/h2>\n    <ul>)[\s\S]*?(<\/ul>)/,
   '$1' + noscriptProjects() + '$2', 'noscript projects');

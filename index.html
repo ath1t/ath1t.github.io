@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thio (ath1t) — Myanmar developer building offline-first software</title>
+<title>Thio (ath1t) — programming hobbyist &amp; tech enthusiast</title>
 <meta name="description" content="Thio (ath1t) — I'm a programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way. Based in Yangon, Myanmar.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="Thio (ath1t)">
-<meta property="og:title" content="Thio (ath1t) — Myanmar developer">
+<meta property="og:title" content="Thio (ath1t) — programming hobbyist &amp; tech enthusiast">
 <meta property="og:description" content="Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools">
 <meta property="og:type" content="website">
 <!-- Canonical/og:url point at ath1t.github.io until is-a.dev PR #67015 merges
@@ -18,9 +18,9 @@
 <meta property="og:image" content="https://ath1t.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thio (ath1t) — Myanmar developer, offline-first software">
+<meta property="og:image:alt" content="Thio (ath1t) — programming hobbyist and tech enthusiast, offline-first software">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Thio (ath1t) — Myanmar developer">
+<meta name="twitter:title" content="Thio (ath1t) — programming hobbyist &amp; tech enthusiast">
 <meta name="twitter:description" content="Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools">
 <meta name="twitter:image" content="https://ath1t.github.io/og.png">
 <link rel="canonical" href="https://ath1t.github.io/">
@@ -486,8 +486,8 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
       </div>
     </div>
     <p class="stage-thought" id="thoughtBubble">Mingalabar</p>
-    <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — Myanmar developer building offline-first software</span></h1>
-    <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> I'm a programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
+    <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — programming hobbyist and tech enthusiast</span></h1>
+    <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
     <footer class="stage-footer">© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span><br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
@@ -607,7 +607,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <section class="noscript-home">
     <p>Mingalabar</p>
     <h1>Thio</h1>
-    <p><b>Hey, I'm Thio.</b> I'm a programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
+    <p><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
     <p>Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools</p>
     <p>Mingalabar — Based in Yangon, Myanmar. Programming hobbyist, tech enthusiast, and open-source builder making Myanmar-first, resilient, offline-first software. Feel free to reach out if you try any of the projects below.</p>
     <h2>Projects</h2>
@@ -1821,7 +1821,7 @@ function applyProfile(pr){
   if (!pr) return;
   if (pr.name && pr.name.length <= 40){
     document.getElementById('giantName').textContent = pr.name;
-    document.title = pr.name + ' (ath1t) — Myanmar developer building offline-first software';
+    document.title = pr.name + ' (ath1t) — programming hobbyist & tech enthusiast';
   }
   if (pr.greeting && pr.greeting.length <= 40)
     document.getElementById('thoughtBubble').textContent = pr.greeting;
@@ -1831,7 +1831,7 @@ function applyProfile(pr){
     var b = document.createElement('b');
     b.textContent = "Hey, I'm " + (pr.name || 'Thio') + '.';
     intro.appendChild(b);
-    intro.appendChild(document.createTextNode(' ' + pr.tagline));
+    intro.appendChild(document.createTextNode(' ' + pr.tagline.replace(/^I(?:'m| am) an?\s+/i, '').replace(/^./, function(c){return c.toUpperCase();})));
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content',
       (pr.name || 'Thio') + ' (ath1t) — ' + pr.tagline);
