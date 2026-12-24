@@ -15,19 +15,19 @@
 <!-- Canonical/og:url point at ath1t.github.io until is-a.dev PR #67015 merges
      and HTTPS on ath1t.is-a.dev verifies; flip both (and re-add CNAME) then. -->
 <meta property="og:url" content="https://ath1t.github.io/">
-<meta property="og:image" content="https://ath1t.github.io/og.png">
+<meta property="og:image" content="https://ath1t.github.io/og.png?v=73fb55ce">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Thio (ath1t) — programming hobbyist and tech enthusiast, offline-first software">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thio (ath1t) — programming hobbyist &amp; tech enthusiast">
 <meta name="twitter:description" content="Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools">
-<meta name="twitter:image" content="https://ath1t.github.io/og.png">
+<meta name="twitter:image" content="https://ath1t.github.io/og.png?v=73fb55ce">
 <link rel="canonical" href="https://ath1t.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Thio","alternateName":"ath1t","url":"https://ath1t.github.io/","sameAs":["https://github.com/ath1t"],"jobTitle":"Software developer","homeLocation":{"@type":"Country","name":"Myanmar"},"knowsAbout":["Offline-first PWAs","Linux desktop","Browser games","Automation","Myanmar-first products"]}
+{"@context":"https://schema.org","@type":"Person","name":"Thio","alternateName":"ath1t","url":"https://ath1t.github.io/","sameAs":["https://github.com/ath1t"],"jobTitle":"Programming hobbyist & tech enthusiast","homeLocation":{"@type":"Country","name":"Myanmar"},"knowsAbout":["Offline-first PWAs","Linux desktop","Browser games","Automation","Myanmar-first products"]}
 </script>
 <style>
 @font-face{font-family:"Pyidaungsu";src:local("Pyidaungsu"),url("https://cdn.jsdelivr.net/gh/myomintun79/mm-unicode-guide-for-Linux@21a6d42bd233f70c99f6f69ae037b7e91d063cef/Pyidaungsu-2.5.3_Regular.ttf") format("truetype");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+1000-109F,U+200C-200D,U+A9E0-A9FF,U+AA60-AA7F}
@@ -473,7 +473,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
   <div class="stage-ui">
     <div class="stage-top">
-      <div><span class="k">Currently</span><span id="currently1">Offline-first PWAs</span><br><span id="currently2">Linux desktop (GNOME + Cinnamon + Hyprland)</span></div>
+      <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span></div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
       <div class="col-r"><span class="k">Navigation</span>
         <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
@@ -1837,8 +1837,9 @@ function applyProfile(pr){
       (pr.name || 'Thio') + ' (ath1t) — ' + pr.tagline);
   }
   if (pr.areas.length >= 2){
-    document.getElementById('currently1').textContent = pr.areas[0];
-    document.getElementById('currently2').textContent = pr.areas[1];
+    /* Currently block matches og.png wording */
+    document.getElementById('currently1').textContent = 'Programming hobbyist';
+    document.getElementById('currently2').textContent = '& tech enthusiast';
   }
   if (pr.location && pr.location.length <= 60){
     var mapBtn = document.getElementById('mapBtn2');

@@ -252,9 +252,9 @@ replaceOnce(/(<p class="stage-intro" id="stageIntro">)[\s\S]*?(<\/p>)/,
   "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(heroTagline) + '$2',
   'stageIntro');
 replaceOnce(/(<span id="currently1">)[^<]*(<\/span>)/,
-  '$1' + esc(pr.areas[0]) + '$2', 'currently1');
+  '$1Programming hobbyist$2', 'currently1');
 replaceOnce(/(<span id="currently2">)[^<]*(<\/span>)/,
-  '$1' + esc(pr.areas[1]) + '$2', 'currently2');
+  '$1&amp; tech enthusiast$2', 'currently2');
 replaceOnce(/(<button id="mapBtn2" type="button" aria-label=")Open map of [^"]*(" aria-haspopup="dialog">)[^<]*(<\/button>)/,
   '$1Open map of ' + esc(pr.location) + '$2' + esc(pr.location) + '$3',
   'mapBtn2');
