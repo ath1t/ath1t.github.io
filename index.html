@@ -442,6 +442,28 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .stage-nav button,.stage-nav a{min-width:48px}
   .about-statement{min-height:0}
 }
+
+/* iPhone Work: single-column list, GNOME tile left, title+desc right */
+@media(max-width:640px){
+  .work-grid{grid-template-columns:1fr;gap:14px}
+  .work-card{aspect-ratio:auto;display:flex;align-items:center;gap:16px;
+    padding:16px 18px;border-radius:22px;background:rgba(245,244,240,.06);
+    box-shadow:inset 0 0 0 1px rgba(245,244,240,.14);filter:none}
+  .work-card:hover,.work-card:focus-visible{transform:none;background:rgba(245,244,240,.1)}
+  .work-card .folder-tab,.work-card .folder-back{display:none}
+  .work-card .folder-front{position:static;order:1;flex:0 0 auto;background:none;
+    box-shadow:none;padding:0;transform:none!important}
+  .work-card .wc-open,.work-card .wc-name,.work-card .wc-status{display:none}
+  .work-card span.glyph{width:52px;height:52px;border-radius:17px}
+  .work-card svg.glyph{width:31px;height:31px}
+  .work-card .folder-paper{position:static;order:2;flex:1 1 auto;min-width:0;height:auto;
+    background:none;color:#f5f4f0;padding:0;transform:none!important;box-shadow:none;overflow:visible}
+  .work-card .fp-kicker,.work-card .fp-cat,.work-card .fp-caution{display:none}
+  .work-card .fp-name{font-size:17px;margin:0}
+  .work-card .fp-desc{display:-webkit-box;font-size:13px;line-height:1.45;
+    color:rgba(245,244,240,.72);margin-top:4px}
+  .work-card .folder-paper:has(.fp-caution) .fp-desc{display:-webkit-box}
+}
 /* landscape phones / short windows: everything scales by height */
 @media(max-height:540px){
   :root{--top:max(12px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom))}
