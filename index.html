@@ -492,6 +492,93 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .stage-intro{display:none}
   .giant-name{font-size:min(17vh,96px)}
 }
+
+/* ---------- akkila-inspired adaptation ----------
+   Borrowed pattern, not the terminal costume: a visible availability
+   status, instant project search with honest counts, mono metadata in
+   one mint accent, and case studies with prev/next navigation. The
+   starfield, Mingalabar bubble, giant name and 4-button nav stay. */
+:root{
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --mint:#5eead4;
+}
+.stage-top .k,.about-skills .k,.work-head p,.work-card .fp-kicker,
+.work-card .fp-cat,.chip,.case-meta,.case-section-label{
+  font-family:var(--mono)}
+.availability{display:inline-flex;align-items:center;gap:8px;margin-top:7px;
+  font-family:var(--mono);font-size:11px;line-height:1.45;color:#e6e6e2}
+.availability-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;
+  background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.16);
+  animation:availabilityPulse 2.4s ease-in-out infinite}
+@keyframes availabilityPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  50%{box-shadow:0 0 0 6px rgba(52,211,153,.05)}}
+.about-status{display:flex;align-items:center;gap:9px;margin-top:40px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#d6d6d2}
+.about-status .availability-dot{margin:0}
+.about-status + .contact-row{margin-top:18px}
+
+/* work search: visible, instant, counts always tell the truth */
+.work-head{flex-wrap:wrap}
+.work-tools{display:flex;align-items:center;gap:10px;margin:-6px 0 26px}
+.work-search{position:relative;flex:1 1 auto;max-width:560px}
+.work-search input{width:100%;min-height:50px;padding:13px 76px 13px 20px;
+  border-radius:var(--r-pill);border:1px solid rgba(245,244,240,.28);
+  background:rgba(245,244,240,.07);color:#f5f4f0;font:inherit;font-size:15px;
+  outline:none;transition:border-color .25s ease,background .25s ease}
+.work-search input::placeholder{color:#b5b5ae}
+.work-search input:focus{border-color:var(--mint);
+  background:rgba(245,244,240,.1)}
+.work-search kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:11.5px;color:#b5b5ae;pointer-events:none}
+.work-clear{min-height:50px;padding:12px 20px;border-radius:var(--r-pill);
+  border:1px solid rgba(245,244,240,.28);color:#f5f4f0;font-weight:650;
+  transition:background .25s ease,transform .25s var(--ease)}
+.work-clear:hover{background:rgba(245,244,240,.12)}
+.work-clear:active{transform:scale(.96)}
+.work-empty{margin-top:8px;padding:34px 24px;border-radius:var(--r-md);
+  border:1px dashed rgba(245,244,240,.3);color:#d6d6d2;text-align:center;
+  font-size:15.5px;line-height:1.6}
+.work-empty button{display:inline-flex;align-items:center;min-height:44px;
+  margin-left:8px;padding:9px 18px;border-radius:var(--r-pill);
+  background:#f5f4f0;color:#111110;font-weight:700}
+.work-empty[hidden],.work-clear[hidden]{display:none}
+
+/* case study depth: index, labelled details, prev/next */
+.case-meta{margin-bottom:14px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#6b6b64}
+.case-section-label{margin-top:26px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#6b6b64}
+.case-section-label + p{margin-top:8px}
+.case-nav{display:flex;gap:10px;margin-top:30px;padding-top:24px;
+  border-top:1px solid #e3e1d8}
+.case-nav button{flex:1 1 0;min-height:58px;padding:11px 16px;
+  border-radius:var(--r-sm);border:1px solid #e3e1d8;background:#f0efe9;
+  color:#141613;text-align:left;transition:background .25s ease,
+  transform .25s var(--ease)}
+.case-nav button:last-child{text-align:right}
+.case-nav button:hover{background:#e7e5db;transform:translateY(-2px)}
+.case-nav button:active{transform:scale(.98)}
+.case-nav span{display:block;font-family:var(--mono);font-size:11px;
+  font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6b64}
+.case-nav strong{display:block;margin-top:4px;font-size:15.5px;
+  letter-spacing:-.01em;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+@media(max-width:640px){
+  .availability{font-size:10.5px;gap:7px}
+  .work-tools{margin:-2px 0 20px}
+  .work-search{max-width:none}
+  .work-search input{font-size:16px;padding-right:20px} /* no iOS zoom */
+  .work-search kbd{display:none}
+  .work-clear{padding:12px 16px}
+  .about-status{font-size:11.5px}
+  .case-nav{gap:8px}
+  .case-nav button{padding:10px 13px}
+}
+@media(max-height:540px){
+  .availability{margin-top:4px;font-size:10.5px}
+  .work-tools{margin-bottom:18px}
+}
 </style>
 </head>
 <body>
@@ -501,8 +588,8 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
   <div class="stage-ui">
     <div class="stage-top">
-      <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span></div>
-      <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time</div>
+      <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span><br><span class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to roles · EN · MM</span></div>
+      <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time · GMT+6:30</div>
       <div class="col-r"><span class="k">Navigation</span>
         <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
         <nav class="stage-nav" aria-label="Primary">
@@ -523,9 +610,14 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
         <section class="work-page" aria-label="All projects">
           <div class="work-head">
             <h2>All works</h2>
-            <p id="workSub">12 projects</p>
+            <p id="workSub" aria-live="polite">12 projects</p>
+          </div>
+          <div class="work-tools">
+            <label class="work-search"><span class="sr-only">Search projects</span><input id="workSearch" type="search" placeholder="Search projects…" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">⌘K</kbd></label>
+            <button class="work-clear" id="workClear" type="button" hidden>Clear</button>
           </div>
           <div class="work-grid" id="workGrid"></div>
+          <p class="work-empty" id="workEmpty" hidden>No projects match “<span id="workEmptyQuery"></span>”.<button id="workEmptyClear" type="button">Clear search</button></p>
         </section>
       </div>
     </div>
@@ -538,6 +630,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <div class="about-inner">
     <button class="back-pill" type="button" data-close><svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15" style="vertical-align:-2px" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg> Back</button>
     <p class="about-statement" id="aboutText"></p>
+    <p class="about-status"><span class="availability-dot" aria-hidden="true"></span>Open to roles &amp; collaborations · Yangon · GMT+6:30 · EN · MM</p>
     <div class="contact-row">
       <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -601,11 +694,17 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
       <p class="case-intro" id="caseIntro"></p>
     </div>
     <article class="card">
+      <p class="case-meta" id="caseMeta"></p>
       <div class="chips" id="caseChips"></div>
       <h2 id="caseTitle"></h2>
+      <h3 class="case-section-label" id="caseDetailsLabel">Details</h3>
       <p id="caseBody"></p>
       <p class="caution" id="caseCaution" hidden></p>
       <div class="case-links" id="caseLinks"></div>
+      <nav class="case-nav" aria-label="More projects">
+        <button id="casePrev" type="button"><span>← Previous</span><strong id="casePrevName"></strong></button>
+        <button id="caseNext" type="button"><span>Next →</span><strong id="caseNextName"></strong></button>
+      </nav>
     </article>
   </div>
 </section>
@@ -642,6 +741,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
     <p><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
     <p>Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools</p>
     <p>Mingalabar — Based in Yangon, Myanmar. Programming hobbyist, tech enthusiast, and open-source builder making Myanmar-first, resilient, offline-first software. Feel free to reach out if you try any of the projects below.</p>
+    <p class="noscript-status">● Open to roles &amp; collaborations · Yangon, Myanmar · GMT+6:30 · EN · MM</p>
     <h2>Projects</h2>
     <ul>
       <li><a href="https://github.com/ath1t/Glassy" target="_blank" rel="noopener noreferrer">Glassy</a></li>
@@ -893,7 +993,13 @@ addEventListener('keydown', function(e){
   if (typeof stageMode !== 'undefined' && stageMode === 'work') exitWork();
 });
 
-function openCase(p, i){
+var currentCaseIndex = 0;
+function openCase(p, i, focusId){
+  var total = PROJECTS.length;
+  currentCaseIndex = (typeof i === 'number' && i >= 0 && i < total)
+    ? i : Math.max(0, PROJECTS.indexOf(p));
+  document.getElementById('caseMeta').textContent =
+    'Project ' + ('0' + (currentCaseIndex + 1)).slice(-2) + ' / ' + total;
   var tile = document.getElementById('caseTile');
   var icon = applyIcon(tile, p);
   document.getElementById('caseEllipse').style.background =
@@ -914,6 +1020,7 @@ function openCase(p, i){
   var caseBody = document.getElementById('caseBody');
   caseBody.textContent = rest;
   caseBody.hidden = !rest;
+  document.getElementById('caseDetailsLabel').hidden = !rest;
   var caution = document.getElementById('caseCaution');
   if (p.caution){ caution.textContent = p.caution; caution.hidden = false; }
   else caution.hidden = true;
@@ -927,8 +1034,29 @@ function openCase(p, i){
     if (idx > 0) a.className = 'secondary';
     links.appendChild(a);
   });
+  var prev = PROJECTS[(currentCaseIndex - 1 + total) % total];
+  var next = PROJECTS[(currentCaseIndex + 1) % total];
+  document.getElementById('casePrevName').textContent = shortLabel(prev);
+  document.getElementById('caseNextName').textContent = shortLabel(next);
+  document.getElementById('casePrev').setAttribute('aria-label',
+    'Previous project: ' + prev.name);
+  document.getElementById('caseNext').setAttribute('aria-label',
+    'Next project: ' + next.name);
   openView(caseEl);
+  if (focusId){
+    var focusEl = document.getElementById(focusId);
+    if (focusEl) focusEl.focus({preventScroll:true});
+  }
 }
+document.getElementById('casePrev').addEventListener('click', function(){
+  var total = PROJECTS.length;
+  var i = (currentCaseIndex - 1 + total) % total;
+  openCase(PROJECTS[i], i, 'casePrev');
+});
+document.getElementById('caseNext').addEventListener('click', function(){
+  var i = (currentCaseIndex + 1) % PROJECTS.length;
+  openCase(PROJECTS[i], i, 'caseNext');
+});
 
 /* ---------- about (typewriter) ---------- */
 var ABOUT = [
@@ -1589,18 +1717,70 @@ function buildFolderCard(p, i){
   card.addEventListener('click', function(){ openCase(p, i); });
   return card;
 }
+var workQuery = '';
+function projectMatches(p, query){
+  if (!query) return true;
+  var haystack = [p.name, p.label, p.desc, p.status, p.platform, p.caution]
+    .filter(Boolean).join(' ').toLowerCase();
+  return query.split(/\s+/).every(function(term){
+    return haystack.indexOf(term) > -1;
+  });
+}
 function renderWork(){
   workProjects = PROJECTS;
   var grid = document.getElementById('workGrid');
-  var focused = grid.contains(document.activeElement) ?
-    Array.prototype.indexOf.call(grid.children, document.activeElement) : -1;
+  var focusedLabel = grid.contains(document.activeElement) ?
+    document.activeElement.getAttribute('aria-label') : null;
+  var visible = [];
+  PROJECTS.forEach(function(p, i){
+    if (projectMatches(p, workQuery)) visible.push({p:p, i:i});
+  });
   grid.textContent = '';
-  workProjects.forEach(function(p, i){ grid.appendChild(buildFolderCard(p, i)); });
-  document.getElementById('workSub').textContent =
-    workProjects.length + ' projects';
-  if (focused >= 0 && grid.children[focused])
-    grid.children[focused].focus({preventScroll:true});
+  visible.forEach(function(item){
+    grid.appendChild(buildFolderCard(item.p, item.i));
+  });
+  document.getElementById('workSub').textContent = workQuery
+    ? visible.length + ' of ' + PROJECTS.length + ' projects'
+    : PROJECTS.length + ' projects';
+  document.getElementById('workClear').hidden = !workQuery;
+  var empty = document.getElementById('workEmpty');
+  empty.hidden = visible.length > 0;
+  if (!visible.length)
+    document.getElementById('workEmptyQuery').textContent = workQuery;
+  if (focusedLabel){
+    var match = grid.querySelector(
+      '[aria-label="' + focusedLabel.replace(/"/g, '\\"') + '"]');
+    if (match) match.focus({preventScroll:true});
+  }
 }
+var workSearch = document.getElementById('workSearch');
+function clearWorkSearch(){
+  workSearch.value = '';
+  workQuery = '';
+  renderWork();
+  workSearch.focus({preventScroll:true});
+}
+workSearch.addEventListener('input', function(){
+  workQuery = workSearch.value.trim().toLowerCase();
+  renderWork();
+});
+workSearch.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && workQuery){
+    e.stopPropagation();
+    clearWorkSearch();
+  }
+});
+document.getElementById('workClear').addEventListener('click', clearWorkSearch);
+document.getElementById('workEmptyClear')
+  .addEventListener('click', clearWorkSearch);
+addEventListener('keydown', function(e){
+  if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
+  if (anyViewOpen()) return;
+  e.preventDefault();
+  if (stageMode !== 'work') enterWork();
+  workSearch.focus({preventScroll:true});
+  workSearch.select();
+});
 function enterWork(){
   if (stageMode === 'work') return;
   stageMode = 'work'; explodeAt = performance.now();

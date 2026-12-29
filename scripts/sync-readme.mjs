@@ -276,9 +276,11 @@ replaceOnce(/(<meta name="twitter:description" content=")[^"]*(">)/,
 /* noscript block */
 replaceOnce(/(<section class="noscript-home">\n    <p>)[^<]*(<\/p>\n    <h1>)[^<]*(<\/h1>)/,
   '$1' + esc(pr.greeting) + '$2' + esc(pr.name) + '$3', 'noscript head');
-replaceOnce(/(<\/h1>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <h2>Projects<\/h2>)/,
+replaceOnce(/(<\/h1>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p class="noscript-status">)[\s\S]*?(<\/p>\n    <h2>Projects<\/h2>)/,
   "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(heroTagline) +
-  '$2' + areasLine + '$3' + esc(pr.quote) + '$4', 'noscript intro');
+  '$2' + areasLine + '$3' + esc(pr.quote) +
+  '$4● Open to roles &amp; collaborations · ' + esc(pr.location) +
+  ' · GMT+6:30 · EN · MM$5', 'noscript intro');
 replaceOnce(/(<h2>Projects<\/h2>\n    <ul>)[\s\S]*?(<\/ul>)/,
   '$1' + noscriptProjects() + '$2', 'noscript projects');
 replaceOnce(/(<h2>Core stack<\/h2>\n    <p>)[^<]*(<\/p>)/,
