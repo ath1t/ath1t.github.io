@@ -604,6 +604,25 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .availability{margin-top:4px;font-size:10.5px}
   .work-tools{margin-bottom:18px}
 }
+/* professional footer: full-width bar pinned to the bottom edge,
+   copyright left, links right, hairline rule above */
+.stage-footer{left:0;right:0;bottom:0;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;text-align:left;opacity:1;
+  padding:14px var(--margin) max(14px,env(safe-area-inset-bottom));
+  border-top:1px solid rgba(174,167,159,.22);
+  background:rgba(44,0,30,.55);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);font-size:12.5px;line-height:1.5}
+.stage-footer a{border-bottom-color:rgba(233,84,32,.55)}
+.stage-footer a:hover{border-color:#E95420}
+.stage-intro{bottom:calc(var(--bottom) + 46px)}
+@media(max-width:640px){
+  .stage-footer{font-size:11.5px;padding-top:12px}
+  .foot-open{display:none}
+}
+@media(max-height:540px){
+  .stage-footer{padding-top:10px;font-size:11px}
+  .stage-intro{bottom:calc(var(--bottom) + 40px)}
+}
 </style>
 </head>
 <body>
@@ -628,7 +647,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
     <p class="stage-thought" id="thoughtBubble">Mingalabar</p>
     <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — programming hobbyist and tech enthusiast</span></h1>
     <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
-    <footer class="stage-footer">© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span><br><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a> · Open source</footer>
+    <footer class="stage-footer"><span>© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span></span><span class="foot-right"><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a><span class="foot-open"> · Open source</span></span></footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
       <div class="work-scroll" id="workScroll">
