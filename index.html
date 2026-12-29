@@ -825,7 +825,7 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
   <section class="noscript-home">
     <p>Mingalabar</p>
     <h1>Thio</h1>
-    <p><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
+    <p><b>Hey, I'm Thio.</b> I'm a content creator and programming hobbyist with experience in social media strategy, web content, and workflow automation. I managed social media for TFE (tech for everyone), where I've grown following and engagement clicks by 200%. I also build responsive web interfaces and automated Python pipelines deployed on Vercel, Cloudflare and other Cloud Platforms.</p>
     <p>Offline-first PWAs · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools</p>
     <p>Mingalabar — Based in Yangon, Myanmar. Programming hobbyist, tech enthusiast, and open-source builder making Myanmar-first, resilient, offline-first software. Feel free to reach out if you try any of the projects below.</p>
     <p class="noscript-status">● Open to roles &amp; collaborations · Yangon, Myanmar · GMT+6:30 · EN · MM</p>
@@ -1159,8 +1159,7 @@ document.getElementById('caseNext').addEventListener('click', function(){
 
 /* ---------- about (typewriter) ---------- */
 var ABOUT = [
-  {t:"Hey, I'm Thio 👋 I'm a programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way. "},
-  {t:"I build "},{t:"Offline-first PWAs",hl:1},{t:" · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools."}
+  {t:"Hey, I'm Thio 👋 I'm a content creator and programming hobbyist with experience in social media strategy, web content, and workflow automation. I managed social media for TFE (tech for everyone), where I've grown following and engagement clicks by 200%. I also build responsive web interfaces and automated Python pipelines deployed on Vercel, Cloudflare and other Cloud Platforms."}
 ];
 var aboutText = document.getElementById('aboutText');
 var typeTimer = null;
@@ -1989,17 +1988,6 @@ function applyProfile(pr){
     mapBtn.setAttribute('aria-label','Open map of ' + pr.location);
     document.getElementById('footNameLoc').textContent =
       (pr.name || 'Thio') + ' · ' + pr.location;
-  }
-  /* About typewriter rebuilt from README sentences */
-  if (pr.tagline){
-    var parts = [{t:"Hey, I'm " + (pr.name || 'Thio') + ' 👋 ' + pr.tagline + ' '}];
-    if (pr.areas.length >= 2){
-      parts.push({t:'I build '});
-      parts.push({t:pr.areas[0], hl:1});
-      parts.push({t:' · ' + pr.areas.slice(1).join(' · ') + '. '});
-    }
-    ABOUT = parts;
-    if (about.classList.contains('open')) renderAbout(reduced);
   }
   renderList('interestList', pr.interests);
   renderList('principleList', pr.principles);

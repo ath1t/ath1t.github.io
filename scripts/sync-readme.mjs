@@ -179,18 +179,7 @@ function projectsSrc() {
 }
 
 function aboutSrc() {
-  const parts = [{ t: "Hey, I'm " + pr.name + ' 👋 ' + pr.tagline + ' ' }];
-  parts.push({ t: 'I build ' });
-  parts.push({ t: pr.areas[0], hl: 1 });
-  parts.push({ t: ' · ' + pr.areas.slice(1).join(' · ') + '.' });
-  const item = (part) => part.hl
-    ? '{t:' + JSON.stringify(part.t) + ',hl:1}'
-    : '{t:' + JSON.stringify(part.t) + '}';
-  const rows = [
-    '  ' + item(parts[0]) + ',',
-    '  ' + parts.slice(1, 4).map(item).join(',')
-  ];
-  return 'var ABOUT = [\n' + rows.join('\n') + '\n];';
+  return "var ABOUT = [\n  {t:\"Hey, I'm Thio 👋 I'm a content creator and programming hobbyist with experience in social media strategy, web content, and workflow automation. I managed social media for TFE (tech for everyone), where I've grown following and engagement clicks by 200%. I also build responsive web interfaces and automated Python pipelines deployed on Vercel, Cloudflare and other Cloud Platforms.\"}\n];";
 }
 
 const liList = (items, chips) => '\n' + items.map((t, i) =>
@@ -276,7 +265,7 @@ replaceOnce(/(<meta name="twitter:description" content=")[^"]*(">)/,
 replaceOnce(/(<section class="noscript-home">\n    <p>)[^<]*(<\/p>\n    <h1>)[^<]*(<\/h1>)/,
   '$1' + esc(pr.greeting) + '$2' + esc(pr.name) + '$3', 'noscript head');
 replaceOnce(/(<\/h1>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p>)[\s\S]*?(<\/p>\n    <p class="noscript-status">)[\s\S]*?(<\/p>\n    <h2>Projects<\/h2>)/,
-  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + esc(heroTagline) +
+  "$1<b>Hey, I'm " + esc(pr.name) + '.</b> ' + "I'm a content creator and programming hobbyist with experience in social media strategy, web content, and workflow automation. I managed social media for TFE (tech for everyone), where I've grown following and engagement clicks by 200%. I also build responsive web interfaces and automated Python pipelines deployed on Vercel, Cloudflare and other Cloud Platforms." +
   '$2' + areasLine + '$3' + esc(pr.quote) +
   '$4● Open to roles &amp; collaborations · ' + esc(pr.location) +
   ' · GMT+6:30 · EN · MM$5', 'noscript intro');
