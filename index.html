@@ -1946,8 +1946,8 @@ function advance(dir){
   if (stageMode === 'hero' && dir > 0) enterWork();
 }
 document.getElementById('footYear').textContent = new Date().getFullYear();
-document.getElementById('navWork').addEventListener('click', enterWork);
-document.getElementById('navHome').addEventListener('click', function(){ if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
+document.getElementById('navWork').addEventListener('click', function(){ closeViews(); enterWork(); });
+document.getElementById('navHome').addEventListener('click', function(){ closeViews(); if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
 document.getElementById('navAbout').addEventListener('click', function(){
   openView(about); renderAbout(false);
