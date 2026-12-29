@@ -610,7 +610,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
         <section class="work-page" aria-label="All projects">
           <div class="work-head">
             <h2>All works</h2>
-            <p id="workSub" aria-live="polite">12 projects</p>
+            <p id="workSub" aria-live="polite">10 projects</p>
           </div>
           <div class="work-tools">
             <label class="work-search"><span class="sr-only">Search projects</span><input id="workSearch" type="search" placeholder="Search projects…" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">⌘K</kbd></label>
@@ -745,15 +745,13 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
     <h2>Projects</h2>
     <ul>
       <li><a href="https://github.com/ath1t/Glassy" target="_blank" rel="noopener noreferrer">Glassy</a></li>
-      <li><a href="https://mhw.ath1t.workers.dev/" target="_blank" rel="noopener noreferrer">MHW — Hunters of Shadebloom</a></li>
+      <li><a href="https://ath1t.is-a.dev/MHW/" target="_blank" rel="noopener noreferrer">MHW — Hunters of Shadebloom</a></li>
       <li><a href="https://worldsign-theta.vercel.app/" target="_blank" rel="noopener noreferrer">WorldSign</a></li>
-      <li><a href="https://mysub.ath1t.workers.dev/" target="_blank" rel="noopener noreferrer">MySub</a></li>
+      <li><a href="https://ath1t.is-a.dev/mysub/" target="_blank" rel="noopener noreferrer">MySub</a></li>
       <li><a href="https://github.com/ath1t/cinnamon-spices-extensions/tree/master/centered-cinnamon-dock%40mostlynick3" target="_blank" rel="noopener noreferrer">Centered Cinnamon Dock (fork)</a></li>
       <li><a href="https://github.com/ath1t/canva-linux-app" target="_blank" rel="noopener noreferrer">Canva Linux App</a></li>
       <li><a href="https://github.com/ath1t/led-signboard" target="_blank" rel="noopener noreferrer">LED Sign Board</a></li>
-      <li><a href="https://github.com/ath1t/my-mbti-test" target="_blank" rel="noopener noreferrer">MBTI Tester</a></li>
-      <li><a href="https://github.com/ath1t/flirt_fast" target="_blank" rel="noopener noreferrer">Flirt Fast</a></li>
-      <li><a href="https://github.com/ath1t/Loves_me_not" target="_blank" rel="noopener noreferrer">Loves Me Not</a></li>
+      <li><a href="https://github.com/ath1t/mysub-bot" target="_blank" rel="noopener noreferrer">MySub Bot</a></li>
       <li><a href="https://github.com/ath1t/layout-spark" target="_blank" rel="noopener noreferrer">Layout Spark</a></li>
       <li><a href="https://github.com/ath1t/spotify-fix-linux" target="_blank" rel="noopener noreferrer">Spotify Fix Linux</a></li>
     </ul>
@@ -878,18 +876,18 @@ function applyIcon(el, p){
 }
 var PROJECTS = [
  {name:'Glassy — Caelestia shell, one line',label:'Glassy',glyph:'Gl',status:'Experimental',platform:'Linux Wayland',
-  desc:'An experimental one-line clone of the Caelestia shell on Quickshell (Wayland): The previous Liquid Glass GNOME/Hyprland build (through v2.12.0) is archived at Glassy-archive-2026.',
+  desc:'An experimental one-line clone of the Caelestia shell on Quickshell (Wayland).',
   caution:'Caution: get.sh currently clones the shell only — it does not install Hyprland, Quickshell, Qt6, fonts, or other dependencies, so it is not a complete install on a clean machine yet.',
-  links:[['Repository','https://github.com/ath1t/Glassy'],['Archive','https://github.com/ath1t/Glassy-archive-2026']]},
+  links:[['Repository','https://github.com/ath1t/Glassy']]},
  {name:'MHW — Hunters of Shadebloom',label:'MHW',glyph:'MH',status:'Live',platform:'Browser',
   desc:'Grab a weapon and explore — a third-person Three.js hunting game set across Shadebloom Hamlet and the Verdant Rift. Hunt and capture creatures, gather resources, cook meals, forge gear, and save progress in the browser. It includes landscape controls and a virtual stick for phones.',
-  links:[['Repository','https://github.com/ath1t/MHW'],['Play live','https://mhw.ath1t.workers.dev/']]},
+  links:[['Repository','https://github.com/ath1t/MHW'],['Play live','https://ath1t.is-a.dev/MHW/']]},
  {name:'WorldSign',glyph:'WS',status:'Live (web)',platform:'Web',
   desc:'A community-contributed sign-language dictionary prioritizing Myanmar Sign Language, with Burmese/English interfaces, search, filtering, contribution export, and strict data-consent rules.',
   links:[['Repository','https://github.com/ath1t/WorldSign'],['Live site','https://worldsign-theta.vercel.app/']]},
  {name:'MySub',glyph:'My',status:'Live',platform:'Web + Automation',
-  desc:'Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins. In Myanmar without a VPN, use the raw/jsDelivr links in the repo README (workers.dev may be blocked); a separate Hiddify WARP subscription is also published.',
-  links:[['Repository','https://github.com/ath1t/mysub'],['Live dashboard','https://mysub.ath1t.workers.dev/']]},
+  desc:'Live Myanmar-first public subscription aggregator: scheduled GitHub Actions updates every 6 hours, Singapore-nearby filter, Top 100 by lowest GitHub-measured TCP latency, country outputs, Pyidaungsu Myanmar text, and plain-text/Base64/Clash/sing-box endpoints. Third-party nodes — test in your own client; avoid sensitive logins. In Myanmar without a VPN, use the raw/jsDelivr links in the repo README or the Pages mirror linked below; a separate Hiddify WARP subscription is also published.',
+  links:[['Repository','https://github.com/ath1t/mysub'],['Live dashboard','https://ath1t.is-a.dev/mysub/']]},
  {name:'Centered Cinnamon Dock (fork)',label:'Dock fork',glyph:'Dk',status:'v1.7',platform:'Linux Mint 27',
   desc:'v1.7 fork tested on Linux Mint 27 / Cinnamon 6.8: hidden-dock click-through, icon-flicker fix, settings and auto-hide fixes.',
   caution:'Caution: flickering icons may occur on some themes/setups; disable zoom if it happens.',
@@ -900,17 +898,11 @@ var PROJECTS = [
  {name:'LED Sign Board',label:'LED Sign',glyph:'LED',status:'Open source',platform:'Web',
   desc:'Offline-first responsive PWA with Myanmar/English support and local storage.',
   links:[['Repository','https://github.com/ath1t/led-signboard']]},
- {name:'MBTI Tester',label:'MBTI',glyph:'MB',status:'Open source',platform:'Web',
-  desc:'Personality test web app.',
-  links:[['Repository','https://github.com/ath1t/my-mbti-test']]},
- {name:'Flirt Fast',glyph:'FF',status:'Open source',platform:'Web',
-  desc:'Typing-tutor mini game.',
-  links:[['Repository','https://github.com/ath1t/flirt_fast']]},
- {name:'Loves Me Not',glyph:'LM',status:'Open source',platform:'Web',
-  desc:'Mini-game experiment.',
-  links:[['Repository','https://github.com/ath1t/Loves_me_not']]},
+ {name:'MySub Bot',glyph:'MB',status:'Open source',platform:'Telegram',
+  desc:'Telegram bot for MySub: subscription, country and WARP links, stats and help, with a Mini App entry point.',
+  links:[['Repository','https://github.com/ath1t/mysub-bot']]},
  {name:'Layout Spark',glyph:'LS',status:'Open source',platform:'Web',
-  desc:'Random layout generator.',
+  desc:'Random poster-layout generator with 28 editorial layouts and SVG/PNG export, in a single file.',
   links:[['Repository','https://github.com/ath1t/layout-spark']]},
  {name:'Spotify Fix Linux',glyph:'SF',status:'Open source',platform:'',
   desc:'Fix Spotify title bar on Linux Wayland via XWayland; auto-detects Flatpak, Snap, and APT/.deb, with revert.',
@@ -2104,8 +2096,8 @@ function sync(){
       var goodMore = data.more.filter(function(p){
         return p.name && p.desc && p.links.length >= 1;
       });
-      if (good.length >= 4 && goodMore.length >= 8 &&
-          good.length + goodMore.length >= 12){
+      if (good.length >= 4 && goodMore.length >= 6 &&
+          good.length + goodMore.length >= 10){
         /* keep curated labels/glyphs/status detail from static where names match */
         var all = data.featured.concat(data.more);
         all.forEach(function(p){

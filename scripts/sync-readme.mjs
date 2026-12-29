@@ -16,7 +16,7 @@
  *
  * Guards (any failure = exit 1, index.html untouched):
  *   - README fetch ok, <= 256 KB
- *   - featured >= 4, more >= 8, total >= 12, every project has desc+link
+ *   - featured >= 4, more >= 6, total >= 10, every project has desc+link
  *   - no shrink: total projects / stack / interests / principles must not
  *     drop below the current fallback counts (removing something from the
  *     README on purpose = edit the fallback by hand once, or this fails
@@ -121,9 +121,9 @@ const goodMore = data.more.filter(
   (p) => p.name && p.desc && p.links.length >= 1);
 
 if (good.length < 4) fail('featured projects ' + good.length + ' < 4');
-if (goodMore.length < 8) fail('more projects ' + goodMore.length + ' < 8');
+if (goodMore.length < 6) fail('more projects ' + goodMore.length + ' < 6');
 const total = good.length + goodMore.length;
-if (total < 12) fail('total projects ' + total + ' < 12');
+if (total < 10) fail('total projects ' + total + ' < 10');
 if (total < oldProjects.length)
   fail('projects would shrink ' + oldProjects.length + ' -> ' + total);
 if (data.stack.length < 5) fail('core stack ' + data.stack.length + ' < 5');
@@ -209,8 +209,11 @@ for (const m of html.matchAll(
 function noscriptProjects() {
   return '\n' + projects.map((p) => {
     const short = p.label || p.name.split(' — ')[0];
-    const href = oldNoscript[p.name] || oldNoscript[short] ||
-      (p.links[0] && p.links[0][1]);
+    /* a live/play/dashboard link from the README beats a curated href,
+       so a moved live site cannot leave a stale noscript link behind */
+    const live = p.links.find((l) => /live|play|dashboard/i.test(l[0]));
+    const href = (live && live[1]) || oldNoscript[p.name] ||
+      oldNoscript[short] || (p.links[0] && p.links[0][1]);
     const text = oldNoscript[p.name] ? p.name : short;
     return '      <li><a href="' + esc(href) +
       '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a></li>';
