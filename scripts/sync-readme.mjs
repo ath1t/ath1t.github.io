@@ -182,17 +182,13 @@ function aboutSrc() {
   const parts = [{ t: "Hey, I'm " + pr.name + ' 👋 ' + pr.tagline + ' ' }];
   parts.push({ t: 'I build ' });
   parts.push({ t: pr.areas[0], hl: 1 });
-  parts.push({ t: ' · ' + pr.areas.slice(1).join(' · ') + '. ' });
-  parts.push({ t: pr.quote + ' ' });
-  parts.push({ t: pr.sayHi });
+  parts.push({ t: ' · ' + pr.areas.slice(1).join(' · ') + '.' });
   const item = (part) => part.hl
     ? '{t:' + JSON.stringify(part.t) + ',hl:1}'
     : '{t:' + JSON.stringify(part.t) + '}';
   const rows = [
     '  ' + item(parts[0]) + ',',
-    '  ' + parts.slice(1, 4).map(item).join(',') + ',',
-    '  ' + item(parts[4]) + ',',
-    '  ' + item(parts[5])
+    '  ' + parts.slice(1, 4).map(item).join(',')
   ];
   return 'var ABOUT = [\n' + rows.join('\n') + '\n];';
 }

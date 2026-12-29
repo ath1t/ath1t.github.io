@@ -633,10 +633,10 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
 .work-search input:focus-visible{outline:2px solid #E95420;outline-offset:2px}
 .map-open{background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer;
   font:inherit;color:#F08763;text-decoration:underline;text-underline-offset:3px}
-.about-statement{margin-top:22px;min-height:7.2em}
+.about-statement{margin-top:22px;min-height:5.4em}
 .skill-chips li{border-color:rgba(174,167,159,.4)}
 .skill-chips li:hover{border-color:rgba(233,84,32,.85);background:rgba(233,84,32,.12)}
-@media(max-width:640px){.about-statement{min-height:9em}}
+@media(max-width:640px){.about-statement{min-height:7.5em}}
 @media(prefers-reduced-motion:reduce){
   .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
@@ -1160,9 +1160,7 @@ document.getElementById('caseNext').addEventListener('click', function(){
 /* ---------- about (typewriter) ---------- */
 var ABOUT = [
   {t:"Hey, I'm Thio 👋 I'm a programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way. "},
-  {t:"I build "},{t:"Offline-first PWAs",hl:1},{t:" · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools. "},
-  {t:"Mingalabar — Based in Yangon, Myanmar. Programming hobbyist, tech enthusiast, and open-source builder making Myanmar-first, resilient, offline-first software. Feel free to reach out if you try any of the projects below. "},
-  {t:"Found a bug, have an idea, or just want to chat about Linux desktops, PWAs, or building for Myanmar users? Open an issue on any repo — contributions, bug reports, and stars are always welcome ⭐"}
+  {t:"I build "},{t:"Offline-first PWAs",hl:1},{t:" · Linux desktop (GNOME + Cinnamon + Hyprland) · browser worlds · automation · AI-assisted tools."}
 ];
 var aboutText = document.getElementById('aboutText');
 var typeTimer = null;
@@ -1993,15 +1991,13 @@ function applyProfile(pr){
       (pr.name || 'Thio') + ' · ' + pr.location;
   }
   /* About typewriter rebuilt from README sentences */
-  if (pr.tagline && pr.quote && pr.sayHi){
+  if (pr.tagline){
     var parts = [{t:"Hey, I'm " + (pr.name || 'Thio') + ' 👋 ' + pr.tagline + ' '}];
     if (pr.areas.length >= 2){
       parts.push({t:'I build '});
       parts.push({t:pr.areas[0], hl:1});
       parts.push({t:' · ' + pr.areas.slice(1).join(' · ') + '. '});
     }
-    parts.push({t:pr.quote + ' '});
-    parts.push({t:pr.sayHi});
     ABOUT = parts;
     if (about.classList.contains('open')) renderAbout(reduced);
   }
