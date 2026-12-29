@@ -688,6 +688,18 @@ body.menu-open .menu-drawer{transform:none}
 #contact .back-pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#F2F1F0}
 #contact .back-pill:hover{background:rgba(255,255,255,.18)}
 .about-inner,.case-inner,.contact-inner{padding-top:calc(var(--top) + 68px)}
+/* original GitHub pfp, unedited, smaller */
+.hero-pfp{position:absolute;left:50%;top:38vh;transform:translate(-50%,-50%);
+  width:clamp(150px,34vw,205px);aspect-ratio:1;object-fit:cover;
+  border:1px solid rgba(174,167,159,.35);border-radius:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);pointer-events:none;
+  transition:opacity .6s var(--ease)}
+body.work-mode .hero-pfp{opacity:0;visibility:hidden}
+.stage-thought{left:calc(50% + 72px);top:calc(38vh - 132px)}
+@media(max-width:640px){
+  .hero-pfp{top:41vh;width:clamp(138px,40vw,175px)}
+  .stage-thought{left:calc(50% + 58px);top:calc(41vh - 118px)}
+}
 @media(prefers-reduced-motion:reduce){
   .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
@@ -728,6 +740,7 @@ body.menu-open .menu-drawer{transform:none}
         </nav>
       </div>
     </div>
+    <img class="hero-pfp" src="https://avatars.githubusercontent.com/u/62309592?v=4&s=460" alt="Thio's GitHub profile picture" width="460" height="460">
     <p class="stage-thought" id="thoughtBubble">Mingalabar</p>
     <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — programming hobbyist and tech enthusiast</span></h1>
     <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
@@ -2009,10 +2022,6 @@ addEventListener('resize', function(){
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function(){
     stageSize(); buildStars();
-    if (stageMode === 'hero'){
-      if (avatarFailed || !buildFromAvatar(true))
-        seedParticles(fallbackTargets(), true);
-    }
     wakeStage();
   }, 180);
 });
@@ -2024,7 +2033,7 @@ function tickClock(){
 }
 tickClock(); setInterval(tickClock, 30000);
 stageSize(); buildStars();
-sampleAvatar();
+dismissLoader(); /* pfp is the original GitHub image, no particle edit */
 renderWork();
 stageRaf = requestAnimationFrame(drawStage);
 setTimeout(dismissLoader, 1600); /* cap: first particle frame dismisses sooner */
