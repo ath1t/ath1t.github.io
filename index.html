@@ -565,8 +565,21 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   letter-spacing:-.01em;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
 @media(max-width:640px){
-  .availability{font-size:10.5px;gap:7px}
-  .work-tools{margin:-2px 0 20px}
+  /* mobile declutter (Thio, iPhone): one-line status/time, smaller nav,
+     more air between nav, mug, name and intro */
+  .availability{font-size:10.5px;gap:7px;white-space:nowrap}
+  .availability-lang,.gmt{display:none}
+  .stage-top{gap:14px 16px}
+  .stage-nav{gap:6px}
+  .stage-nav button,.stage-nav a{min-height:54px}
+  .food-plate{width:40px;height:40px}
+  #navHome .food-plate{width:44px;height:44px}
+  .giant-name{bottom:25vh}
+  .stage-intro{max-width:58vw}
+  .work-grid{gap:16px}
+  .work-card{padding:18px}
+  .about-status{margin-top:32px}
+  .work-tools{margin:-2px 0 24px}
   .work-search{max-width:none}
   .work-search input{font-size:16px;padding-right:20px} /* no iOS zoom */
   .work-search kbd{display:none}
@@ -588,8 +601,8 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
   <div class="stage-ui">
     <div class="stage-top">
-      <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span><br><span class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to roles · EN · MM</span></div>
-      <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time · GMT+6:30</div>
+      <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span><br><span class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to roles<span class="availability-lang"> · EN · MM</span></span></div>
+      <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time<span class="gmt"> · GMT+6:30</span></div>
       <div class="col-r"><span class="k">Navigation</span>
         <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
         <nav class="stage-nav" aria-label="Primary">
