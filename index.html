@@ -623,10 +623,74 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .stage-footer{padding-top:10px;font-size:11px}
   .stage-intro{bottom:calc(var(--bottom) + 40px)}
 }
+
+/* akkila-style menu, Ubuntu palette: slim header bar, mono wordmark,
+   outlined hamburger, right slide-over drawer with ~/ links */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:15;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--margin);background:rgba(44,0,30,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(174,167,159,.22)}
+.wordmark{display:inline-flex;align-items:center;gap:9px;background:none;
+  border:0;padding:10px 0;cursor:pointer;font-family:var(--mono);
+  font-size:17px;font-weight:700;color:#F2F1F0;letter-spacing:-.01em}
+.wordmark .dot{width:9px;height:9px;border-radius:50%;background:#E95420;
+  box-shadow:0 0 0 4px rgba(233,84,32,.16)}
+.wordmark .suffix{color:#AEA79F;font-weight:400}
+.menu-btn{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;
+  background:rgba(94,39,80,.35);border:1px solid rgba(174,167,159,.35);
+  border-radius:10px;color:#F2F1F0;transition:border-color .25s,background .25s}
+.menu-btn:hover{border-color:#E95420;background:rgba(94,39,80,.6)}
+.menu-btn svg{width:20px;height:20px}
+.menu-scrim{position:fixed;inset:0;z-index:55;background:rgba(17,17,17,.55);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.menu-drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;
+  width:min(72vw,360px);background:#3A1030;
+  border-left:1px solid rgba(174,167,159,.25);
+  transform:translateX(102%);transition:transform .4s var(--ease);
+  display:flex;flex-direction:column}
+body.menu-open .menu-scrim{opacity:1;visibility:visible;transition:opacity .35s ease}
+body.menu-open .menu-drawer{transform:none}
+.drawer-top{height:60px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:0 20px;
+  border-bottom:1px solid rgba(174,167,159,.22)}
+.drawer-nav{display:flex;flex-direction:column;padding:18px 20px;gap:2px}
+.drawer-nav button,.drawer-nav a{display:flex;align-items:center;
+  justify-content:space-between;min-height:56px;padding:10px 4px;
+  background:none;border:0;cursor:pointer;text-align:left;
+  font-family:var(--mono);font-size:21px;color:#F2F1F0;text-decoration:none}
+.drawer-nav .tilde{color:#E95420}
+.drawer-nav button:hover,.drawer-nav a:hover{color:#F08763}
+.drawer-nav .active{color:#E95420}
+.drawer-nav .active-dot{width:8px;height:8px;border-radius:50%;
+  background:#E95420;flex:0 0 auto}
+.stage-top .col-r{display:none}
+.stage-top{padding-top:calc(var(--top) + 68px)}
+.back-home{top:calc(var(--top) + 68px)}
+.work-page{padding-top:calc(var(--top) + 168px)}
+@media(prefers-reduced-motion:reduce){
+  .menu-drawer,.menu-scrim{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#navWork">Skip to projects</a>
+<header class="site-header">
+  <button class="wordmark" id="wordmark" type="button" aria-label="Thio — home"><span class="dot" aria-hidden="true"></span>thio<span class="suffix">.is-a.dev</span></button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menuScrim" hidden></div>
+<aside class="menu-drawer" id="menuDrawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <span class="wordmark" aria-hidden="true"><span class="dot"></span>thio<span class="suffix">.is-a.dev</span></span>
+    <button class="menu-btn" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Primary">
+    <button type="button" data-menu="home"><span><span class="tilde">~/</span>home</span></button>
+    <button type="button" data-menu="work"><span><span class="tilde">~/</span>work</span></button>
+    <button type="button" data-menu="about"><span><span class="tilde">~/</span>about</span></button>
+    <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer"><span><span class="tilde">~/</span>contact</span></a>
+  </nav>
+</aside>
 
 <main id="home" aria-label="Thio — portfolio home">
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
@@ -2166,6 +2230,46 @@ function sync(){
     .catch(function(){ if (timer) clearTimeout(timer); });
 }
 sync();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), drawer=document.getElementById('menuDrawer'),
+      scrim=document.getElementById('menuScrim'), closeBtn=document.getElementById('menuClose');
+  function setActive(){
+    var about=document.getElementById('about');
+    var current=document.body.classList.contains('work-mode')?'work':
+      (about&&about.classList.contains('open'))?'about':'home';
+    drawer.querySelectorAll('[data-menu]').forEach(function(el){
+      var on=el.getAttribute('data-menu')===current;
+      el.classList.toggle('active',on);
+      var dot=el.querySelector('.active-dot');
+      if(on&&!dot){dot=document.createElement('span');dot.className='active-dot';el.appendChild(dot);}
+      if(!on&&dot)dot.remove();
+      if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+    });
+  }
+  function open(){setActive();scrim.hidden=false;drawer.setAttribute('aria-hidden','false');
+    document.body.classList.add('menu-open');btn.setAttribute('aria-expanded','true');
+    closeBtn.focus({preventScroll:true});}
+  function close(refocus){document.body.classList.remove('menu-open');
+    drawer.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');
+    setTimeout(function(){scrim.hidden=true;},380);
+    if(refocus)btn.focus({preventScroll:true});}
+  btn.addEventListener('click',open);
+  closeBtn.addEventListener('click',function(){close(true);});
+  scrim.addEventListener('click',function(){close(true);});
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true);});
+  drawer.querySelectorAll('[data-menu]').forEach(function(el){
+    el.addEventListener('click',function(){
+      close(false);
+      var target={home:'navHome',work:'navWork',about:'navAbout'}[el.getAttribute('data-menu')];
+      document.getElementById(target).click();
+    });
+  });
+  document.getElementById('wordmark').addEventListener('click',function(){
+    document.getElementById('navHome').click();});
 })();
 </script>
 </body>
