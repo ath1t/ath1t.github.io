@@ -173,40 +173,7 @@ html.js .stage-ui{display:block;position:absolute;inset:0;z-index:4;pointer-even
 .stage-top{text-shadow:0 2px 12px rgba(0,0,0,.85);position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
   padding:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,44px) 0;font-size:12.5px;line-height:1.55;color:#D6D3CF}
 .stage-top .k{display:block;color:#8b8b86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
-.stage-top .col-r{text-align:right}
-/* Nav icons: Phosphor Icons bold (@phosphor-icons/core v2.1.1), MIT License, Copyright (c) 2023 Phosphor Icons */
 .stage-top{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
-.stage-nav{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:8px;margin-top:2px}
-.stage-nav button,.stage-nav a{color:#F2F1F0;text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.15;
-  padding:3px 2px 5px;min-width:56px;min-height:72px;display:inline-flex;flex-direction:column;align-items:center;gap:5px;
-  text-align:center;border-radius:18px;opacity:.96;transition:opacity .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
-.food-plate{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;position:relative;
-  background:radial-gradient(120% 120% at 30% 22%,#5E2750 0%,#2C001E 55%,#2C001E 100%);
-  box-shadow:0 14px 28px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85);
-  transition:transform .35s cubic-bezier(.22,1.36,.36,1),box-shadow .3s ease}
-.food-plate .nav-icon{width:30px;height:30px;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
-.icon-home,.icon-work,.icon-about,.icon-contact{color:#F2F1F0}
-.food-label{padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.38);text-shadow:0 1px 6px rgba(0,0,0,.8);
-  transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.22,1.36,.36,1)}
-.stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{opacity:1;transform:translateY(-3px)}
-.stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
-.stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{
-  animation:foodWiggle .55s ease-in-out;background:#F2F1F0;box-shadow:0 20px 34px -8px rgba(0,0,0,.8),0 0 0 2px #fff,inset 0 0 0 1.5px #111}
-.stage-nav button:hover .nav-icon,.stage-nav a:hover .nav-icon,.stage-nav button:focus-visible .nav-icon,.stage-nav a:focus-visible .nav-icon{color:#111111}
-.stage-nav button:hover .food-label,.stage-nav a:hover .food-label,
-.stage-nav button:focus-visible .food-label,.stage-nav a:focus-visible .food-label{background:#F2F1F0;color:#111111;text-shadow:none;transform:scale(1.07)}
-.stage-nav button:active .food-plate,.stage-nav a:active .food-plate{transform:scale(.92)}
-@keyframes foodWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1.08)}25%{transform:translateY(-4px) rotate(-8deg) scale(1.1)}55%{transform:translateY(-2px) rotate(7deg) scale(1.1)}80%{transform:translateY(-3px) rotate(-3deg) scale(1.08)}}
-/* Home stays prominent; Work lights up while in the work deck */
-#navHome .food-plate{width:56px;height:56px;border-radius:19px;background:#F2F1F0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
-#navHome .nav-icon{color:#111111;width:34px;height:34px}
-#navHome .food-label{background:#F2F1F0;color:#111111;text-shadow:none}
-body.work-mode #navHome .food-plate{background:radial-gradient(120% 120% at 30% 22%,#5E2750 0%,#2C001E 55%,#2C001E 100%);box-shadow:0 16px 32px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.85)}
-body.work-mode #navHome .nav-icon{color:#F2F1F0}
-body.work-mode #navHome .food-label{background:rgba(255,255,255,.92);color:#111111}
-body.work-mode #navWork .food-plate{background:#F2F1F0;box-shadow:0 16px 32px -8px rgba(0,0,0,.8),0 0 0 2.5px #fff,inset 0 0 0 1.5px #111}
-body.work-mode #navWork .nav-icon{color:#111111}
-body.work-mode #navWork .food-label{background:#F2F1F0;color:#111111;text-shadow:none}
 .stage-thought{position:absolute;left:calc(50% + 212px);top:12.5%;background:#fff;color:#111111;padding:8px 15px 10px;border-radius:999px;
   font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:thoughtFloat 3.6s ease-in-out infinite;transition:opacity .6s var(--ease)}
 .stage-thought::before,.stage-thought::after{content:"";position:absolute;background:#fff;border-radius:50%}
@@ -304,13 +271,6 @@ body.work-mode .work-card{animation:cardIn .7s cubic-bezier(.22,1,.36,1) backwar
   .stage-top .col-mid{grid-column:2;margin-top:0;text-align:right}
   .stage-top .col-r{grid-column:1/-1;grid-row:2}
   .stage-top .col-r .k{display:none}
-  .stage-nav{justify-content:flex-end;gap:4px}
-  .stage-nav button,.stage-nav a{min-width:52px;min-height:66px;font-size:10.5px;gap:4px}
-  .food-plate{width:46px;height:46px;border-radius:15px}
-  .food-plate .nav-icon{width:27px;height:27px}
-  #navHome .food-plate{width:50px;height:50px}
-  #navHome .nav-icon{width:30px;height:30px}
-  body.work-mode .stage-nav{transform:scale(.88);transform-origin:top right}
   .stage-intro{max-width:52vw;font-size:13px;bottom:96px}
   .giant-name{bottom:17vh}
   .stage-thought{left:calc(50% + 66px);top:20.5%;font-size:13px}
@@ -332,9 +292,6 @@ body.work-mode .work-card{animation:cardIn .7s cubic-bezier(.22,1,.36,1) backwar
   .work-card svg.glyph{width:27px;height:27px}
 }
 @media(prefers-reduced-motion:reduce){.stage-loader{display:none}
-  .stage-nav button:hover,.stage-nav a:hover,.stage-nav button:focus-visible,.stage-nav a:focus-visible{transform:none}
-  .stage-nav button:hover .food-plate,.stage-nav a:hover .food-plate,
-  .stage-nav button:focus-visible .food-plate,.stage-nav a:focus-visible .food-plate{animation:none}
   .work-card:hover,.work-card:focus-visible{transform:none}
   .work-card:hover .folder-paper,.work-card:focus-visible .folder-paper{transform:rotate(-2deg)}
   .work-card:hover .folder-front,.work-card:focus-visible .folder-front{transform:none}}
@@ -358,10 +315,6 @@ body.work-mode .work-card{animation:cardIn .7s cubic-bezier(.22,1,.36,1) backwar
 .stage-top{grid-template-columns:240px 240px 1fr;gap:16px;
   padding:var(--top) var(--margin) 0;line-height:1.5}
 .stage-top .k{color:var(--muted-on-black);margin-bottom:4px}
-.stage-nav{gap:8px;margin-top:8px}
-.stage-nav button,.stage-nav a{border-radius:var(--r-sm)}
-.food-plate{border-radius:var(--r-sm)}
-#navHome .food-plate{border-radius:var(--r-sm)}
 /* thought bubble anchored to the mug rim, not a fixed offset:
    clears nav at 1280x720, stays beside handle at 1440x900 */
 .stage-thought{left:calc(50% + min(30vw,23vh,250px) - 24px);
@@ -402,10 +355,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
 @media(max-width:640px){
   :root{--bottom:max(16px,env(safe-area-inset-bottom));--top:max(16px,env(safe-area-inset-top))}
   .stage-top{grid-template-columns:1fr 1fr;gap:8px 16px;padding:var(--top) var(--margin) 0}
-  .stage-nav{gap:4px;margin-top:0}
-  .stage-nav button,.stage-nav a{min-width:52px;min-height:60px}
-  .food-plate{width:44px;height:44px}
-  #navHome .food-plate{width:48px;height:48px}
   /* vertical rhythm: nav -> mug -> name -> intro -> footer,
      near-equal gaps at 390x844 and 360x640 */
   .giant-name{font-size:clamp(76px,22vw,104px);bottom:27vh}
@@ -421,10 +370,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
 /* tablet / narrow desktop: top columns shrink, nav never clips */
 @media(max-width:980px) and (min-width:641px){
   .stage-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px}
-  .stage-nav{gap:4px}
-  .stage-nav button,.stage-nav a{min-width:50px;min-height:64px}
-  .food-plate{width:44px;height:44px}
-  #navHome .food-plate{width:48px;height:48px}
   .work-page{padding-top:calc(var(--top) + 132px)}
 }
 /* small phones: work cards stay readable, text fits the folder front */
@@ -439,7 +384,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
 @media(max-width:340px){
   .work-grid{grid-template-columns:1fr;gap:16px}
   .work-card .fp-desc{display:none}
-  .stage-nav button,.stage-nav a{min-width:48px}
   .about-statement{min-height:0}
 }
 
@@ -469,12 +413,6 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   :root{--top:max(12px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom))}
   .stage-top{font-size:11px;line-height:1.4}
   .stage-top .k{margin-bottom:1px}
-  .stage-nav{margin-top:0;gap:4px}
-  .stage-nav button,.stage-nav a{min-width:50px;min-height:54px;font-size:10.5px;gap:3px}
-  .food-plate{width:38px;height:38px;border-radius:13px}
-  .food-plate .nav-icon{width:23px;height:23px}
-  #navHome .food-plate{width:42px;height:42px}
-  #navHome .nav-icon{width:26px;height:26px}
   .giant-name{font-size:min(19vh,128px);bottom:5vh}
   .stage-intro{max-width:min(300px,38vw);font-size:12px;line-height:1.5;bottom:var(--bottom)}
   .stage-footer{font-size:11px;bottom:var(--bottom)}
@@ -570,20 +508,12 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .availability{font-size:10.5px;gap:7px;white-space:nowrap}
   .availability-lang,.gmt{display:none}
   .stage-top{gap:14px 16px}
-  .stage-nav{gap:6px}
-  .stage-nav button,.stage-nav a{min-height:54px}
-  .food-plate{width:40px;height:40px}
-  #navHome .food-plate{width:44px;height:44px}
   .giant-name{bottom:18vh}
   .stage-intro{display:none}
   /* round 2 (still crowded): subtract, don't shrink — Based-in and the
      intro paragraph leave the mobile hero (both live in About), nav
      spreads across the width instead of clustering right */
   .stage-top .col-mid{display:none}
-  .stage-nav{justify-content:space-between}
-  .stage-nav button,.stage-nav a{min-width:48px;min-height:50px}
-  .food-plate{width:38px;height:38px}
-  #navHome .food-plate{width:42px;height:42px}
   .stage-thought{font-size:12.5px;padding:7px 13px 8px}
   .stage-footer{font-size:10.5px;opacity:.8}
   .availability{margin-top:10px}
@@ -628,11 +558,11 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
    outlined hamburger, right slide-over drawer with ~/ links */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:25;height:60px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 var(--margin);background:rgba(44,0,30,.82);
+  padding:0 var(--margin);background:rgba(44,0,30,.96);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(174,167,159,.22)}
 .wordmark{display:inline-flex;align-items:center;gap:9px;background:none;
-  border:0;padding:10px 0;cursor:pointer;font-family:var(--mono);
+  border:0;padding:14px 0;min-height:44px;cursor:pointer;font-family:var(--mono);
   font-size:17px;font-weight:700;color:#F2F1F0;letter-spacing:-.01em}
 .wordmark .dot{width:9px;height:9px;border-radius:50%;background:#E95420;
   box-shadow:0 0 0 4px rgba(233,84,32,.16)}
@@ -664,7 +594,6 @@ body.menu-open .menu-drawer{transform:none}
 .drawer-nav .active{color:#E95420}
 .drawer-nav .active-dot{width:8px;height:8px;border-radius:50%;
   background:#E95420;flex:0 0 auto}
-.stage-top .col-r{display:none}
 .stage-top{padding-top:calc(var(--top) + 68px)}
 .back-home{top:calc(var(--top) + 68px)}
 .work-page{padding-top:calc(var(--top) + 168px)}
@@ -700,12 +629,15 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
   .hero-pfp{top:41vh;width:clamp(138px,40vw,175px)}
   .stage-thought{left:calc(50% + 58px);top:calc(41vh - 118px)}
 }
+.stage-footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+.work-search input:focus-visible{outline:2px solid #E95420;outline-offset:2px}
+.map-open{background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer;
+  font:inherit;color:#F08763;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#navWork">Skip to projects</a>
+<a class="skip" href="#home">Skip to projects</a>
 <header class="site-header">
   <button class="wordmark" id="wordmark" type="button" aria-label="Thio — home"><span class="dot" aria-hidden="true"></span>thio<span class="suffix">.is-a.dev</span></button>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -730,15 +662,6 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
     <div class="stage-top">
       <div><span class="k">Currently</span><span id="currently1">Programming hobbyist</span><br><span id="currently2">&amp; tech enthusiast</span><br><span class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to roles<span class="availability-lang"> · EN · MM</span></span></div>
       <div class="col-mid"><span class="k">Based in</span><button id="mapBtn2" type="button" aria-label="Open map of Yangon, Myanmar" aria-haspopup="dialog">Yangon, Myanmar</button><br><span id="yangonTime">—</span> local time<span class="gmt"> · GMT+6:30</span></div>
-      <div class="col-r"><span class="k">Navigation</span>
-        <!-- Nav icons: Phosphor Icons bold (MIT): terminal-window, code, identification-card, paper-plane-tilt -->
-        <nav class="stage-nav" aria-label="Primary">
-          <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-home" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M72.5,150.63,100.79,128,72.5,105.37a12,12,0,1,1,15-18.74l40,32a12,12,0,0,1,0,18.74l-40,32a12,12,0,0,1-15-18.74ZM144,172h32a12,12,0,0,0,0-24H144a12,12,0,0,0,0,24ZM236,56V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212Z"/></svg></span><span class="food-label">Home</span></button>
-          <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-work" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></svg></span><span class="food-label">Work</span></button>
-          <button id="navContact" type="button" aria-label="Contact" hidden></button><button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-about" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M148,108a12,12,0,0,1,12-12h28a12,12,0,0,1,0,24H160A12,12,0,0,1,148,108Zm40,28H168a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24Zm48-80V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212ZM58.28,159.37A43.82,43.82,0,0,1,71.53,142a36,36,0,1,1,56.94,0,43.84,43.84,0,0,1,13.26,17.37,12,12,0,0,1-22.15,9.26C116.48,161.19,108.42,156,100,156s-16.47,5.2-19.59,12.63a12,12,0,1,1-22.13-9.26ZM88,120a12,12,0,1,0,12-12A12,12,0,0,0,88,120Z"/></svg></span><span class="food-label">About</span></button>
-          <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-contact" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></svg></span><span class="food-label">Contact</span></a>
-        </nav>
-      </div>
     </div>
     <img class="hero-pfp" src="https://avatars.githubusercontent.com/u/62309592?v=4&s=460" alt="Thio's GitHub profile picture" width="460" height="460">
     <p class="stage-thought" id="thoughtBubble">Mingalabar</p>
@@ -837,7 +760,7 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
     </div>
     <dl class="contact-details">
       <div><dt>status</dt><dd>open to roles &amp; collaborations</dd></div>
-      <div><dt>location</dt><dd>Yangon, Myanmar · GMT+6:30</dd></div>
+      <div><dt>location</dt><dd><button class="map-open" type="button" aria-haspopup="dialog">Yangon, Myanmar · GMT+6:30</button></dd></div>
       <div><dt>languages</dt><dd>EN · MM</dd></div>
       <div><dt>github</dt><dd>@ath1t</dd></div>
     </dl>
@@ -885,8 +808,7 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
   <p class="map-credit">Map data © Natural Earth</p>
 </section>
 
-<noscript>
-  <style>#home,.skip,.stage-loader{display:none!important}body{background:#2C001E;color:#F2F1F0}
+<noscript><style>.site-header,.menu-drawer,.menu-scrim{display:none!important}#home,.skip,.stage-loader{display:none!important}body{background:#2C001E;color:#F2F1F0}
   .noscript-home{max-width:680px;margin:0 auto;padding:64px 24px 80px}
   .noscript-home h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(64px,16vw,120px);line-height:.95}
   .noscript-home p{margin-top:20px;font-size:17px;line-height:1.65;color:#D6D3CF}
@@ -1119,6 +1041,9 @@ function openView(el){
   el.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   homeEl.inert = true;
+  var hdr = document.querySelector('.site-header'), skip = document.querySelector('.skip');
+  if (hdr) hdr.inert = (el === mapEl);
+  if (skip) skip.inert = true;
   var back = el.querySelector('[data-close]');
   if (back) back.focus({preventScroll:true});
 }
@@ -1133,14 +1058,21 @@ function closeViews(){
     el.inert = true;
   });
   document.body.style.overflow = '';
-  if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  var hdr = document.querySelector('.site-header'), skip = document.querySelector('.skip');
+  if (hdr) hdr.inert = false;
+  if (skip) skip.inert = false;
+  if (lastFocus && lastFocus.focus && document.contains(lastFocus) &&
+      !lastFocus.closest('[aria-hidden="true"]')) lastFocus.focus({preventScroll:true});
+  else { var mb = document.getElementById('menuBtn'); if (mb) mb.focus({preventScroll:true}); }
   return true;
 }
 document.querySelectorAll('[data-close]').forEach(function(b){
-  b.addEventListener('click', closeViews);
+  b.addEventListener('click', function(){ closeViews(); wakeStage(); });
 });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) wakeStage(); });
 addEventListener('keydown', function(e){
   if (e.key !== 'Escape') return;
+  if (document.body.classList.contains('menu-open')) return; /* drawer handler closes it */
   if (closeViews()) return;
   if (typeof stageMode !== 'undefined' && stageMode === 'work') exitWork();
 });
@@ -1245,7 +1177,7 @@ function renderAbout(instant){
       return;
     }
     var n = nodes[ni];
-    ci += 1;
+    ci += 3; /* faster: full statement in ~2s */
     n.el.textContent = n.text.slice(0, ci);
     /* move caret to just after the text being typed */
     if (n.el.nextSibling !== caret) aboutText.insertBefore(caret, n.el.nextSibling);
@@ -1253,12 +1185,12 @@ function renderAbout(instant){
     var next = n.text.charAt(ci);
     if (ci >= n.text.length){ ni++; ci = 0; }
     /* human rhythm: fast inside familiar words, breathes at boundaries */
-    var delay = 42 + Math.random() * 55;
-    if (ch === ' ') delay = 70 + Math.random() * 130;
-    if (/[,;:]/.test(ch)) delay = 260 + Math.random() * 220;
-    if (/[.!?]/.test(ch)) delay = 520 + Math.random() * 420;
-    if (ch === '—') delay = 340 + Math.random() * 240;
-    if (Math.random() < 0.035) delay += 320 + Math.random() * 420; /* thinking pause */
+    var delay = 16 + Math.random() * 22;
+    if (ch === ' ') delay = 28 + Math.random() * 50;
+    if (/[,;:]/.test(ch)) delay = 110 + Math.random() * 90;
+    if (/[.!?]/.test(ch)) delay = 220 + Math.random() * 160;
+    if (ch === '—') delay = 140 + Math.random() * 100;
+    if (Math.random() < 0.02) delay += 140 + Math.random() * 160; /* thinking pause */
     typeTimer = setTimeout(tick, delay);
   })();
 }
@@ -1633,9 +1565,8 @@ function drawStage(now){
   var dt = lastFrame ? Math.min(50, now - lastFrame) : 16.7;
   lastFrame = now;
   if (document.hidden || about.classList.contains('open') ||
-      caseEl.classList.contains('open') || mapEl.classList.contains('open')){
-    if (!reduced) stageRaf = requestAnimationFrame(drawStage);
-    return;
+      caseEl.classList.contains('open') || mapEl.classList.contains('open') || contactEl.classList.contains('open')){
+    return; /* paused; wakeStage() resumes on close/visibility */
   }
   lastDraw = now;
   var W = innerWidth, H = innerHeight, t = now - stageT0;
@@ -1650,7 +1581,8 @@ function drawStage(now){
   sctx.globalAlpha = 1;
   drawMeteors(now, dtS, W, H);
   if (reduced){ staticDirty = false; }
-  else stageRaf = requestAnimationFrame(drawStage);
+  else if (stageMode === 'hero') stageRaf = requestAnimationFrame(drawStage);
+  /* work mode: one static starfield frame, no perpetual repaint */
 }
 function buildFolderCard(p, i){
   var card = document.createElement('button');
@@ -1766,30 +1698,35 @@ function enterWork(){
   renderWork();
   var scroller = document.getElementById('workScroll');
   scroller.scrollTop = 0;
-  var first = document.querySelector('#workGrid .work-card');
-  if (first) first.focus({preventScroll:true});
+  if (document.body.classList.contains('kbd')){
+    var first = document.querySelector('#workGrid .work-card');
+    if (first) first.focus({preventScroll:true});
+  }
 }
 function exitWork(focusEl){
   if (stageMode !== 'work') return;
   stageMode = 'hero';
   wakeStage();
   document.body.classList.remove('work-mode');
-  (focusEl || document.getElementById('navWork')).focus({preventScroll:true});
+  (focusEl || document.getElementById('menuBtn')).focus({preventScroll:true});
 }
 function advance(dir){
   if (stageMode === 'hero' && dir > 0) enterWork();
 }
 document.getElementById('footYear').textContent = new Date().getFullYear();
-document.getElementById('navWork').addEventListener('click', function(){ closeViews(); enterWork(); });
-document.getElementById('navHome').addEventListener('click', function(){ closeViews(); if (stageMode === 'work') exitWork(this); window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); });
+window.__nav = {
+  home: function(){ closeViews(); if (stageMode === 'work') exitWork();
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); },
+  work: function(){ closeViews(); enterWork(); },
+  about: function(){ openView(about); renderAbout(false); },
+  contact: function(){ openView(contactEl); }
+};
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
-document.getElementById('navAbout').addEventListener('click', function(){
-  openView(about); renderAbout(false);
-});
-document.getElementById('navContact').addEventListener('click', function(){
-  openView(contactEl);
-});
 document.getElementById('mapBtn2').addEventListener('click', openMap);
+document.querySelectorAll('.map-open').forEach(function(b){
+  b.addEventListener('click', openMap);
+  b.addEventListener('pointerenter', function(){ loadMapData().catch(function(){}); });
+});
 document.getElementById('mapBtn2').addEventListener('pointerenter', function(){
   loadMapData().catch(function(){});
 });
@@ -1800,7 +1737,7 @@ var wheelAcc = 0, wheelLast = 0;
 addEventListener('wheel', function(e){
   if (stageMode === 'work') return; /* grid scrolls natively */
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
-      mapEl.classList.contains('open')) return;
+      mapEl.classList.contains('open') || contactEl.classList.contains('open')) return;
   var now = performance.now();
   if (now - wheelLast > 220) wheelAcc = 0; /* stale inertia decays */
   wheelLast = now;
@@ -1826,18 +1763,20 @@ addEventListener('touchend', function(e){
   var vel = Math.abs(dy) / Math.max(1, performance.now()-touchT);
   if (Math.abs(dy) < 42 && vel < 0.45) return;
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
-      mapEl.classList.contains('open')) return;
+      mapEl.classList.contains('open') || contactEl.classList.contains('open')) return;
   advance(dy > 0 ? 1 : -1);
 }, {passive:true});
 addEventListener('keydown', function(e){
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
-      mapEl.classList.contains('open')) return;
+      mapEl.classList.contains('open') || contactEl.classList.contains('open')) return;
   if (stageMode === 'hero' &&
       (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown'))
     advance(1);
   if (e.key === 'Home' && stageMode === 'work') exitWork();
 });
 addEventListener('pointermove', function(){ lastPointer = performance.now(); }, {passive:true});
+addEventListener('keydown', function(e){ if (e.key === 'Tab') document.body.classList.add('kbd'); });
+addEventListener('pointerdown', function(){ document.body.classList.remove('kbd'); }, {passive:true});
 var resizeTimer = 0;
 addEventListener('resize', function(){
   clearTimeout(resizeTimer);
@@ -2112,8 +2051,8 @@ sync();
     var about=document.getElementById('about');
     var contact=document.getElementById('contact');
     var current=(contact&&contact.classList.contains('open'))?'contact':
-      document.body.classList.contains('work-mode')?'work':
-      (about&&about.classList.contains('open'))?'about':'home';
+      (about&&about.classList.contains('open'))?'about':
+      document.body.classList.contains('work-mode')?'work':'home';
     drawer.querySelectorAll('[data-menu]').forEach(function(el){
       var on=el.getAttribute('data-menu')===current;
       el.classList.toggle('active',on);
@@ -2123,13 +2062,22 @@ sync();
       if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
     });
   }
-  function open(){setActive();scrim.hidden=false;drawer.setAttribute('aria-hidden','false');
+  drawer.inert=true;
+  function open(){setActive();scrim.hidden=false;drawer.inert=false;
+    drawer.setAttribute('aria-hidden','false');
     document.body.classList.add('menu-open');btn.setAttribute('aria-expanded','true');
     closeBtn.focus({preventScroll:true});}
   function close(refocus){document.body.classList.remove('menu-open');
     drawer.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');
-    setTimeout(function(){scrim.hidden=true;},380);
+    setTimeout(function(){scrim.hidden=true;drawer.inert=true;},380);
     if(refocus)btn.focus({preventScroll:true});}
+  drawer.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=drawer.querySelectorAll('button:not([disabled])');
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
   btn.addEventListener('click',open);
   closeBtn.addEventListener('click',function(){close(true);});
   scrim.addEventListener('click',function(){close(true);});
@@ -2138,12 +2086,11 @@ sync();
   drawer.querySelectorAll('[data-menu]').forEach(function(el){
     el.addEventListener('click',function(){
       close(false);
-      var target={home:'navHome',work:'navWork',about:'navAbout',contact:'navContact'}[el.getAttribute('data-menu')];
-      document.getElementById(target).click();
+      if(window.__nav)window.__nav[el.getAttribute('data-menu')]();
     });
   });
   document.getElementById('wordmark').addEventListener('click',function(){
-    document.getElementById('navHome').click();});
+    if(window.__nav)window.__nav.home();});
 })();
 </script>
 </body>
