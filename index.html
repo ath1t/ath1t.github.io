@@ -626,7 +626,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
 
 /* akkila-style menu, Ubuntu palette: slim header bar, mono wordmark,
    outlined hamburger, right slide-over drawer with ~/ links */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:15;height:60px;
+.site-header{position:fixed;top:0;left:0;right:0;z-index:25;height:60px;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 var(--margin);background:rgba(44,0,30,.82);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -685,6 +685,9 @@ body.menu-open .menu-drawer{transform:none}
   font-family:var(--mono);font-size:13.5px}
 .contact-details dt{color:#AEA79F}
 .contact-details dd{color:#F2F1F0;text-align:right}
+#contact .back-pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#F2F1F0}
+#contact .back-pill:hover{background:rgba(255,255,255,.18)}
+.about-inner,.case-inner,.contact-inner{padding-top:calc(var(--top) + 68px)}
 @media(prefers-reduced-motion:reduce){
   .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
