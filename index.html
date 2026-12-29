@@ -574,8 +574,20 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
   .stage-nav button,.stage-nav a{min-height:54px}
   .food-plate{width:40px;height:40px}
   #navHome .food-plate{width:44px;height:44px}
-  .giant-name{bottom:25vh}
-  .stage-intro{max-width:58vw}
+  .giant-name{bottom:18vh}
+  .stage-intro{display:none}
+  /* round 2 (still crowded): subtract, don't shrink — Based-in and the
+     intro paragraph leave the mobile hero (both live in About), nav
+     spreads across the width instead of clustering right */
+  .stage-top .col-mid{display:none}
+  .stage-nav{justify-content:space-between}
+  .stage-nav button,.stage-nav a{min-width:48px;min-height:50px}
+  .food-plate{width:38px;height:38px}
+  #navHome .food-plate{width:42px;height:42px}
+  .stage-thought{font-size:12.5px;padding:7px 13px 8px}
+  .stage-footer{font-size:10.5px;opacity:.8}
+  .availability{margin-top:10px}
+  .work-page{padding-top:calc(var(--top) + 172px)}
   .work-grid{gap:16px}
   .work-card{padding:18px}
   .about-status{margin-top:32px}
