@@ -558,7 +558,7 @@ body.work-mode .stage-thought{opacity:0;visibility:hidden;transition:opacity .5s
    outlined hamburger, right slide-over drawer with ~/ links */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:25;height:60px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 var(--margin);background:rgba(44,0,30,.96);
+  padding:0 var(--margin);background:#2C001E;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(174,167,159,.22)}
 .wordmark{display:inline-flex;align-items:center;gap:9px;background:none;
@@ -633,7 +633,12 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
 .work-search input:focus-visible{outline:2px solid #E95420;outline-offset:2px}
 .map-open{background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer;
   font:inherit;color:#F08763;text-decoration:underline;text-underline-offset:3px}
+.about-statement{margin-top:22px;min-height:7.2em}
+.skill-chips li{border-color:rgba(174,167,159,.4)}
+.skill-chips li:hover{border-color:rgba(233,84,32,.85);background:rgba(233,84,32,.12)}
+@media(max-width:640px){.about-statement{min-height:9em}}
 @media(prefers-reduced-motion:reduce){
+  .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
 </head>
 <body>
@@ -693,8 +698,9 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
 <section id="about" aria-label="About Thio" aria-hidden="true">
   <div class="about-inner">
     <button class="back-pill" type="button" data-close><svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15" style="vertical-align:-2px" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg> Back</button>
+    <p class="contact-path">~/about</p>
     <p class="about-statement" id="aboutText"></p>
-    <p class="about-status"><span class="availability-dot" aria-hidden="true"></span>Open to roles &amp; collaborations · Yangon · GMT+6:30 · EN · MM</p>
+    <p class="about-status"><span class="availability-dot" aria-hidden="true"></span><span>Open to roles &amp; collaborations · <button class="map-open" type="button" aria-haspopup="dialog">Yangon</button> · GMT+6:30 · EN · MM</span></p>
     <div class="contact-row">
       <a href="https://tfetechforeveryone.blogspot.com/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg>
@@ -1021,6 +1027,7 @@ var caseEl = document.getElementById('case');
 var mapEl = document.getElementById('map');
 var contactEl = document.getElementById('contact');
 var lastFocus = null;
+var returnView = null;
 var homeEl = document.getElementById('home');
 [about, caseEl, mapEl, contactEl].forEach(function(el){ el.inert = true; });
 function anyViewOpen(){
@@ -1028,7 +1035,11 @@ function anyViewOpen(){
          mapEl.classList.contains('open') || contactEl.classList.contains('open');
 }
 function openView(el){
-  if (!anyViewOpen()) lastFocus = document.activeElement;
+  if (!anyViewOpen()){ lastFocus = document.activeElement; returnView = null; }
+  else if (el === mapEl){
+    returnView = [about, caseEl, contactEl].filter(function(v){
+      return v.classList.contains('open'); })[0] || null;
+  }
   [about, caseEl, mapEl, contactEl].forEach(function(v){
     if (v !== el && v.classList.contains('open')){
       v.classList.remove('open'); v.setAttribute('aria-hidden','true'); v.inert = true;
@@ -1049,6 +1060,10 @@ function openView(el){
 }
 function closeViews(){
   if (!anyViewOpen()) return false;
+  if (mapEl.classList.contains('open') && returnView){
+    var back = returnView; returnView = null;
+    openView(back); wakeStage(); return true;
+  }
   stopMap();
   clearTimeout(typeTimer);
   homeEl.inert = false;
