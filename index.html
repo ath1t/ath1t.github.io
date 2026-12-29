@@ -668,8 +668,25 @@ body.menu-open .menu-drawer{transform:none}
 .stage-top{padding-top:calc(var(--top) + 68px)}
 .back-home{top:calc(var(--top) + 68px)}
 .work-page{padding-top:calc(var(--top) + 168px)}
+/* ~/contact page: Say hi lives here, not in About */
+#contact{position:fixed;inset:0;height:100dvh;z-index:20;background:#2C001E;
+  color:#F2F1F0;overflow-y:auto;overflow-x:clip;visibility:hidden;opacity:0;
+  transition:opacity .45s ease,visibility 0s linear .45s}
+#contact.open{visibility:visible;opacity:1;transition:opacity .45s ease}
+.contact-inner{max-width:720px;margin:0 auto;padding:var(--top) var(--margin) 72px}
+.contact-path{font-family:var(--mono);color:#E95420;font-size:14px;margin-top:44px}
+.contact-inner h2{font-family:Georgia,'Times New Roman',serif;font-style:italic;
+  font-weight:500;font-size:clamp(38px,8vw,56px);line-height:1.08;margin-top:10px}
+.contact-lede{margin-top:16px;font-size:16.5px;line-height:1.65;color:#D6D3CF;max-width:52ch}
+.contact-row .contact-primary{background:#E95420;color:#111111}
+.contact-details{margin-top:44px;border-top:1px solid rgba(174,167,159,.22)}
+.contact-details div{display:flex;justify-content:space-between;gap:20px;
+  padding:15px 2px;border-bottom:1px solid rgba(174,167,159,.22);
+  font-family:var(--mono);font-size:13.5px}
+.contact-details dt{color:#AEA79F}
+.contact-details dd{color:#F2F1F0;text-align:right}
 @media(prefers-reduced-motion:reduce){
-  .menu-drawer,.menu-scrim{transition:none}}
+  .menu-drawer,.menu-scrim,#contact{transition:none}}
 </style>
 </head>
 <body>
@@ -688,7 +705,7 @@ body.menu-open .menu-drawer{transform:none}
     <button type="button" data-menu="home"><span><span class="tilde">~/</span>home</span></button>
     <button type="button" data-menu="work"><span><span class="tilde">~/</span>work</span></button>
     <button type="button" data-menu="about"><span><span class="tilde">~/</span>about</span></button>
-    <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer"><span><span class="tilde">~/</span>contact</span></a>
+    <button type="button" data-menu="contact"><span><span class="tilde">~/</span>contact</span></button>
   </nav>
 </aside>
 
@@ -703,7 +720,7 @@ body.menu-open .menu-drawer{transform:none}
         <nav class="stage-nav" aria-label="Primary">
           <button id="navHome" type="button" aria-label="Home"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-home" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M72.5,150.63,100.79,128,72.5,105.37a12,12,0,1,1,15-18.74l40,32a12,12,0,0,1,0,18.74l-40,32a12,12,0,0,1-15-18.74ZM144,172h32a12,12,0,0,0,0-24H144a12,12,0,0,0,0,24ZM236,56V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212Z"/></svg></span><span class="food-label">Home</span></button>
           <button id="navWork" type="button" aria-label="Work"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-work" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></svg></span><span class="food-label">Work</span></button>
-          <button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-about" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M148,108a12,12,0,0,1,12-12h28a12,12,0,0,1,0,24H160A12,12,0,0,1,148,108Zm40,28H168a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24Zm48-80V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212ZM58.28,159.37A43.82,43.82,0,0,1,71.53,142a36,36,0,1,1,56.94,0,43.84,43.84,0,0,1,13.26,17.37,12,12,0,0,1-22.15,9.26C116.48,161.19,108.42,156,100,156s-16.47,5.2-19.59,12.63a12,12,0,1,1-22.13-9.26ZM88,120a12,12,0,1,0,12-12A12,12,0,0,0,88,120Z"/></svg></span><span class="food-label">About</span></button>
+          <button id="navContact" type="button" aria-label="Contact" hidden></button><button id="navAbout" type="button" aria-label="About"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-about" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M148,108a12,12,0,0,1,12-12h28a12,12,0,0,1,0,24H160A12,12,0,0,1,148,108Zm40,28H168a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24Zm48-80V200a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V196H212ZM58.28,159.37A43.82,43.82,0,0,1,71.53,142a36,36,0,1,1,56.94,0,43.84,43.84,0,0,1,13.26,17.37,12,12,0,0,1-22.15,9.26C116.48,161.19,108.42,156,100,156s-16.47,5.2-19.59,12.63a12,12,0,1,1-22.13-9.26ZM88,120a12,12,0,1,0,12-12A12,12,0,0,0,88,120Z"/></svg></span><span class="food-label">About</span></button>
           <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer" aria-label="Contact — GitHub"><span class="food-plate" aria-hidden="true"><svg class="nav-icon icon-contact" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></svg></span><span class="food-label">Contact</span></a>
         </nav>
       </div>
@@ -740,10 +757,6 @@ body.menu-open .menu-drawer{transform:none}
     <p class="about-statement" id="aboutText"></p>
     <p class="about-status"><span class="availability-dot" aria-hidden="true"></span>Open to roles &amp; collaborations · Yangon · GMT+6:30 · EN · MM</p>
     <div class="contact-row">
-      <a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        Say hi on GitHub
-      </a>
       <a href="https://tfetechforeveryone.blogspot.com/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg>
         My Articles
@@ -790,6 +803,28 @@ body.menu-open .menu-drawer{transform:none}
         <li>Prioritize security, maintainability, and performance.</li>
       </ul>
     </section>
+  </div>
+</section>
+
+
+<section id="contact" aria-label="Contact Thio" aria-hidden="true">
+  <div class="contact-inner">
+    <button class="back-pill" type="button" data-close><svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15" style="vertical-align:-2px" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg> Back</button>
+    <p class="contact-path">~/contact</p>
+    <h2>Say hi.</h2>
+    <p class="contact-lede">Open to roles &amp; collaborations — content, social media, frontend, and useful software for constrained, real-world environments. The fastest way to reach me is GitHub.</p>
+    <div class="contact-row">
+      <a class="contact-primary" href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        Say hi on GitHub
+      </a>
+    </div>
+    <dl class="contact-details">
+      <div><dt>status</dt><dd>open to roles &amp; collaborations</dd></div>
+      <div><dt>location</dt><dd>Yangon, Myanmar · GMT+6:30</dd></div>
+      <div><dt>languages</dt><dd>EN · MM</dd></div>
+      <div><dt>github</dt><dd>@ath1t</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -1046,16 +1081,17 @@ function shortLabel(p){
 var about = document.getElementById('about');
 var caseEl = document.getElementById('case');
 var mapEl = document.getElementById('map');
+var contactEl = document.getElementById('contact');
 var lastFocus = null;
 var homeEl = document.getElementById('home');
-[about, caseEl, mapEl].forEach(function(el){ el.inert = true; });
+[about, caseEl, mapEl, contactEl].forEach(function(el){ el.inert = true; });
 function anyViewOpen(){
   return about.classList.contains('open') || caseEl.classList.contains('open') ||
-         mapEl.classList.contains('open');
+         mapEl.classList.contains('open') || contactEl.classList.contains('open');
 }
 function openView(el){
   if (!anyViewOpen()) lastFocus = document.activeElement;
-  [about, caseEl, mapEl].forEach(function(v){
+  [about, caseEl, mapEl, contactEl].forEach(function(v){
     if (v !== el && v.classList.contains('open')){
       v.classList.remove('open'); v.setAttribute('aria-hidden','true'); v.inert = true;
     }
@@ -1075,7 +1111,7 @@ function closeViews(){
   stopMap();
   clearTimeout(typeTimer);
   homeEl.inert = false;
-  [about, caseEl, mapEl].forEach(function(el){
+  [about, caseEl, mapEl, contactEl].forEach(function(el){
     el.classList.remove('open');
     el.setAttribute('aria-hidden','true');
     el.inert = true;
@@ -1913,6 +1949,9 @@ document.getElementById('backHome').addEventListener('click', function(){ exitWo
 document.getElementById('navAbout').addEventListener('click', function(){
   openView(about); renderAbout(false);
 });
+document.getElementById('navContact').addEventListener('click', function(){
+  openView(contactEl);
+});
 document.getElementById('mapBtn2').addEventListener('click', openMap);
 document.getElementById('mapBtn2').addEventListener('pointerenter', function(){
   loadMapData().catch(function(){});
@@ -2238,7 +2277,9 @@ sync();
       scrim=document.getElementById('menuScrim'), closeBtn=document.getElementById('menuClose');
   function setActive(){
     var about=document.getElementById('about');
-    var current=document.body.classList.contains('work-mode')?'work':
+    var contact=document.getElementById('contact');
+    var current=(contact&&contact.classList.contains('open'))?'contact':
+      document.body.classList.contains('work-mode')?'work':
       (about&&about.classList.contains('open'))?'about':'home';
     drawer.querySelectorAll('[data-menu]').forEach(function(el){
       var on=el.getAttribute('data-menu')===current;
@@ -2264,7 +2305,7 @@ sync();
   drawer.querySelectorAll('[data-menu]').forEach(function(el){
     el.addEventListener('click',function(){
       close(false);
-      var target={home:'navHome',work:'navWork',about:'navAbout'}[el.getAttribute('data-menu')];
+      var target={home:'navHome',work:'navWork',about:'navAbout',contact:'navContact'}[el.getAttribute('data-menu')];
       document.getElementById(target).click();
     });
   });
