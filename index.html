@@ -649,6 +649,7 @@ body.work-mode .hero-pfp{opacity:0;visibility:hidden}
 .hero-actions .ghost{background:transparent;border:1px solid rgba(174,167,159,.45);color:var(--ink)}
 .hero-actions .ghost:hover{border-color:var(--accent);transform:translateY(-1px)}
 body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+@media(min-width:641px){.hero-actions{left:auto;right:var(--margin,24px);bottom:calc(var(--bottom,24px) + 24px)}}
 @media(max-width:640px){.hero-actions{bottom:calc(env(safe-area-inset-bottom) + 72px)}}
 @media(prefers-reduced-motion:reduce){
   .menu-drawer,.menu-scrim,#contact{transition:none}}
