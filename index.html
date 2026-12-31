@@ -652,9 +652,8 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
 @media(min-width:641px){.hero-actions{left:auto;right:var(--margin,24px);bottom:calc(var(--bottom,24px) + 24px)}}
 @media(max-width:640px){.hero-actions{bottom:calc(env(safe-area-inset-bottom) + 72px)}}
 /* Red Team hacker theme */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
 .giant-name{font-family:var(--mono);font-style:normal;font-weight:700;letter-spacing:-.04em}
+@media(max-width:640px){.giant-name{font-size:clamp(64px,19vw,96px)}}
 .hero-pfp{border-radius:12px;border-color:rgba(255,46,46,.55)}
 .stage-thought{font-family:var(--mono)}
 .work-card,.case-card{border-radius:10px}
