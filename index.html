@@ -1791,7 +1791,7 @@ document.getElementById('footYear').textContent = new Date().getFullYear();
 window.__nav = {
   home: function(){ closeViews(); if (stageMode === 'work') exitWork();
     window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); },
-  work: function(){ closeViews(); enterWork(); },
+  work: function(){ closeViews(); window.scrollTo(0,0); enterWork(); },
   about: function(){ openView(about); renderAbout(false); },
   contact: function(){ openView(contactEl); }
 };
