@@ -660,6 +660,36 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
 ::selection{background:#FF2E2E;color:#080808}
 @media(prefers-reduced-motion:reduce){
   .menu-drawer,.menu-scrim,#contact{transition:none}}
+
+/* Timeline reveal (home scroll) */
+#timeline{position:relative;background:var(--black);color:var(--bone);padding:96px 24px 120px;overflow:hidden}
+.tl-head{max-width:1080px;margin:0 auto 64px}
+.tl-head .path{font-family:var(--mono);color:var(--accent);font-size:14px;margin-bottom:12px}
+.tl-head h2{font-family:var(--mono);font-size:clamp(34px,6vw,56px);letter-spacing:-.03em}
+.tl-head p{color:var(--label);margin-top:10px}
+.tl-track{position:relative;max-width:1080px;margin:0 auto}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,46,46,.22);transform:translateX(-50%)}
+.tl-progress{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--accent);transform:translateX(-50%) scaleY(0);transform-origin:top}
+.tl-item{position:relative;width:calc(50% - 56px);margin-bottom:56px;opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.tl-item:nth-child(odd){margin-right:auto;text-align:right}
+.tl-item:nth-child(even){margin-left:auto}
+.tl-item.in{opacity:1;transform:none}
+.tl-dot{position:absolute;top:28px;width:14px;height:14px;border-radius:50%;background:var(--black);border:3px solid var(--accent);z-index:2}
+.tl-item:nth-child(odd) .tl-dot{right:-63px}
+.tl-item:nth-child(even) .tl-dot{left:-63px}
+.tl-card{display:block;width:100%;text-align:inherit;background:#111;border:1px solid rgba(255,46,46,.35);border-radius:10px;padding:24px;color:var(--bone);cursor:pointer;transition:border-color .25s,transform .25s}
+.tl-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tl-num{font-family:var(--mono);color:var(--accent);font-size:13px}
+.tl-card h3{font-family:var(--mono);font-size:24px;margin:8px 0;letter-spacing:-.02em}
+.tl-meta{font-family:var(--mono);font-size:12px;color:var(--label)}
+.tl-desc{color:#d8d8d8;font-size:14.5px;line-height:1.6;margin-top:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:720px){
+ #timeline{padding:72px 18px 96px}
+ .tl-line,.tl-progress{left:18px}
+ .tl-item{width:calc(100% - 56px);margin-left:56px!important;text-align:left!important}
+ .tl-item .tl-dot{left:-45px!important;right:auto!important}
+}
+@media(prefers-reduced-motion:reduce){.tl-item{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -716,6 +746,11 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
   <div class="stage-loader" id="stageLoader" aria-hidden="true"><div class="mark">T.</div></div>
 
 </main>
+<section id="timeline" aria-label="Selected work timeline">
+  <div class="tl-head"><p class="path">~/work</p><h2>Work, one by one.</h2><p id="tlCount">Scroll — each project reveals in turn.</p></div>
+  <div class="tl-track" id="tlTrack"><div class="tl-line" aria-hidden="true"></div><div class="tl-progress" id="tlProgress" aria-hidden="true"></div></div>
+</section>
+
 
 <section id="about" aria-label="About Thio" aria-hidden="true">
   <div class="about-inner">
@@ -1759,7 +1794,41 @@ window.__nav = {
   about: function(){ openView(about); renderAbout(false); },
   contact: function(){ openView(contactEl); }
 };
-document.getElementById('heroWork').addEventListener('click',function(){window.__nav.work();});
+
+/* Timeline reveal */
+(function(){
+  var track=document.getElementById('tlTrack');
+  if(!track||typeof PROJECTS==='undefined')return;
+  document.getElementById('tlCount').textContent=PROJECTS.length+' projects — scroll, each reveals in turn.';
+  PROJECTS.forEach(function(p,i){
+    var item=document.createElement('div');item.className='tl-item';
+    var dot=document.createElement('span');dot.className='tl-dot';dot.setAttribute('aria-hidden','true');
+    var card=document.createElement('button');card.type='button';card.className='tl-card';
+    card.setAttribute('aria-label','Open '+(p.label||p.name));
+    var num=document.createElement('span');num.className='tl-num';num.textContent=String(i+1).padStart(2,'0')+' / '+String(PROJECTS.length).padStart(2,'0');
+    var h=document.createElement('h3');h.textContent=p.label||p.name;
+    var meta=document.createElement('p');meta.className='tl-meta';meta.textContent=[p.status,p.platform].filter(Boolean).join(' · ');
+    var desc=document.createElement('p');desc.className='tl-desc';desc.textContent=p.desc||'';
+    card.append(num,h,meta,desc);
+    card.addEventListener('click',function(){openCase(p,i);});
+    item.append(dot,card);track.appendChild(item);
+  });
+  var items=track.querySelectorAll('.tl-item');
+  if('IntersectionObserver' in window&&!reduced){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{items.forEach(function(el){el.classList.add('in');});}
+  var prog=document.getElementById('tlProgress');
+  function onScroll(){
+    var r=track.getBoundingClientRect(),vh=innerHeight;
+    var done=Math.min(1,Math.max(0,(vh*.72-r.top)/Math.max(1,r.height)));
+    prog.style.transform='translateX(-50%) scaleY('+done+')';
+    if(innerWidth<=720)prog.style.transform='scaleY('+done+')';
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+
+document.getElementById('heroWork').addEventListener('click',function(){document.getElementById('timeline').scrollIntoView({behavior:reduced?'auto':'smooth'});});
 document.getElementById('heroContact').addEventListener('click',function(){window.__nav.contact();});
 document.getElementById('backHome').addEventListener('click', function(){ exitWork(); });
 document.getElementById('mapBtn2').addEventListener('click', openMap);
