@@ -690,6 +690,10 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
  .tl-item .tl-dot{left:-45px!important;right:auto!important}
 }
 @media(prefers-reduced-motion:reduce){.tl-item{opacity:1;transform:none;transition:none}}
+
+.site-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#050505;color:var(--label);border-top:1px solid rgba(255,46,46,.35);padding:22px clamp(18px,4vw,44px) calc(22px + env(safe-area-inset-bottom));font-size:12.5px}
+.site-footer a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+@media(max-width:640px){.site-footer .foot-open{display:none}}
 </style>
 </head>
 <body>
@@ -706,7 +710,6 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
   </div>
   <nav class="drawer-nav" aria-label="Primary">
     <button type="button" data-menu="home"><span><span class="tilde">~/</span>home</span></button>
-    <button type="button" data-menu="work"><span><span class="tilde">~/</span>work</span></button>
     <button type="button" data-menu="about"><span><span class="tilde">~/</span>about</span></button>
     <button type="button" data-menu="contact"><span><span class="tilde">~/</span>contact</span></button>
   </nav>
@@ -724,7 +727,6 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
     <h1 class="giant-name"><span id="giantName">Thio</span><span class="sr-only" id="giantSr"> — programming hobbyist and tech enthusiast</span></h1>
     <p class="stage-intro" id="stageIntro"><b>Hey, I'm Thio.</b> Programming hobbyist and tech enthusiast who builds useful software for constrained, real-world environments — and shares what I learn along the way.</p>
     <div class="hero-actions"><button class="primary" type="button" id="heroWork">View work</button><button class="ghost" type="button" id="heroContact">Contact</button></div>
-    <footer class="stage-footer"><span>© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span></span><span class="foot-right"><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a><span class="foot-open"> · Open source</span></span></footer>
     <div class="work-ui" id="workUi">
       <button class="back-home" id="backHome" type="button">← Back to home</button>
       <div class="work-scroll" id="workScroll">
@@ -747,11 +749,12 @@ body.work-mode .hero-actions{opacity:0;transform:translateY(14px);pointer-events
 
 </main>
 <section id="timeline" aria-label="Selected work timeline">
-  <div class="tl-head"><p class="path">~/work</p><h2>Work, one by one.</h2><p id="tlCount">Scroll — each project reveals in turn.</p></div>
+  <div class="tl-head"><p class="path">~/work</p><h2>Projects</h2><p id="tlCount">Scroll — each project reveals in turn.</p></div>
   <div class="tl-track" id="tlTrack"><div class="tl-line" aria-hidden="true"></div><div class="tl-progress" id="tlProgress" aria-hidden="true"></div></div>
 </section>
 
 
+    <footer class="site-footer"><span>© <span id="footYear">2026</span> <span id="footNameLoc">Thio · Yangon, Myanmar</span></span><span class="foot-right"><a href="https://github.com/ath1t" target="_blank" rel="noopener noreferrer">github.com/ath1t</a><span class="foot-open"> · Open source</span></span></footer>
 <section id="about" aria-label="About Thio" aria-hidden="true">
   <div class="about-inner">
     <button class="back-pill" type="button" data-close><svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15" style="vertical-align:-2px" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg> Back</button>
