@@ -1784,7 +1784,8 @@ function exitWork(focusEl){
   (focusEl || document.getElementById('menuBtn')).focus({preventScroll:true});
 }
 function advance(dir){
-  if (stageMode === 'hero' && dir > 0) enterWork();
+  if (stageMode === 'hero' && dir > 0)
+    document.getElementById('timeline').scrollIntoView({behavior:reduced?'auto':'smooth'});
 }
 document.getElementById('footYear').textContent = new Date().getFullYear();
 window.__nav = {
@@ -1840,7 +1841,7 @@ document.getElementById('mapBtn2').addEventListener('pointerenter', function(){
   loadMapData().catch(function(){});
 });
 document.querySelector('.skip').addEventListener('click', function(e){
-  e.preventDefault(); enterWork();
+  e.preventDefault(); document.getElementById('timeline').scrollIntoView({behavior:reduced?'auto':'smooth'});
 });
 var wheelAcc = 0, wheelLast = 0;
 addEventListener('wheel', function(e){
@@ -1855,7 +1856,7 @@ addEventListener('wheel', function(e){
   if (Math.abs(wheelAcc) < 64) return;
   var dir = wheelAcc > 0 ? 1 : -1;
   wheelAcc = 0;
-  advance(dir);
+  /* native scroll reveals timeline */
 }, {passive:true});
 var touchY = null, touchT = 0, touchInteractive = false;
 addEventListener('touchstart', function(e){
@@ -1873,7 +1874,7 @@ addEventListener('touchend', function(e){
   if (Math.abs(dy) < 42 && vel < 0.45) return;
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
       mapEl.classList.contains('open') || contactEl.classList.contains('open')) return;
-  advance(dy > 0 ? 1 : -1);
+  /* native scroll reveals timeline */
 }, {passive:true});
 addEventListener('keydown', function(e){
   if (about.classList.contains('open') || caseEl.classList.contains('open') ||
